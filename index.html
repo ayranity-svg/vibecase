@@ -3,144 +3,247 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VIBE CASE — Симулятор кейсов</title>
+<title>VIBE CASE — CS2 Case Simulator</title>
 <style>
-• { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
-body { background: #0f1117; color: #f3f4f6; padding: 20px; }
-.container { max-width: 1050px; margin: 0 auto; }
-header { display: flex; justify-content: space-between; align-items: center; background: #181b24; padding: 16px 24px; border-radius: 16px; border: 1px solid #2a3040; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
-.logo { font-size: 24px; font-weight: 900; }
+• { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+body { background: #0b0e14; color: #f3f4f6; padding: 18px; }
+.container { max-width: 1120px; margin: 0 auto; }
+header { display: flex; justify-content: space-between; align-items: center; background: #141822; padding: 14px 22px; border-radius: 16px; border: 1px solid #242b3d; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+.logo { font-size: 24px; font-weight: 900; letter-spacing: 1px; }
 .logo span { color: #f59e0b; }
-.balance-box { display: flex; align-items: center; gap: 12px; }
-.balance { background: #11141c; padding: 10px 18px; border-radius: 12px; font-weight: 700; font-size: 18px; color: #fbbf24; border: 1px solid #2e3446; }
-button { background: #f59e0b; color: #111; border: none; padding: 10px 18px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 15px; transition: 0.15s; }
+.balance-box { display: flex; align-items: center; gap: 10px; }
+.balance { background: #0d1017; padding: 10px 18px; border-radius: 12px; font-weight: 700; font-size: 18px; color: #fbbf24; border: 1px solid #2a3246; }
+button { background: #f59e0b; color: #111; border: none; padding: 10px 18px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 14px; transition: 0.15s; }
 button:hover { filter: brightness(1.1); }
-button:disabled { opacity: 0.5; cursor: not-allowed; }
-.btn-sec { background: #2c3345; color: #f3f4f6; }
-.box { background: #181b24; padding: 24px; border-radius: 16px; border: 1px solid #2a3040; margin-bottom: 24px; text-align: center; }
-.mult-bar { display: flex; justify-content: center; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
-.mult-btn { background: #212634; color: #9ca3af; padding: 7px 15px; font-size: 14px; border: 1px solid #2e3446; }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-sec { background: #232a3b; color: #f3f4f6; border: 1px solid #313a52; }
+.btn-auto { background: #1e293b; color: #38bdf8; border: 1px solid #38bdf8; }
+.btn-auto.on { background: #ef4444; color: #fff; border-color: #ef4444; animation: pulse 1.2s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.75; } }
+.box { background: #141822; padding: 20px; border-radius: 16px; border: 1px solid #242b3d; margin-bottom: 24px; text-align: center; }
+.controls-top { display: flex; justify-content: center; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+.mult-btn { background: #1b202e; color: #9ca3af; padding: 7px 14px; font-size: 13px; border: 1px solid #2a3246; }
 .mult-btn.active { background: #f59e0b; color: #111; border-color: #f59e0b; }
-.tracks-wrap { display: flex; flex-direction: column; gap: 10px; margin: 16px 0; }
-.window { position: relative; width: 100%; height: 136px; background: #0c0e14; border-radius: 12px; overflow: hidden; border: 2px solid #2d3448; }
-.pointer { position: absolute; top: 0; bottom: 0; left: 50%; width: 4px; margin-left: -2px; background: #ef4444; z-index: 10; box-shadow: 0 0 12px #ef4444; }
+.actions-bar { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.tracks-wrap { display: flex; flex-direction: column; gap: 8px; margin: 14px 0; }
+.window { position: relative; width: 100%; height: 144px; background: #090b10; border-radius: 12px; overflow: hidden; border: 2px solid #262e42; }
+.pointer { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; margin-left: -1.5px; background: #ef4444; z-index: 10; box-shadow: 0 0 12px #ef4444; }
 .track { display: flex; align-items: center; height: 100%; }
-.item { width: 140px; min-width: 140px; height: 114px; margin: 0 5px; background: #212634; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px; border-bottom: 4px solid #3b82f6; flex-shrink: 0; }
-.icon { font-size: 34px; margin-bottom: 4px; }
-.name { font-size: 11px; font-weight: 600; text-align: center; }
-.title { font-size: 20px; font-weight: 700; margin-bottom: 14px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 28px; }
-.case { background: #181b24; border: 2px solid #2a3040; border-radius: 16px; padding: 20px; text-align: center; cursor: pointer; transition: 0.15s; }
+.item { width: 140px; min-width: 140px; height: 124px; margin: 0 5px; background: radial-gradient(circle at center, #232b3e 0%, #131722 100%); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px; border-bottom: 4px solid #3b82f6; flex-shrink: 0; }
+.skin-img { width: 112px; height: 74px; object-fit: contain; margin-bottom: 4px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.65)); }
+.case-img { width: 108px; height: 82px; object-fit: contain; margin-bottom: 6px; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.6)); }
+.name { font-size: 11px; font-weight: 600; text-align: center; line-height: 1.2; color: #e5e7eb; }
+.title { font-size: 19px; font-weight: 700; margin-bottom: 12px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 28px; }
+.case { background: #141822; border: 2px solid #242b3d; border-radius: 14px; padding: 16px; text-align: center; cursor: pointer; transition: 0.15s; }
 .case:hover { border-color: #f59e0b; transform: translateY(-2px); }
-.case.active { border-color: #f59e0b; background: #1e2330; }
-.inv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 12px; }
-.inv-card { background: #181b24; border-radius: 12px; padding: 14px; text-align: center; border-bottom: 4px solid #3b82f6; display: flex; flex-direction: column; justify-content: space-between; }
-.modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.82); display: none; align-items: center; justify-content: center; z-index: 99; padding: 16px; }
-.modal { background: #181b24; padding: 24px; border-radius: 20px; text-align: center; max-width: 560px; width: 100%; border: 2px solid #f59e0b; max-height: 90vh; overflow-y: auto; }
-.win-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin: 16px 0; }
-.win-card { background: #212634; border-radius: 12px; padding: 10px; border-bottom: 4px solid #3b82f6; }
-.r-common { border-color: #3b82f6 !important; }
-.r-rare { border-color: #8b5cf6 !important; }
-.r-mythic { border-color: #ec4899 !important; }
-.r-legendary { border-color: #ef4444 !important; }
-.r-gold { border-color: #fbbf24 !important; box-shadow: inset 0 0 18px rgba(251,191,36,0.28); }
+.case.active { border-color: #f59e0b; background: #1b2130; }
+.inv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 12px; }
+.inv-card { background: #141822; border-radius: 12px; padding: 12px; text-align: center; border-bottom: 4px solid #3b82f6; display: flex; flex-direction: column; justify-content: space-between; }
+.modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; z-index: 99; padding: 16px; }
+.modal { background: #141822; padding: 24px; border-radius: 20px; text-align: center; max-width: 620px; width: 100%; border: 2px solid #f59e0b; max-height: 90vh; overflow-y: auto; }
+.win-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 16px 0; }
+.win-card { background: #1c2230; border-radius: 12px; padding: 10px; border-bottom: 4px solid #3b82f6; }
+.r-common { border-color: #4b69ff !important; }
+.r-rare { border-color: #8847ff !important; }
+.r-mythic { border-color: #d32ce6 !important; }
+.r-legendary { border-color: #eb4b4b !important; }
+.r-gold { border-color: #ffd700 !important; box-shadow: inset 0 0 22px rgba(255,215,0,0.24); }
+.status-bar { font-size: 12px; color: #9ca3af; margin-bottom: 8px; }
 </style>
 </head>
 <body>
 <div class="container">
 <header>
-<div class="logo">VIBE<span>CASE</span></div>
+<div class="logo">VIBE<span>CASE</span> CS2</div>
 <div class="balance-box">
-<div class="balance">💰 <span id="bal">1500</span> монет</div>
-<button class="btn-sec" onclick="addCoins()">+1000 монет</button>
+<div class="balance">💰 <span id="bal">1000</span> $</div>
+<button class="btn-sec" onclick="addCoins()">+1000 $</button>
 </div>
 </header>
 <div class="box">
-<div class="title" id="case-title">Выбран: Бомж-кейс</div>
-<div class="mult-bar" id="mult-bar"></div>
+<div class="title" id="case-title">Recoil Case</div>
+<div class="status-bar" id="api-status">Loading official CS2 skin textures...</div>
+<div class="controls-top" id="mult-bar"></div>
 <div class="tracks-wrap" id="tracks-wrap"></div>
-<button id="spin-btn" onclick="spin()">Открыть x1 за 50 монет</button>
+<div class="actions-bar">
+<button id="spin-btn" onclick="spin()">Open x1 for 60 $</button>
+<button id="auto-btn" class="btn-auto" onclick="toggleAuto()">Автопрокрут: ВЫКЛ</button>
 </div>
-<div class="title">Выбери кейс (6 шт.)</div>
+</div>
+<div class="title">CS2 Cases (9)</div>
 <div class="grid" id="cases"></div>
 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-<div class="title" style="margin:0;">Твой инвентарь (<span id="count">0</span>)</div>
-<button class="btn-sec" onclick="sellAll()">Продать всё</button>
+<div class="title" style="margin:0;">Inventory (<span id="count">0</span>)</div>
+<button class="btn-sec" onclick="sellAll()">Sell All</button>
 </div>
 <div class="inv-grid" id="inv"></div>
 </div>
 <div class="modal-bg" id="modal">
 <div class="modal">
-<div style="color:#9ca3af; font-size:13px;">ТВОЙ ДРОП:</div>
+<div style="color:#9ca3af; font-size:13px; letter-spacing:1px;">YOU UNBOXED:</div>
 <div class="win-list" id="win-list"></div>
-<p id="w-total" style="color:#fbbf24; font-weight:700; font-size:18px; margin-bottom:18px;">Итого: 0 монет</p>
+<p id="w-total" style="color:#fbbf24; font-weight:700; font-size:18px; margin-bottom:18px;">Total: 0 $</p>
 <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-<button class="btn-sec" onclick="keep()">Забрать всё в инвентарь</button>
-<button onclick="sellNow()">Продать всё сразу</button>
+<button class="btn-sec" onclick="keep()">Keep All</button>
+<button onclick="sellNow()">Sell All Now</button>
 </div>
 </div>
 </div>
 <script>
+const FALLBACK_IMG = 'githubusercontent.com';
+let SKIN_IMAGES = {};
+let CRATE_IMAGES = {};
 const CASES = new Array(
-{ id: 0, name: 'Бомж-кейс', price: 50, icon: '🗑️', items: new Array(
-{ name: 'P250 | Песчаная буря', icon: '🔫', price: 35, r: 'common', w: 42 },
-{ name: 'MP7 | Городской риск', icon: '🔫', price: 75, r: 'rare', w: 33 },
-{ name: 'AK-47 | Элитное снаряжение', icon: '💥', price: 160, r: 'mythic', w: 17 },
-{ name: 'M4A4 | Безлюдный космос', icon: '🚀', price: 350, r: 'legendary', w: 6 },
-{ name: 'Тычковые ножи | Ночь', icon: '🗡️', price: 900, r: 'gold', w: 2 }
+{ id: 0, name: 'Recoil Case', crateKey: 'Recoil Case', price: 60, items: new Array(
+{ name: 'Glock-18 | Winterized', price: 15, r: 'common', w: 46 },
+{ name: 'UMP-45 | Roadblock', price: 32, r: 'common', w: 28 },
+{ name: 'P250 | Visions', price: 95, r: 'rare', w: 16 },
+{ name: 'AK-47 | Ice Coaled', price: 240, r: 'mythic', w: 7 },
+{ name: 'USP-S | Printstream', price: 680, r: 'legendary', w: 2.3 },
+{ name: '★ Sport Gloves | Slingshot', price: 2400, r: 'gold', w: 0.7 }
 )},
-{ id: 1, name: 'Стартовый кейс', price: 150, icon: '📦', items: new Array(
-{ name: 'Glock-18 | Водяной', icon: '💧', price: 110, r: 'common', w: 40 },
-{ name: 'USP-S | Извилины', icon: '🐍', price: 240, r: 'rare', w: 32 },
-{ name: 'AK-47 | Красная линия', icon: '💥', price: 480, r: 'mythic', w: 18 },
-{ name: 'AWP | Азимов', icon: '🎯', price: 1100, r: 'legendary', w: 8 },
-{ name: 'Керамбит | Автотроника', icon: '🗡️', price: 2800, r: 'gold', w: 2 }
+{ id: 1, name: 'Fracture Case', crateKey: 'Fracture Case', price: 150, items: new Array(
+{ name: 'P2000 | Gnarled', price: 40, r: 'common', w: 45 },
+{ name: 'MP5-SD | Kitbash', price: 85, r: 'common', w: 27 },
+{ name: 'Glock-18 | Vogue', price: 210, r: 'rare', w: 17 },
+{ name: 'M4A4 | Tooth Fairy', price: 460, r: 'mythic', w: 7.5 },
+{ name: 'AK-47 | Legion of Anubis', price: 1150, r: 'legendary', w: 2.7 },
+{ name: '★ Skeleton Knife | Fade', price: 4200, r: 'gold', w: 0.8 }
 )},
-{ id: 2, name: 'Кибер-ящик', price: 400, icon: '🧰', items: new Array(
-{ name: 'M4A1-S | Поток информации', icon: '⚡', price: 320, r: 'common', w: 38 },
-{ name: 'Desert Eagle | Пламя', icon: '🔥', price: 650, r: 'rare', w: 32 },
-{ name: 'AK-47 | Неоновый гонщик', icon: '🏎️', price: 1200, r: 'mythic', w: 19 },
-{ name: 'AWP | Гунгнир', icon: '🐉', price: 2600, r: 'legendary', w: 8.5 },
-{ name: 'Нож-бабочка | Волны', icon: '🦋', price: 5500, r: 'gold', w: 2.5 }
+{ id: 2, name: 'Asiimov Collection', crateKey: 'Operation Phoenix Weapon Case', price: 350, items: new Array(
+{ name: 'P250 | Asiimov', price: 110, r: 'common', w: 46 },
+{ name: 'P90 | Asiimov', price: 230, r: 'rare', w: 27 },
+{ name: 'AK-47 | Asiimov', price: 540, r: 'mythic', w: 16 },
+{ name: 'M4A4 | Asiimov', price: 1250, r: 'legendary', w: 7.5 },
+{ name: 'AWP | Asiimov', price: 2400, r: 'legendary', w: 2.7 },
+{ name: '★ Karambit | Tiger Tooth', price: 6500, r: 'gold', w: 0.8 }
 )},
-{ id: 3, name: 'Снайперский арсенал', price: 800, icon: '🎯', items: new Array(
-{ name: 'SSG 08 | Кровь в воде', icon: '🦈', price: 600, r: 'rare', w: 40 },
-{ name: 'AWP | Скоростной зверь', icon: '🐆', price: 1350, r: 'mythic', w: 32 },
-{ name: 'AWP | Медуза', icon: '🪼', price: 3100, r: 'legendary', w: 18 },
-{ name: 'AWP | История о драконе', icon: '🐲', price: 8500, r: 'gold', w: 7.5 },
-{ name: 'Штык-нож M9 | Мраморный градиент', icon: '⚔️', price: 12000, r: 'gold', w: 2.5 }
+{ id: 3, name: 'Printstream Case', crateKey: 'Operation Broken Fang Case', price: 550, items: new Array(
+{ name: 'CZ75-Auto | Tuxedo', price: 160, r: 'common', w: 47 },
+{ name: 'MAC-10 | Whitefish', price: 320, r: 'rare', w: 27 },
+{ name: 'USP-S | Printstream', price: 780, r: 'mythic', w: 15 },
+{ name: 'Desert Eagle | Printstream', price: 1550, r: 'legendary', w: 7.5 },
+{ name: 'M4A1-S | Printstream', price: 3200, r: 'legendary', w: 2.7 },
+{ name: '★ Butterfly Knife | Doppler', price: 9200, r: 'gold', w: 0.8 }
 )},
-{ id: 4, name: 'Тайный сейф', price: 1500, icon: '💎', items: new Array(
-{ name: 'AK-47 | Вулкан', icon: '🌋', price: 1200, r: 'rare', w: 38 },
-{ name: 'M4A4 | Вой', icon: '🐺', price: 2700, r: 'mythic', w: 32 },
-{ name: 'AK-47 | Дикий лотос', icon: '🪷', price: 5200, r: 'legendary', w: 19 },
-{ name: 'AWP | История о драконе', icon: '🐲', price: 8500, r: 'gold', w: 8 },
-{ name: 'Перчатки | Ящик Пандоры', icon: '🧤', price: 16000, r: 'gold', w: 3 }
+{ id: 4, name: 'Huntsman & Vulcan', crateKey: 'Huntsman Weapon Case', price: 800, items: new Array(
+{ name: 'Tec-9 | Isaac', price: 220, r: 'common', w: 46 },
+{ name: 'USP-S | Caiman', price: 480, r: 'rare', w: 28 },
+{ name: 'M4A1-S | Atomic Alloy', price: 1100, r: 'mythic', w: 15 },
+{ name: 'AK-47 | Vulcan', price: 2800, r: 'legendary', w: 7.8 },
+{ name: 'M4A4 | Howl', price: 6400, r: 'legendary', w: 2.4 },
+{ name: '★ Huntsman Knife | Doppler', price: 11500, r: 'gold', w: 0.8 }
 )},
-{ id: 5, name: 'Ножевой элитный', price: 3000, icon: '👑', items: new Array(
-{ name: 'Складной нож | Градиент', icon: '🔪', price: 2400, r: 'mythic', w: 40 },
-{ name: 'Коготь | Убийство', icon: '🦅', price: 4800, r: 'legendary', w: 32 },
-{ name: 'Керамбит | Волны Рубин', icon: '♦️', price: 9500, r: 'gold', w: 17 },
-{ name: 'Нож-бабочка | Изумруд', icon: '💚', price: 17500, r: 'gold', w: 8 },
-{ name: 'Золотой Керамбит Императора', icon: '👑', price: 25000, r: 'gold', w: 3 }
+{ id: 5, name: 'Sniper Elite Case', crateKey: 'Chroma 2 Case', price: 1200, items: new Array(
+{ name: 'SSG 08 | Dragonfire', price: 360, r: 'common', w: 46 },
+{ name: 'AWP | Hyper Beast', price: 780, r: 'rare', w: 28 },
+{ name: 'AWP | Containment Breach', price: 1850, r: 'mythic', w: 15 },
+{ name: 'AWP | Fade', price: 4200, r: 'legendary', w: 7.6 },
+{ name: 'AWP | Gungnir', price: 9800, r: 'gold', w: 2.6 },
+{ name: '★ M9 Bayonet | Lore', price: 14500, r: 'gold', w: 0.8 }
+)},
+{ id: 6, name: 'Cobblestone Souvenir', crateKey: 'ESL One Cologne 2014 Cobblestone Souvenir Package', price: 2500, items: new Array(
+{ name: 'USP-S | Royal Blue', price: 650, r: 'common', w: 48 },
+{ name: 'P2000 | Chainmail', price: 1400, r: 'rare', w: 27 },
+{ name: 'CZ75-Auto | Chalice', price: 3200, r: 'mythic', w: 14.5 },
+{ name: 'M4A1-S | Knight', price: 6800, r: 'legendary', w: 7.2 },
+{ name: 'AWP | Dragon Lore', price: 16500, r: 'gold', w: 2.5 },
+{ name: '★ Karambit | Crimson Web', price: 22000, r: 'gold', w: 0.8 }
+)},
+{ id: 7, name: 'Wild Lotus Vault', crateKey: 'Operation Riptide Case', price: 3500, items: new Array(
+{ name: 'MP9 | Wild Lily', price: 950, r: 'common', w: 47 },
+{ name: 'Desert Eagle | Emerald Jörmungandr', price: 2100, r: 'rare', w: 27 },
+{ name: 'AK-47 | Gold Arabesque', price: 5400, r: 'mythic', w: 15 },
+{ name: 'AK-47 | Wild Lotus', price: 12500, r: 'legendary', w: 7.6 },
+{ name: '★ Butterfly Knife | Gamma Doppler', price: 24000, r: 'gold', w: 2.6 },
+{ name: '★ Sport Gloves | Pandora's Box', price: 28000, r: 'gold', w: 0.8 }
+)},
+{ id: 8, name: 'All Knives God Case', crateKey: 'Dreams & Nightmares Case', price: 5000, items: new Array(
+{ name: '★ Navaja Knife | Rust Coat', price: 1600, r: 'common', w: 45 },
+{ name: '★ Flip Knife | Autotronic', price: 3400, r: 'rare', w: 28 },
+{ name: '★ Talon Knife | Marble Fade', price: 6800, r: 'mythic', w: 15 },
+{ name: '★ M9 Bayonet | Doppler', price: 14500, r: 'legendary', w: 8 },
+{ name: '★ Karambit | Gamma Doppler', price: 25000, r: 'gold', w: 3 },
+{ name: '★ Butterfly Knife | Fade', price: 35000, r: 'gold', w: 1 }
 )}
 );
 const MULTS = new Array(1, 2, 3, 5, 10);
-let bal = Number(localStorage.getItem('vc_bal')) || 1500;
-let inv = JSON.parse(localStorage.getItem('vc_inv') || 'null') || new Array();
+let bal = Number(localStorage.getItem('vc_bal_cs2')) || 1000;
+let inv = JSON.parse(localStorage.getItem('vc_inv_cs2') || 'null') || new Array();
 let cur = CASES.at(0);
 let mult = 1;
 let spinning = false;
+let autoSpin = false;
 let wonBatch = new Array();
+function normName(str) {
+return str.toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+function getSkinImg(name) {
+const key = normName(name);
+if (SKIN_IMAGES[key]) return SKIN_IMAGES[key];
+const noStar = normName(name.replace('★', ''));
+if (SKIN_IMAGES[noStar]) return SKIN_IMAGES[noStar];
+return FALLBACK_IMG;
+}
+function getCrateImg(crateKey) {
+const key = normName(crateKey);
+return CRATE_IMAGES[key] || FALLBACK_IMG;
+}
+async function loadCS2Textures() {
+try {
+const [skinsRes, cratesRes] = await Promise.all(new Array(
+fetch('https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/skins.json'),
+fetch('githubusercontent.com')
+));
+const skins = await skinsRes.json();
+const crates = await cratesRes.json();
+skins.forEach(s => {
+if (s.name && s.image) {
+SKIN_IMAGES[normName(s.name)] = s.image;
+SKIN_IMAGES[normName(s.name.replace('★', ''))] = s.image;
+}
+});
+crates.forEach(c => {
+if (c.name && c.image) {
+CRATE_IMAGES[normName(c.name)] = c.image;
+}
+});
+document.getElementById('api-status').textContent = 'Official CS2 3D Skins Loaded ✔';
+drawCases();
+fillTracks();
+drawInv();
+} catch (e) {
+document.getElementById('api-status').textContent = 'Offline texture fallback mode';
+}
+}
 function save() {
-localStorage.setItem('vc_bal', bal);
-localStorage.setItem('vc_inv', JSON.stringify(inv));
+localStorage.setItem('vc_bal_cs2', bal);
+localStorage.setItem('vc_inv_cs2', JSON.stringify(inv));
 document.getElementById('bal').textContent = bal;
 drawInv();
 }
 function addCoins() { bal += 1000; save(); }
 function updateBtn() {
-document.getElementById('spin-btn').textContent = 'Открыть x' + mult + ' за ' + (cur.price * mult) + ' монет';
+document.getElementById('spin-btn').textContent = 'Open x' + mult + ' for ' + (cur.price * mult) + ' $';
+}
+function toggleAuto() {
+autoSpin = !autoSpin;
+const b = document.getElementById('auto-btn');
+if (autoSpin) {
+b.textContent = 'Автопрокрут: ВКЛ (Стоп)';
+b.classList.add('on');
+if (!spinning) spin();
+} else {
+b.textContent = 'Автопрокрут: ВЫКЛ';
+b.classList.remove('on');
+}
+}
+function stopAuto() {
+autoSpin = false;
+const b = document.getElementById('auto-btn');
+b.textContent = 'Автопрокрут: ВЫКЛ';
+b.classList.remove('on');
 }
 function drawMults() {
 const bar = document.getElementById('mult-bar');
@@ -165,11 +268,12 @@ el.innerHTML = '';
 CASES.forEach(c => {
 const d = document.createElement('div');
 d.className = 'case' + (c.id === cur.id ? ' active' : '');
-d.innerHTML = '<div style="font-size:48px;margin-bottom:8px">' + c.icon + '</div><div style="font-size:18px;font-weight:700;margin-bottom:4px">' + c.name + '</div><div style="color:#fbbf24;font-weight:700">💰 ' + c.price + ' монет</div>';
+const imgUrl = getCrateImg(c.crateKey);
+d.innerHTML = '<img class="case-img" src="' + imgUrl + '" alt=""><div style="font-size:15px;font-weight:700;margin-bottom:4px">' + c.name + '</div><div style="color:#fbbf24;font-weight:700;font-size:15px">' + c.price + ' $</div>';
 d.onclick = () => {
 if (spinning) return;
 cur = c;
-document.getElementById('case-title').textContent = 'Выбран: ' + cur.name;
+document.getElementById('case-title').textContent = cur.name;
 drawCases();
 updateBtn();
 fillTracks();
@@ -189,7 +293,8 @@ return items.at(0);
 function makeCard(it) {
 const d = document.createElement('div');
 d.className = 'item r-' + it.r;
-d.innerHTML = '<div class="icon">' + it.icon + '</div><div class="name">' + it.name + '</div>';
+const imgUrl = getSkinImg(it.name);
+d.innerHTML = '<img class="skin-img" src="' + imgUrl + '" alt=""><div class="name">' + it.name + '</div>';
 return d;
 }
 function fillTracks() {
@@ -211,7 +316,11 @@ wrap.appendChild(win);
 function spin() {
 if (spinning) return;
 const totalCost = cur.price * mult;
-if (bal < totalCost) { alert('Не хватает монет! Нужно ' + totalCost + ', нажми +1000 монет сверху'); return; }
+if (bal < totalCost) {
+stopAuto();
+alert('Not enough $! Need ' + totalCost + ' , click +1000 ');
+return;
+}
 spinning = true;
 bal -= totalCost;
 save();
@@ -241,18 +350,27 @@ const cardStep = 150;
 const centerOfWinner = (winIdx * cardStep) + (cardStep / 2);
 requestAnimationFrame(() => requestAnimationFrame(() => {
 tracks.forEach((trk, idx) => {
-const jitter = Math.floor(Math.random() * 20) - 10;
+const jitter = Math.floor(Math.random() * 18) - 9;
 const move = centerOfWinner - (winW / 2) + jitter;
-const dur = 3.8 + (idx * 0.12);
+const dur = autoSpin ? (2.2 + idx * 0.08) : (3.8 + idx * 0.12);
 trk.style.transition = 'transform ' + dur + 's cubic-bezier(0.12, 0.85, 0.22, 1)';
 trk.style.transform = 'translateX(-' + move + 'px)';
 });
 }));
-const waitMs = (3.8 + ((mult - 1) * 0.12) + 0.25) * 1000;
+const baseDur = autoSpin ? 2.2 : 3.8;
+const stepDur = autoSpin ? 0.08 : 0.12;
+const waitMs = (baseDur + ((mult - 1) * stepDur) + 0.25) * 1000;
 setTimeout(() => {
 spinning = false;
 document.getElementById('spin-btn').disabled = false;
+if (autoSpin) {
+wonBatch.forEach(it => inv.unshift(it));
+wonBatch = new Array();
+save();
+setTimeout(() => { if (autoSpin) spin(); }, 350);
+} else {
 showModal();
+}
 }, waitMs);
 }
 function showModal() {
@@ -263,10 +381,10 @@ wonBatch.forEach(it => {
 total += it.price;
 const c = document.createElement('div');
 c.className = 'win-card r-' + it.r;
-c.innerHTML = '<div style="font-size:36px;margin-bottom:4px">' + it.icon + '</div><div style="font-size:12px;font-weight:600;margin-bottom:4px">' + it.name + '</div><div style="color:#fbbf24;font-weight:700;font-size:13px">💰 ' + it.price + '</div>';
+c.innerHTML = '<img class="skin-img" style="margin:0 auto 4px;display:block" src="' + getSkinImg(it.name) + '"><div style="font-size:11px;font-weight:600;margin-bottom:4px">' + it.name + '</div><div style="color:#fbbf24;font-weight:700;font-size:13px">' + it.price + ' $</div>';
 list.appendChild(c);
 });
-document.getElementById('w-total').textContent = 'Общая стоимость: ' + total + ' монет';
+document.getElementById('w-total').textContent = 'Total Value: ' + total + ' $';
 document.getElementById('modal').style.display = 'flex';
 }
 function keep() {
@@ -292,17 +410,17 @@ document.getElementById('count').textContent = inv.length;
 const el = document.getElementById('inv');
 el.innerHTML = '';
 if (!inv.length) {
-el.innerHTML = '<div style="color:#9ca3af">Инвентарь пуст</div>';
+el.innerHTML = '<div style="color:#9ca3af">Inventory is empty</div>';
 return;
 }
 inv.forEach((it, idx) => {
 const d = document.createElement('div');
 d.className = 'inv-card r-' + it.r;
-d.innerHTML = '<div><div class="icon">' + it.icon + '</div><div class="name">' + it.name + '</div><div style="color:#fbbf24;font-weight:700;margin:6px 0">💰 ' + it.price + '</div></div>';
+d.innerHTML = '<div><img class="skin-img" style="margin:0 auto 4px;display:block" src="' + getSkinImg(it.name) + '"><div class="name">' + it.name + '</div><div style="color:#fbbf24;font-weight:700;margin:6px 0;font-size:13px">' + it.price + ' $</div></div>';
 const btn = document.createElement('button');
 btn.className = 'btn-sec';
 btn.style.cssText = 'padding:6px;font-size:12px;width:100%';
-btn.textContent = 'Продать';
+btn.textContent = 'Sell';
 btn.onclick = () => { bal += it.price; inv.splice(idx, 1); save(); };
 d.appendChild(btn);
 el.appendChild(d);
@@ -314,6 +432,7 @@ drawCases();
 updateBtn();
 fillTracks();
 drawInv();
+loadCS2Textures();
 </script>
 </body>
 </html>
