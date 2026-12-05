@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>VIBE CASE</title>
+<style>
+• { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+body { background: #0f1117; color: #f3f4f6; padding: 20px; }
+.container { max-width: 1000px; margin: 0 auto; }
+header { display: flex; justify-content: space-between; align-items: center; background: #181b24; padding: 16px 24px; border-radius: 16px; border: 1px solid #2a3040; margin-bottom: 24px; }
+.logo { font-size: 24px; font-weight: 900; }
+.logo span { color: #f59e0b; }
+.balance-box { display: flex; align-items: center; gap: 12px; }
+.balance { background: #11141c; padding: 10px 18px; border-radius: 12px; font-weight: 700; font-size: 18px; color: #fbbf24; border: 1px solid #2e3446; }
+button { background: #f59e0b; color: #111; border: none; padding: 10px 18px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 15px; }
+button:hover { filter: brightness(1.1); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-sec { background: #2c3345; color: #f3f4f6; }
+.box { background: #181b24; padding: 24px; border-radius: 16px; border: 1px solid #2a3040; margin-bottom: 24px; text-align: center; }
+.window { position: relative; width: 100%; height: 150px; background: #0c0e14; border-radius: 12px; overflow: hidden; border: 2px solid #2d3448; margin: 16px 0; }
+.pointer { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; background: #ef4444; z-index: 10; box-shadow: 0 0 10px #ef4444; }
+.track { display: flex; align-items: center; height: 100%; }
+.item { min-width: 140px; height: 126px; margin: 0 5px; background: #212634; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px; border-bottom: 4px solid #3b82f6; flex-shrink: 0; }
+.icon { font-size: 38px; margin-bottom: 6px; }
+.name { font-size: 12px; font-weight: 600; text-align: center; }
+.title { font-size: 20px; font-weight: 700; margin-bottom: 14px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 28px; }
+.case { background: #181b24; border: 2px solid #2a3040; border-radius: 16px; padding: 20px; text-align: center; cursor: pointer; }
+.case.active { border-color: #f59e0b; background: #1e2330; }
+.inv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.inv-card { background: #181b24; border-radius: 12px; padding: 14px; text-align: center; border-bottom: 4px solid #3b82f6; display: flex; flex-direction: column; justify-content: space-between; }
+.modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: none; align-items: center; justify-content: center; z-index: 99; }
+.modal { background: #181b24; padding: 28px; border-radius: 20px; text-align: center; max-width: 340px; width: 90%; border: 2px solid #f59e0b; }
+.r-common { border-color: #3b82f6 !important; }
+.r-rare { border-color: #8b5cf6 !important; }
+.r-mythic { border-color: #ec4899 !important; }
+.r-legendary { border-color: #ef4444 !important; }
+.r-gold { border-color: #fbbf24 !important; box-shadow: inset 0 0 18px rgba(251,191,36,0.25); }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<div class="logo">VIBE<span>CASE</span></div>
+<div class="balance-box">
+<div class="balance">💰 <span id="bal">1000</span> монет</div>
+<button class="btn-sec" onclick="addCoins()">+500 монет</button>
+</div>
+</header>
+<div class="box">
+<div class="title" id="case-title">Выбран: Стартовый кейс</div>
+<div class="window">
+<div class="pointer"></div>
+<div class="track" id="track"></div>
+</div>
+<button id="spin-btn" onclick="spin()">Открыть за 100 монет</button>
+</div>
+<div class="title">Выбери кейс</div>
+<div class="grid" id="cases"></div>
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+<div class="title" style="margin:0;">Твой инвентарь (<span id="count">0</span>)</div>
+<button class="btn-sec" onclick="sellAll()">Продать всё</button>
+</div>
+<div class="inv-grid" id="inv"></div>
+</div>
+<div class="modal-bg" id="modal">
+<div class="modal">
+<div style="color:#9ca3af; font-size:13px;">ТЕБЕ ВЫПАЛО:</div>
+<div class="icon" id="w-icon" style="font-size:64px; margin:10px 0;">🔫</div>
+<h3 id="w-name" style="margin-bottom:6px;">Скин</h3>
+<p id="w-price" style="color:#fbbf24; font-weight:700; margin-bottom:18px;">0 монет</p>
+<div style="display:flex; gap:10px; justify-content:center;">
+<button class="btn-sec" onclick="keep()">В инвентарь</button>
+<button onclick="sellNow()">Продать</button>
+</div>
+</div>
+</div>
+<script>
+const CASES = new Array(
+{ id: 0, name: 'Стартовый кейс', price: 100, icon: '📦', items: new Array(
+{ name: 'Glock-18 | Песок', icon: '🔫', price: 40, r: 'common', w: 50 },
+{ name: 'MP9 | Неон', icon: '🔫', price: 85, r: 'rare', w: 30 },
+{ name: 'AK-47 | Красная линия', icon: '💥', price: 220, r: 'mythic', w: 14 },
+{ name: 'AWP | Азимов', icon: '🎯', price: 550, r: 'legendary', w: 5 },
+{ name: 'Керамбит | Градиент', icon: '🗡️', price: 1800, r: 'gold', w: 1 }
+)},
+{ id: 1, name: 'Кибер-ящик', price: 300, icon: '🧰', items: new Array(
+{ name: 'USP-S | Киберпанк', icon: '🔫', price: 130, r: 'common', w: 48 },
+{ name: 'M4A1-S | Поток', icon: '⚡', price: 290, r: 'rare', w: 30 },
+{ name: 'Deagle | Пламя', icon: '🔥', price: 680, r: 'mythic', w: 15 },
+{ name: 'AWP | Гунгнир', icon: '🐉', price: 1600, r: 'legendary', w: 5.5 },
+{ name: 'Нож-бабочка | Волны', icon: '🦋', price: 4500, r: 'gold', w: 1.5 }
+)},
+{ id: 2, name: 'Элитный сейф', price: 1000, icon: '💎', items: new Array(
+{ name: 'AK-47 | Вулкан', icon: '🌋', price: 450, r: 'rare', w: 45 },
+{ name: 'M4A4 | Вой', icon: '🐺', price: 1100, r: 'mythic', w: 32 },
+{ name: 'AWP | Драгон Лор', icon: '🐲', price: 3200, r: 'legendary', w: 18 },
+{ name: 'Перчатки | Пандора', icon: '🧤', price: 7500, r: 'gold', w: 3.5 },
+{ name: 'Золотой Керамбит', icon: '👑', price: 15000, r: 'gold', w: 1.5 }
+)}
+);
+let bal = Number(localStorage.getItem('vc_bal')) || 1000;
+let inv = JSON.parse(localStorage.getItem('vc_inv') || 'null') || new Array();
+let cur = CASES.at(0);
+let spinning = false;
+let won = null;
+function save() {
+localStorage.setItem('vc_bal', bal);
+localStorage.setItem('vc_inv', JSON.stringify(inv));
+document.getElementById('bal').textContent = bal;
+drawInv();
+}
+function addCoins() { bal += 500; save(); }
+function drawCases() {
+const el = document.getElementById('cases');
+el.innerHTML = '';
+CASES.forEach(c => {
+const d = document.createElement('div');
+d.className = 'case' + (c.id === cur.id ? ' active' : '');
+d.innerHTML = '<div style="font-size:50px;margin-bottom:8px">' + c.icon + '</div><div style="font-size:18px;font-weight:700;margin-bottom:4px">' + c.name + '</div><div style="color:#fbbf24;font-weight:700">💰 ' + c.price + ' монет</div>';
+d.onclick = () => {
+if (spinning) return;
+cur = c;
+document.getElementById('case-title').textContent = 'Выбран: ' + cur.name;
+document.getElementById('spin-btn').textContent = 'Открыть за ' + cur.price + ' монет';
+drawCases();
+fillTrack();
+};
+el.appendChild(d);
+});
+}
+function pick(items) {
+let sum = items.reduce((a, b) => a + b.w, 0);
+let r = Math.random() * sum;
+for (let it of items) {
+if (r < it.w) return it;
+r -= it.w;
+}
+return items.at(0);
+}
+function makeCard(it) {
+const d = document.createElement('div');
+d.className = 'item r-' + it.r;
+d.innerHTML = '<div class="icon">' + it.icon + '</div><div class="name">' + it.name + '</div>';
+return d;
+}
+function fillTrack() {
+const t = document.getElementById('track');
+t.style.transition = 'none';
+t.style.transform = 'translateX(0px)';
+t.innerHTML = '';
+for (let i = 0; i < 15; i++) t.appendChild(makeCard(cur.items.at(i % cur.items.length)));
+}
+function spin() {
+if (spinning) return;
+if (bal < cur.price) { alert('Не хватает монет! Нажми +500 монет'); return; }
+spinning = true;
+bal -= cur.price;
+save();
+document.getElementById('spin-btn').disabled = true;
+const winner = pick(cur.items);
+won = { ...winner, uid: Date.now() + Math.random() };
+const t = document.getElementById('track');
+t.style.transition = 'none';
+t.style.transform = 'translateX(0px)';
+t.innerHTML = '';
+const winIdx = 36;
+for (let i = 0; i < 45; i++) t.appendChild(makeCard(i === winIdx ? winner : pick(cur.items)));
+const winW = document.querySelector('.window').offsetWidth;
+const offset = Math.floor(Math.random() * 70) - 35;
+const move = (winIdx * 150) - (winW / 2) + 75 + offset;
+requestAnimationFrame(() => requestAnimationFrame(() => {
+t.style.transition = 'transform 4s cubic-bezier(0.12, 0.85, 0.22, 1)';
+t.style.transform = 'translateX(-' + move + 'px)';
+}));
+setTimeout(() => {
+spinning = false;
+document.getElementById('spin-btn').disabled = false;
+document.getElementById('w-icon').textContent = winner.icon;
+document.getElementById('w-name').textContent = winner.name;
+document.getElementById('w-price').textContent = 'Цена: ' + winner.price + ' монет';
+document.getElementById('modal').style.display = 'flex';
+}, 4150);
+}
+function keep() {
+if (won) inv.unshift(won);
+won = null;
+document.getElementById('modal').style.display = 'none';
+save();
+}
+function sellNow() {
+if (won) bal += won.price;
+won = null;
+document.getElementById('modal').style.display = 'none';
+save();
+}
+function sellAll() {
+if (!inv.length) return;
+bal += inv.reduce((a, b) => a + b.price, 0);
+inv = new Array();
+save();
+}
+function drawInv() {
+document.getElementById('count').textContent = inv.length;
+const el = document.getElementById('inv');
+el.innerHTML = '';
+if (!inv.length) {
+el.innerHTML = '<div style="color:#9ca3af">Инвентарь пуст</div>';
+return;
+}
+inv.forEach((it, idx) => {
+const d = document.createElement('div');
+d.className = 'inv-card r-' + it.r;
+d.innerHTML = '<div><div class="icon">' + it.icon + '</div><div class="name">' + it.name + '</div><div style="color:#fbbf24;font-weight:700;margin:6px 0">💰 ' + it.price + '</div></div>';
+const btn = document.createElement('button');
+btn.className = 'btn-sec';
+btn.style.cssText = 'padding:6px;font-size:12px;width:100%';
+btn.textContent = 'Продать';
+btn.onclick = () => { bal += it.price; inv.splice(idx, 1); save(); };
+d.appendChild(btn);
+el.appendChild(d);
+});
+}
+document.getElementById('bal').textContent = bal;
+drawCases();
+fillTrack();
+drawInv();
+</script>
+</body>
+</html>
