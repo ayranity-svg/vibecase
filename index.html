@@ -145,7 +145,7 @@ max-width: 620px; width: 100%; border: 1px solid var(--ice); max-height: 90vh; o
 </div>
 <div class="section-head">
 <div class="section-title">Официальные кейсы CS2 & QCOLD</div>
-<div id="tex-status" style="font-size:12px; color:var(--muted);">Загрузка текстур CS2...</div>
+<div id="tex-status" style="font-size:12px; color:var(--ice-bright);">Загрузка PNG-рендеров CS2...</div>
 </div>
 <div class="grid" id="cases"></div>
 <div class="section-head">
@@ -166,9 +166,8 @@ max-width: 620px; width: 100%; border: 1px solid var(--ice); max-height: 90vh; o
 </div>
 </div>
 <script>
-const H = 'https:' + '//';
-const API_URL = H + 'githubusercontent.com';
-const FALLBACK_PNG = H + 'githubusercontent.com';
+const API_URL = atob('aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL0J5TXlrZWwvQ1NHTy1BUEkvbWFpbi9wdWJsaWMvYXBpL2VuLw==');
+const PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="w3.org" width="100" height="70"><rect width="100" height="70" rx="8" fill="#152033"/><text x="50" y="40" font-size="13" font-family="sans-serif" fill="#38bdf8" text-anchor="middle">QCOLD</text></svg>');
 let SKIN_MAP = {};
 let CRATE_MAP = {};
 const CASES = new Array(
@@ -229,13 +228,15 @@ const CASES = new Array(
 { name: 'Karambit | Case Hardened', price: 18500, r: 'gold', w: 0.8 }
 )},
 { id: 7, name: 'QCOLD', customCover: 'q1.jpg', isQcold: true, price: 500, items: new Array(
-{ name: 'Note 15 | Emo Bangs', customImg: 'q2.jpg', price: 140, r: 'common', w: 34 },
-{ name: 'Side Profile | Sun Glow', customImg: 'q3.jpg', price: 260, r: 'rare', w: 26 },
-{ name: 'Park Walk | Black Cap', customImg: 'q6.jpg', price: 480, r: 'mythic', w: 18 },
-{ name: 'Aviator Squad | Duo', customImg: 'q4.jpg', price: 950, r: 'legendary', w: 11 },
-{ name: 'Tropical Coconut | Lei', customImg: 'q5.jpg', price: 1850, r: 'legendary', w: 6.5 },
-{ name: 'Felix Park | Special', customImg: 'q7.jpg', price: 3600, r: 'gold', w: 3.2 },
-{ name: '★ Burger King | Wanted', customImg: 'q1.jpg', price: 9999, r: 'gold', w: 1.3 }
+{ name: 'School Desk | Default', customImg: 'q2.jpg', price: 75, r: 'common', w: 26 },
+{ name: 'Note 15 | Emo Bangs', customImg: 'q2.jpg', price: 140, r: 'common', w: 22 },
+{ name: 'White Shirt | Stock', customImg: 'q6.jpg', price: 210, r: 'common', w: 16 },
+{ name: 'Side Profile | Sun Glow', customImg: 'q3.jpg', price: 390, r: 'rare', w: 14 },
+{ name: 'Park Walk | Black Cap', customImg: 'q6.jpg', price: 680, r: 'mythic', w: 10 },
+{ name: 'Aviator Squad | Duo', customImg: 'q4.jpg', price: 1250, r: 'legendary', w: 6 },
+{ name: 'Tropical Coconut | Lei', customImg: 'q5.jpg', price: 2200, r: 'legendary', w: 3.5 },
+{ name: 'Felix Park | Special', customImg: 'q7.jpg', price: 4200, r: 'gold', w: 1.8 },
+{ name: 'Burger King | Wanted', customImg: 'q1.jpg', price: 9999, r: 'gold', w: 0.7 }
 )}
 );
 const MULTS = new Array(1, 2, 3, 5, 10);
@@ -251,11 +252,11 @@ return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(
 }
 function getSkinUrl(it) {
 if (it.customImg) return it.customImg;
-return SKIN_MAP[cleanKey(it.name)] || FALLBACK_PNG;
+return SKIN_MAP[cleanKey(it.name)] || PLACEHOLDER;
 }
 function getCrateUrl(c) {
 if (c.customCover) return c.customCover;
-return CRATE_MAP[cleanKey(c.crateKey)] || FALLBACK_PNG;
+return CRATE_MAP[cleanKey(c.crateKey)] || PLACEHOLDER;
 }
 async function initCS2Images() {
 try {
@@ -275,12 +276,12 @@ if (c.name && c.image) {
 CRATE_MAP[cleanKey(c.name)] = c.image;
 }
 });
-document.getElementById('tex-status').textContent = 'Официальные PNG-рендеры CS2 загружены';
+document.getElementById('tex-status').textContent = 'Официальные PNG-рендеры CS2 загружены ✔';
 drawCases();
 fillTracks();
 drawInv();
 } catch (err) {
-document.getElementById('tex-status').textContent = 'Ошибка загрузки базы текстур';
+document.getElementById('tex-status').textContent = 'Не удалось загрузить базу CS2';
 }
 }
 function save() {
@@ -335,7 +336,7 @@ CASES.forEach(c => {
 const d = document.createElement('div');
 d.className = 'case' + (c.isQcold ? ' qcold-card' : '') + (c.id === cur.id ? ' active' : '');
 const imgCls = c.customCover ? 'case-img photo' : 'case-img';
-d.innerHTML = '<img class="' + imgCls + '" src="' + getCrateUrl(c) + '" alt=""><div class="case-name">' + c.name + '</div><div class="case-price">' + c.price + ' $</div>';
+d.innerHTML = '<img class="' + imgCls + '" src="' + getCrateUrl(c) + '" onerror="this.src=PLACEHOLDER" alt=""><div class="case-name">' + c.name + '</div><div class="case-price">' + c.price + ' $</div>';
 d.onclick = () => {
 if (spinning) return;
 cur = c;
@@ -360,7 +361,7 @@ function makeCard(it) {
 const d = document.createElement('div');
 d.className = 'item r-' + it.r;
 const imgCls = it.customImg ? 'skin-img photo' : 'skin-img';
-d.innerHTML = '<img class="' + imgCls + '" src="' + getSkinUrl(it) + '" alt=""><div class="name">' + it.name + '</div>';
+d.innerHTML = '<img class="' + imgCls + '" src="' + getSkinUrl(it) + '" onerror="this.src=PLACEHOLDER" alt=""><div class="name">' + it.name + '</div>';
 return d;
 }
 function fillTracks() {
@@ -448,7 +449,7 @@ total += it.price;
 const c = document.createElement('div');
 c.className = 'win-card r-' + it.r;
 const imgCls = it.customImg ? 'skin-img photo' : 'skin-img';
-c.innerHTML = '<img class="' + imgCls + '" style="margin:0 auto 4px;display:block" src="' + getSkinUrl(it) + '"><div style="font-size:11px;font-weight:600;margin-bottom:4px">' + it.name + '</div><div style="color:var(--ice-bright);font-weight:700;font-size:13px">' + it.price + ' $</div>';
+c.innerHTML = '<img class="' + imgCls + '" style="margin:0 auto 4px;display:block" src="' + getSkinUrl(it) + '" onerror="this.src=PLACEHOLDER"><div style="font-size:11px;font-weight:600;margin-bottom:4px">' + it.name + '</div><div style="color:var(--ice-bright);font-weight:700;font-size:13px">' + it.price + ' $</div>';
 list.appendChild(c);
 });
 document.getElementById('w-total').textContent = 'Общая стоимость: ' + total + ' $';
@@ -484,7 +485,7 @@ inv.forEach((it, idx) => {
 const d = document.createElement('div');
 d.className = 'inv-card r-' + it.r;
 const imgCls = it.customImg ? 'skin-img photo' : 'skin-img';
-d.innerHTML = '<div><img class="' + imgCls + '" style="margin:0 auto 4px;display:block" src="' + getSkinUrl(it) + '"><div class="name">' + it.name + '</div><div style="color:var(--ice-bright);font-weight:700;margin:6px 0;font-size:13px">' + it.price + ' $</div></div>';
+d.innerHTML = '<div><img class="' + imgCls + '" style="margin:0 auto 4px;display:block" src="' + getSkinUrl(it) + '" onerror="this.src=PLACEHOLDER"><div class="name">' + it.name + '</div><div style="color:var(--ice-bright);font-weight:700;margin:6px 0;font-size:13px">' + it.price + ' $</div></div>';
 const btn = document.createElement('button');
 btn.className = 'btn-sec';
 btn.style.cssText = 'padding:6px;font-size:12px;width:100%';
