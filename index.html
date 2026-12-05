@@ -2,40 +2,48 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<title>VIBE CASE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIBE CASE — Симулятор кейсов</title>
 <style>
 • { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
 body { background: #0f1117; color: #f3f4f6; padding: 20px; }
-.container { max-width: 1000px; margin: 0 auto; }
-header { display: flex; justify-content: space-between; align-items: center; background: #181b24; padding: 16px 24px; border-radius: 16px; border: 1px solid #2a3040; margin-bottom: 24px; }
+.container { max-width: 1050px; margin: 0 auto; }
+header { display: flex; justify-content: space-between; align-items: center; background: #181b24; padding: 16px 24px; border-radius: 16px; border: 1px solid #2a3040; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
 .logo { font-size: 24px; font-weight: 900; }
 .logo span { color: #f59e0b; }
 .balance-box { display: flex; align-items: center; gap: 12px; }
 .balance { background: #11141c; padding: 10px 18px; border-radius: 12px; font-weight: 700; font-size: 18px; color: #fbbf24; border: 1px solid #2e3446; }
-button { background: #f59e0b; color: #111; border: none; padding: 10px 18px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 15px; }
+button { background: #f59e0b; color: #111; border: none; padding: 10px 18px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 15px; transition: 0.15s; }
 button:hover { filter: brightness(1.1); }
 button:disabled { opacity: 0.5; cursor: not-allowed; }
 .btn-sec { background: #2c3345; color: #f3f4f6; }
 .box { background: #181b24; padding: 24px; border-radius: 16px; border: 1px solid #2a3040; margin-bottom: 24px; text-align: center; }
-.window { position: relative; width: 100%; height: 150px; background: #0c0e14; border-radius: 12px; overflow: hidden; border: 2px solid #2d3448; margin: 16px 0; }
-.pointer { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; background: #ef4444; z-index: 10; box-shadow: 0 0 10px #ef4444; }
+.mult-bar { display: flex; justify-content: center; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+.mult-btn { background: #212634; color: #9ca3af; padding: 7px 15px; font-size: 14px; border: 1px solid #2e3446; }
+.mult-btn.active { background: #f59e0b; color: #111; border-color: #f59e0b; }
+.tracks-wrap { display: flex; flex-direction: column; gap: 10px; margin: 16px 0; }
+.window { position: relative; width: 100%; height: 136px; background: #0c0e14; border-radius: 12px; overflow: hidden; border: 2px solid #2d3448; }
+.pointer { position: absolute; top: 0; bottom: 0; left: 50%; width: 4px; margin-left: -2px; background: #ef4444; z-index: 10; box-shadow: 0 0 12px #ef4444; }
 .track { display: flex; align-items: center; height: 100%; }
-.item { min-width: 140px; height: 126px; margin: 0 5px; background: #212634; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px; border-bottom: 4px solid #3b82f6; flex-shrink: 0; }
-.icon { font-size: 38px; margin-bottom: 6px; }
-.name { font-size: 12px; font-weight: 600; text-align: center; }
+.item { width: 140px; min-width: 140px; height: 114px; margin: 0 5px; background: #212634; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px; border-bottom: 4px solid #3b82f6; flex-shrink: 0; }
+.icon { font-size: 34px; margin-bottom: 4px; }
+.name { font-size: 11px; font-weight: 600; text-align: center; }
 .title { font-size: 20px; font-weight: 700; margin-bottom: 14px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 28px; }
-.case { background: #181b24; border: 2px solid #2a3040; border-radius: 16px; padding: 20px; text-align: center; cursor: pointer; }
+.case { background: #181b24; border: 2px solid #2a3040; border-radius: 16px; padding: 20px; text-align: center; cursor: pointer; transition: 0.15s; }
+.case:hover { border-color: #f59e0b; transform: translateY(-2px); }
 .case.active { border-color: #f59e0b; background: #1e2330; }
-.inv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.inv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 12px; }
 .inv-card { background: #181b24; border-radius: 12px; padding: 14px; text-align: center; border-bottom: 4px solid #3b82f6; display: flex; flex-direction: column; justify-content: space-between; }
-.modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: none; align-items: center; justify-content: center; z-index: 99; }
-.modal { background: #181b24; padding: 28px; border-radius: 20px; text-align: center; max-width: 340px; width: 90%; border: 2px solid #f59e0b; }
+.modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.82); display: none; align-items: center; justify-content: center; z-index: 99; padding: 16px; }
+.modal { background: #181b24; padding: 24px; border-radius: 20px; text-align: center; max-width: 560px; width: 100%; border: 2px solid #f59e0b; max-height: 90vh; overflow-y: auto; }
+.win-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin: 16px 0; }
+.win-card { background: #212634; border-radius: 12px; padding: 10px; border-bottom: 4px solid #3b82f6; }
 .r-common { border-color: #3b82f6 !important; }
 .r-rare { border-color: #8b5cf6 !important; }
 .r-mythic { border-color: #ec4899 !important; }
 .r-legendary { border-color: #ef4444 !important; }
-.r-gold { border-color: #fbbf24 !important; box-shadow: inset 0 0 18px rgba(251,191,36,0.25); }
+.r-gold { border-color: #fbbf24 !important; box-shadow: inset 0 0 18px rgba(251,191,36,0.28); }
 </style>
 </head>
 <body>
@@ -43,19 +51,17 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 <header>
 <div class="logo">VIBE<span>CASE</span></div>
 <div class="balance-box">
-<div class="balance">💰 <span id="bal">1000</span> монет</div>
-<button class="btn-sec" onclick="addCoins()">+500 монет</button>
+<div class="balance">💰 <span id="bal">1500</span> монет</div>
+<button class="btn-sec" onclick="addCoins()">+1000 монет</button>
 </div>
 </header>
 <div class="box">
-<div class="title" id="case-title">Выбран: Стартовый кейс</div>
-<div class="window">
-<div class="pointer"></div>
-<div class="track" id="track"></div>
+<div class="title" id="case-title">Выбран: Бомж-кейс</div>
+<div class="mult-bar" id="mult-bar"></div>
+<div class="tracks-wrap" id="tracks-wrap"></div>
+<button id="spin-btn" onclick="spin()">Открыть x1 за 50 монет</button>
 </div>
-<button id="spin-btn" onclick="spin()">Открыть за 100 монет</button>
-</div>
-<div class="title">Выбери кейс</div>
+<div class="title">Выбери кейс (6 шт.)</div>
 <div class="grid" id="cases"></div>
 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
 <div class="title" style="margin:0;">Твой инвентарь (<span id="count">0</span>)</div>
@@ -65,66 +71,108 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 </div>
 <div class="modal-bg" id="modal">
 <div class="modal">
-<div style="color:#9ca3af; font-size:13px;">ТЕБЕ ВЫПАЛО:</div>
-<div class="icon" id="w-icon" style="font-size:64px; margin:10px 0;">🔫</div>
-<h3 id="w-name" style="margin-bottom:6px;">Скин</h3>
-<p id="w-price" style="color:#fbbf24; font-weight:700; margin-bottom:18px;">0 монет</p>
-<div style="display:flex; gap:10px; justify-content:center;">
-<button class="btn-sec" onclick="keep()">В инвентарь</button>
-<button onclick="sellNow()">Продать</button>
+<div style="color:#9ca3af; font-size:13px;">ТВОЙ ДРОП:</div>
+<div class="win-list" id="win-list"></div>
+<p id="w-total" style="color:#fbbf24; font-weight:700; font-size:18px; margin-bottom:18px;">Итого: 0 монет</p>
+<div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+<button class="btn-sec" onclick="keep()">Забрать всё в инвентарь</button>
+<button onclick="sellNow()">Продать всё сразу</button>
 </div>
 </div>
 </div>
 <script>
 const CASES = new Array(
-{ id: 0, name: 'Стартовый кейс', price: 100, icon: '📦', items: new Array(
-{ name: 'Glock-18 | Песок', icon: '🔫', price: 40, r: 'common', w: 50 },
-{ name: 'MP9 | Неон', icon: '🔫', price: 85, r: 'rare', w: 30 },
-{ name: 'AK-47 | Красная линия', icon: '💥', price: 220, r: 'mythic', w: 14 },
-{ name: 'AWP | Азимов', icon: '🎯', price: 550, r: 'legendary', w: 5 },
-{ name: 'Керамбит | Градиент', icon: '🗡️', price: 1800, r: 'gold', w: 1 }
+{ id: 0, name: 'Бомж-кейс', price: 50, icon: '🗑️', items: new Array(
+{ name: 'P250 | Песчаная буря', icon: '🔫', price: 35, r: 'common', w: 42 },
+{ name: 'MP7 | Городской риск', icon: '🔫', price: 75, r: 'rare', w: 33 },
+{ name: 'AK-47 | Элитное снаряжение', icon: '💥', price: 160, r: 'mythic', w: 17 },
+{ name: 'M4A4 | Безлюдный космос', icon: '🚀', price: 350, r: 'legendary', w: 6 },
+{ name: 'Тычковые ножи | Ночь', icon: '🗡️', price: 900, r: 'gold', w: 2 }
 )},
-{ id: 1, name: 'Кибер-ящик', price: 300, icon: '🧰', items: new Array(
-{ name: 'USP-S | Киберпанк', icon: '🔫', price: 130, r: 'common', w: 48 },
-{ name: 'M4A1-S | Поток', icon: '⚡', price: 290, r: 'rare', w: 30 },
-{ name: 'Deagle | Пламя', icon: '🔥', price: 680, r: 'mythic', w: 15 },
-{ name: 'AWP | Гунгнир', icon: '🐉', price: 1600, r: 'legendary', w: 5.5 },
-{ name: 'Нож-бабочка | Волны', icon: '🦋', price: 4500, r: 'gold', w: 1.5 }
+{ id: 1, name: 'Стартовый кейс', price: 150, icon: '📦', items: new Array(
+{ name: 'Glock-18 | Водяной', icon: '💧', price: 110, r: 'common', w: 40 },
+{ name: 'USP-S | Извилины', icon: '🐍', price: 240, r: 'rare', w: 32 },
+{ name: 'AK-47 | Красная линия', icon: '💥', price: 480, r: 'mythic', w: 18 },
+{ name: 'AWP | Азимов', icon: '🎯', price: 1100, r: 'legendary', w: 8 },
+{ name: 'Керамбит | Автотроника', icon: '🗡️', price: 2800, r: 'gold', w: 2 }
 )},
-{ id: 2, name: 'Элитный сейф', price: 1000, icon: '💎', items: new Array(
-{ name: 'AK-47 | Вулкан', icon: '🌋', price: 450, r: 'rare', w: 45 },
-{ name: 'M4A4 | Вой', icon: '🐺', price: 1100, r: 'mythic', w: 32 },
-{ name: 'AWP | Драгон Лор', icon: '🐲', price: 3200, r: 'legendary', w: 18 },
-{ name: 'Перчатки | Пандора', icon: '🧤', price: 7500, r: 'gold', w: 3.5 },
-{ name: 'Золотой Керамбит', icon: '👑', price: 15000, r: 'gold', w: 1.5 }
+{ id: 2, name: 'Кибер-ящик', price: 400, icon: '🧰', items: new Array(
+{ name: 'M4A1-S | Поток информации', icon: '⚡', price: 320, r: 'common', w: 38 },
+{ name: 'Desert Eagle | Пламя', icon: '🔥', price: 650, r: 'rare', w: 32 },
+{ name: 'AK-47 | Неоновый гонщик', icon: '🏎️', price: 1200, r: 'mythic', w: 19 },
+{ name: 'AWP | Гунгнир', icon: '🐉', price: 2600, r: 'legendary', w: 8.5 },
+{ name: 'Нож-бабочка | Волны', icon: '🦋', price: 5500, r: 'gold', w: 2.5 }
+)},
+{ id: 3, name: 'Снайперский арсенал', price: 800, icon: '🎯', items: new Array(
+{ name: 'SSG 08 | Кровь в воде', icon: '🦈', price: 600, r: 'rare', w: 40 },
+{ name: 'AWP | Скоростной зверь', icon: '🐆', price: 1350, r: 'mythic', w: 32 },
+{ name: 'AWP | Медуза', icon: '🪼', price: 3100, r: 'legendary', w: 18 },
+{ name: 'AWP | История о драконе', icon: '🐲', price: 8500, r: 'gold', w: 7.5 },
+{ name: 'Штык-нож M9 | Мраморный градиент', icon: '⚔️', price: 12000, r: 'gold', w: 2.5 }
+)},
+{ id: 4, name: 'Тайный сейф', price: 1500, icon: '💎', items: new Array(
+{ name: 'AK-47 | Вулкан', icon: '🌋', price: 1200, r: 'rare', w: 38 },
+{ name: 'M4A4 | Вой', icon: '🐺', price: 2700, r: 'mythic', w: 32 },
+{ name: 'AK-47 | Дикий лотос', icon: '🪷', price: 5200, r: 'legendary', w: 19 },
+{ name: 'AWP | История о драконе', icon: '🐲', price: 8500, r: 'gold', w: 8 },
+{ name: 'Перчатки | Ящик Пандоры', icon: '🧤', price: 16000, r: 'gold', w: 3 }
+)},
+{ id: 5, name: 'Ножевой элитный', price: 3000, icon: '👑', items: new Array(
+{ name: 'Складной нож | Градиент', icon: '🔪', price: 2400, r: 'mythic', w: 40 },
+{ name: 'Коготь | Убийство', icon: '🦅', price: 4800, r: 'legendary', w: 32 },
+{ name: 'Керамбит | Волны Рубин', icon: '♦️', price: 9500, r: 'gold', w: 17 },
+{ name: 'Нож-бабочка | Изумруд', icon: '💚', price: 17500, r: 'gold', w: 8 },
+{ name: 'Золотой Керамбит Императора', icon: '👑', price: 25000, r: 'gold', w: 3 }
 )}
 );
-let bal = Number(localStorage.getItem('vc_bal')) || 1000;
+const MULTS = new Array(1, 2, 3, 5, 10);
+let bal = Number(localStorage.getItem('vc_bal')) || 1500;
 let inv = JSON.parse(localStorage.getItem('vc_inv') || 'null') || new Array();
 let cur = CASES.at(0);
+let mult = 1;
 let spinning = false;
-let won = null;
+let wonBatch = new Array();
 function save() {
 localStorage.setItem('vc_bal', bal);
 localStorage.setItem('vc_inv', JSON.stringify(inv));
 document.getElementById('bal').textContent = bal;
 drawInv();
 }
-function addCoins() { bal += 500; save(); }
+function addCoins() { bal += 1000; save(); }
+function updateBtn() {
+document.getElementById('spin-btn').textContent = 'Открыть x' + mult + ' за ' + (cur.price * mult) + ' монет';
+}
+function drawMults() {
+const bar = document.getElementById('mult-bar');
+bar.innerHTML = '';
+MULTS.forEach(m => {
+const b = document.createElement('button');
+b.className = 'mult-btn' + (m === mult ? ' active' : '');
+b.textContent = 'x' + m;
+b.onclick = () => {
+if (spinning) return;
+mult = m;
+drawMults();
+updateBtn();
+fillTracks();
+};
+bar.appendChild(b);
+});
+}
 function drawCases() {
 const el = document.getElementById('cases');
 el.innerHTML = '';
 CASES.forEach(c => {
 const d = document.createElement('div');
 d.className = 'case' + (c.id === cur.id ? ' active' : '');
-d.innerHTML = '<div style="font-size:50px;margin-bottom:8px">' + c.icon + '</div><div style="font-size:18px;font-weight:700;margin-bottom:4px">' + c.name + '</div><div style="color:#fbbf24;font-weight:700">💰 ' + c.price + ' монет</div>';
+d.innerHTML = '<div style="font-size:48px;margin-bottom:8px">' + c.icon + '</div><div style="font-size:18px;font-weight:700;margin-bottom:4px">' + c.name + '</div><div style="color:#fbbf24;font-weight:700">💰 ' + c.price + ' монет</div>';
 d.onclick = () => {
 if (spinning) return;
 cur = c;
 document.getElementById('case-title').textContent = 'Выбран: ' + cur.name;
-document.getElementById('spin-btn').textContent = 'Открыть за ' + cur.price + ' монет';
 drawCases();
-fillTrack();
+updateBtn();
+fillTracks();
 };
 el.appendChild(d);
 });
@@ -144,53 +192,92 @@ d.className = 'item r-' + it.r;
 d.innerHTML = '<div class="icon">' + it.icon + '</div><div class="name">' + it.name + '</div>';
 return d;
 }
-function fillTrack() {
-const t = document.getElementById('track');
-t.style.transition = 'none';
-t.style.transform = 'translateX(0px)';
-t.innerHTML = '';
-for (let i = 0; i < 15; i++) t.appendChild(makeCard(cur.items.at(i % cur.items.length)));
+function fillTracks() {
+const wrap = document.getElementById('tracks-wrap');
+wrap.innerHTML = '';
+for (let row = 0; row < mult; row++) {
+const win = document.createElement('div');
+win.className = 'window';
+const ptr = document.createElement('div');
+ptr.className = 'pointer';
+const trk = document.createElement('div');
+trk.className = 'track';
+for (let i = 0; i < 15; i++) trk.appendChild(makeCard(cur.items.at((i + row) % cur.items.length)));
+win.appendChild(ptr);
+win.appendChild(trk);
+wrap.appendChild(win);
+}
 }
 function spin() {
 if (spinning) return;
-if (bal < cur.price) { alert('Не хватает монет! Нажми +500 монет'); return; }
+const totalCost = cur.price * mult;
+if (bal < totalCost) { alert('Не хватает монет! Нужно ' + totalCost + ', нажми +1000 монет сверху'); return; }
 spinning = true;
-bal -= cur.price;
+bal -= totalCost;
 save();
 document.getElementById('spin-btn').disabled = true;
-const winner = pick(cur.items);
-won = { ...winner, uid: Date.now() + Math.random() };
-const t = document.getElementById('track');
-t.style.transition = 'none';
-t.style.transform = 'translateX(0px)';
-t.innerHTML = '';
+const wrap = document.getElementById('tracks-wrap');
+wrap.innerHTML = '';
+wonBatch = new Array();
+const tracks = new Array();
 const winIdx = 36;
-for (let i = 0; i < 45; i++) t.appendChild(makeCard(i === winIdx ? winner : pick(cur.items)));
+for (let row = 0; row < mult; row++) {
+const winner = pick(cur.items);
+wonBatch.push({ ...winner, uid: Date.now() + Math.random() + row });
+const win = document.createElement('div');
+win.className = 'window';
+const ptr = document.createElement('div');
+ptr.className = 'pointer';
+const trk = document.createElement('div');
+trk.className = 'track';
+for (let i = 0; i < 45; i++) trk.appendChild(makeCard(i === winIdx ? winner : pick(cur.items)));
+win.appendChild(ptr);
+win.appendChild(trk);
+wrap.appendChild(win);
+tracks.push(trk);
+}
 const winW = document.querySelector('.window').offsetWidth;
-const offset = Math.floor(Math.random() * 70) - 35;
-const move = (winIdx * 150) - (winW / 2) + 75 + offset;
+const cardStep = 150;
+const centerOfWinner = (winIdx * cardStep) + (cardStep / 2);
 requestAnimationFrame(() => requestAnimationFrame(() => {
-t.style.transition = 'transform 4s cubic-bezier(0.12, 0.85, 0.22, 1)';
-t.style.transform = 'translateX(-' + move + 'px)';
+tracks.forEach((trk, idx) => {
+const jitter = Math.floor(Math.random() * 20) - 10;
+const move = centerOfWinner - (winW / 2) + jitter;
+const dur = 3.8 + (idx * 0.12);
+trk.style.transition = 'transform ' + dur + 's cubic-bezier(0.12, 0.85, 0.22, 1)';
+trk.style.transform = 'translateX(-' + move + 'px)';
+});
 }));
+const waitMs = (3.8 + ((mult - 1) * 0.12) + 0.25) * 1000;
 setTimeout(() => {
 spinning = false;
 document.getElementById('spin-btn').disabled = false;
-document.getElementById('w-icon').textContent = winner.icon;
-document.getElementById('w-name').textContent = winner.name;
-document.getElementById('w-price').textContent = 'Цена: ' + winner.price + ' монет';
+showModal();
+}, waitMs);
+}
+function showModal() {
+const list = document.getElementById('win-list');
+list.innerHTML = '';
+let total = 0;
+wonBatch.forEach(it => {
+total += it.price;
+const c = document.createElement('div');
+c.className = 'win-card r-' + it.r;
+c.innerHTML = '<div style="font-size:36px;margin-bottom:4px">' + it.icon + '</div><div style="font-size:12px;font-weight:600;margin-bottom:4px">' + it.name + '</div><div style="color:#fbbf24;font-weight:700;font-size:13px">💰 ' + it.price + '</div>';
+list.appendChild(c);
+});
+document.getElementById('w-total').textContent = 'Общая стоимость: ' + total + ' монет';
 document.getElementById('modal').style.display = 'flex';
-}, 4150);
 }
 function keep() {
-if (won) inv.unshift(won);
-won = null;
+wonBatch.forEach(it => inv.unshift(it));
+wonBatch = new Array();
 document.getElementById('modal').style.display = 'none';
 save();
 }
 function sellNow() {
-if (won) bal += won.price;
-won = null;
+bal += wonBatch.reduce((a, b) => a + b.price, 0);
+wonBatch = new Array();
 document.getElementById('modal').style.display = 'none';
 save();
 }
@@ -222,8 +309,10 @@ el.appendChild(d);
 });
 }
 document.getElementById('bal').textContent = bal;
+drawMults();
 drawCases();
-fillTrack();
+updateBtn();
+fillTracks();
 drawInv();
 </script>
 </body>
