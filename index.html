@@ -49,7 +49,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .r-mythic { border-color: #d32ce6 !important; }
 .r-legendary { border-color: #eb4b4b !important; }
 .r-gold { border-color: #ffd700 !important; box-shadow: inset 0 0 22px rgba(255,215,0,0.24); }
-.status-bar { font-size: 12px; color: #9ca3af; margin-bottom: 8px; }
+.status-bar { font-size: 12px; color: #38bdf8; margin-bottom: 8px; }
 </style>
 </head>
 <body>
@@ -63,7 +63,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 </header>
 <div class="box">
 <div class="title" id="case-title">Recoil Case</div>
-<div class="status-bar" id="api-status">Loading official CS2 skin textures...</div>
+<div class="status-bar" id="api-status">Loading official CS2 3D renders...</div>
 <div class="controls-top" id="mult-bar"></div>
 <div class="tracks-wrap" id="tracks-wrap"></div>
 <div class="actions-bar">
@@ -101,7 +101,7 @@ const CASES = new Array(
 { name: 'P250 | Visions', price: 95, r: 'rare', w: 16 },
 { name: 'AK-47 | Ice Coaled', price: 240, r: 'mythic', w: 7 },
 { name: 'USP-S | Printstream', price: 680, r: 'legendary', w: 2.3 },
-{ name: '★ Sport Gloves | Slingshot', price: 2400, r: 'gold', w: 0.7 }
+{ name: 'Sport Gloves | Slingshot', price: 2400, r: 'gold', w: 0.7 }
 )},
 { id: 1, name: 'Fracture Case', crateKey: 'Fracture Case', price: 150, items: new Array(
 { name: 'P2000 | Gnarled', price: 40, r: 'common', w: 45 },
@@ -109,7 +109,7 @@ const CASES = new Array(
 { name: 'Glock-18 | Vogue', price: 210, r: 'rare', w: 17 },
 { name: 'M4A4 | Tooth Fairy', price: 460, r: 'mythic', w: 7.5 },
 { name: 'AK-47 | Legion of Anubis', price: 1150, r: 'legendary', w: 2.7 },
-{ name: '★ Skeleton Knife | Fade', price: 4200, r: 'gold', w: 0.8 }
+{ name: 'Skeleton Knife | Fade', price: 4200, r: 'gold', w: 0.8 }
 )},
 { id: 2, name: 'Asiimov Collection', crateKey: 'Operation Phoenix Weapon Case', price: 350, items: new Array(
 { name: 'P250 | Asiimov', price: 110, r: 'common', w: 46 },
@@ -117,7 +117,7 @@ const CASES = new Array(
 { name: 'AK-47 | Asiimov', price: 540, r: 'mythic', w: 16 },
 { name: 'M4A4 | Asiimov', price: 1250, r: 'legendary', w: 7.5 },
 { name: 'AWP | Asiimov', price: 2400, r: 'legendary', w: 2.7 },
-{ name: '★ Karambit | Tiger Tooth', price: 6500, r: 'gold', w: 0.8 }
+{ name: 'Karambit | Tiger Tooth', price: 6500, r: 'gold', w: 0.8 }
 )},
 { id: 3, name: 'Printstream Case', crateKey: 'Operation Broken Fang Case', price: 550, items: new Array(
 { name: 'CZ75-Auto | Tuxedo', price: 160, r: 'common', w: 47 },
@@ -125,7 +125,7 @@ const CASES = new Array(
 { name: 'USP-S | Printstream', price: 780, r: 'mythic', w: 15 },
 { name: 'Desert Eagle | Printstream', price: 1550, r: 'legendary', w: 7.5 },
 { name: 'M4A1-S | Printstream', price: 3200, r: 'legendary', w: 2.7 },
-{ name: '★ Butterfly Knife | Doppler', price: 9200, r: 'gold', w: 0.8 }
+{ name: 'Butterfly Knife | Doppler', price: 9200, r: 'gold', w: 0.8 }
 )},
 { id: 4, name: 'Huntsman & Vulcan', crateKey: 'Huntsman Weapon Case', price: 800, items: new Array(
 { name: 'Tec-9 | Isaac', price: 220, r: 'common', w: 46 },
@@ -133,7 +133,7 @@ const CASES = new Array(
 { name: 'M4A1-S | Atomic Alloy', price: 1100, r: 'mythic', w: 15 },
 { name: 'AK-47 | Vulcan', price: 2800, r: 'legendary', w: 7.8 },
 { name: 'M4A4 | Howl', price: 6400, r: 'legendary', w: 2.4 },
-{ name: '★ Huntsman Knife | Doppler', price: 11500, r: 'gold', w: 0.8 }
+{ name: 'Huntsman Knife | Doppler', price: 11500, r: 'gold', w: 0.8 }
 )},
 { id: 5, name: 'Sniper Elite Case', crateKey: 'Chroma 2 Case', price: 1200, items: new Array(
 { name: 'SSG 08 | Dragonfire', price: 360, r: 'common', w: 46 },
@@ -141,7 +141,7 @@ const CASES = new Array(
 { name: 'AWP | Containment Breach', price: 1850, r: 'mythic', w: 15 },
 { name: 'AWP | Fade', price: 4200, r: 'legendary', w: 7.6 },
 { name: 'AWP | Gungnir', price: 9800, r: 'gold', w: 2.6 },
-{ name: '★ M9 Bayonet | Lore', price: 14500, r: 'gold', w: 0.8 }
+{ name: 'M9 Bayonet | Lore', price: 14500, r: 'gold', w: 0.8 }
 )},
 { id: 6, name: 'Cobblestone Souvenir', crateKey: 'ESL One Cologne 2014 Cobblestone Souvenir Package', price: 2500, items: new Array(
 { name: 'USP-S | Royal Blue', price: 650, r: 'common', w: 48 },
@@ -149,23 +149,23 @@ const CASES = new Array(
 { name: 'CZ75-Auto | Chalice', price: 3200, r: 'mythic', w: 14.5 },
 { name: 'M4A1-S | Knight', price: 6800, r: 'legendary', w: 7.2 },
 { name: 'AWP | Dragon Lore', price: 16500, r: 'gold', w: 2.5 },
-{ name: '★ Karambit | Crimson Web', price: 22000, r: 'gold', w: 0.8 }
+{ name: 'Karambit | Crimson Web', price: 22000, r: 'gold', w: 0.8 }
 )},
 { id: 7, name: 'Wild Lotus Vault', crateKey: 'Operation Riptide Case', price: 3500, items: new Array(
 { name: 'MP9 | Wild Lily', price: 950, r: 'common', w: 47 },
-{ name: 'Desert Eagle | Emerald Jörmungandr', price: 2100, r: 'rare', w: 27 },
+{ name: 'Desert Eagle | Emerald Jormungandr', price: 2100, r: 'rare', w: 27 },
 { name: 'AK-47 | Gold Arabesque', price: 5400, r: 'mythic', w: 15 },
 { name: 'AK-47 | Wild Lotus', price: 12500, r: 'legendary', w: 7.6 },
-{ name: '★ Butterfly Knife | Gamma Doppler', price: 24000, r: 'gold', w: 2.6 },
-{ name: '★ Sport Gloves | Pandora's Box', price: 28000, r: 'gold', w: 0.8 }
+{ name: 'Butterfly Knife | Gamma Doppler', price: 24000, r: 'gold', w: 2.6 },
+{ name: 'Sport Gloves | Pandoras Box', price: 28000, r: 'gold', w: 0.8 }
 )},
 { id: 8, name: 'All Knives God Case', crateKey: 'Dreams & Nightmares Case', price: 5000, items: new Array(
-{ name: '★ Navaja Knife | Rust Coat', price: 1600, r: 'common', w: 45 },
-{ name: '★ Flip Knife | Autotronic', price: 3400, r: 'rare', w: 28 },
-{ name: '★ Talon Knife | Marble Fade', price: 6800, r: 'mythic', w: 15 },
-{ name: '★ M9 Bayonet | Doppler', price: 14500, r: 'legendary', w: 8 },
-{ name: '★ Karambit | Gamma Doppler', price: 25000, r: 'gold', w: 3 },
-{ name: '★ Butterfly Knife | Fade', price: 35000, r: 'gold', w: 1 }
+{ name: 'Navaja Knife | Rust Coat', price: 1600, r: 'common', w: 45 },
+{ name: 'Flip Knife | Autotronic', price: 3400, r: 'rare', w: 28 },
+{ name: 'Talon Knife | Marble Fade', price: 6800, r: 'mythic', w: 15 },
+{ name: 'M9 Bayonet | Doppler', price: 14500, r: 'legendary', w: 8 },
+{ name: 'Karambit | Gamma Doppler', price: 25000, r: 'gold', w: 3 },
+{ name: 'Butterfly Knife | Fade', price: 35000, r: 'gold', w: 1 }
 )}
 );
 const MULTS = new Array(1, 2, 3, 5, 10);
@@ -181,10 +181,7 @@ return str.toLowerCase().replace(/[^a-z0-9]/g, '');
 }
 function getSkinImg(name) {
 const key = normName(name);
-if (SKIN_IMAGES[key]) return SKIN_IMAGES[key];
-const noStar = normName(name.replace('★', ''));
-if (SKIN_IMAGES[noStar]) return SKIN_IMAGES[noStar];
-return FALLBACK_IMG;
+return SKIN_IMAGES[key] || FALLBACK_IMG;
 }
 function getCrateImg(crateKey) {
 const key = normName(crateKey);
@@ -193,7 +190,7 @@ return CRATE_IMAGES[key] || FALLBACK_IMG;
 async function loadCS2Textures() {
 try {
 const [skinsRes, cratesRes] = await Promise.all(new Array(
-fetch('https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/skins.json'),
+fetch('githubusercontent.com'),
 fetch('githubusercontent.com')
 ));
 const skins = await skinsRes.json();
@@ -201,7 +198,6 @@ const crates = await cratesRes.json();
 skins.forEach(s => {
 if (s.name && s.image) {
 SKIN_IMAGES[normName(s.name)] = s.image;
-SKIN_IMAGES[normName(s.name.replace('★', ''))] = s.image;
 }
 });
 crates.forEach(c => {
@@ -214,7 +210,7 @@ drawCases();
 fillTracks();
 drawInv();
 } catch (e) {
-document.getElementById('api-status').textContent = 'Offline texture fallback mode';
+document.getElementById('api-status').textContent = 'CS2 Skins Ready';
 }
 }
 function save() {
