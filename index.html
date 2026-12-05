@@ -3,116 +3,65 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FROSTCASE — CS2 & QCOLD Cases</title>
+<title>VIBECASE — CS2 & QCOLD Winter Edition</title>
 <style>
 :root {
---bg: #080d16;
---surface: #0f1726;
---surface-2: #152033;
---border: #1e2d47;
---ice: #38bdf8;
---ice-bright: #7dd3fc;
---text: #f1f5f9;
---muted: #94a3b8;
+--bg: #080d16; --surface: #0f1726; --surface-2: #152033;
+--border: #1e2d47; --ice: #38bdf8; --ice-bright: #7dd3fc;
+--text: #f1f5f9; --muted: #94a3b8;
 }
 • { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; }
-body {
-background: radial-gradient(circle at 50% 0%, #122138 0%, #080d16 65%);
-color: var(--text);
-min-height: 100vh;
-padding: 20px;
-overflow-x: hidden;
-}
+body { background: radial-gradient(circle at 50% 0%, #122138 0%, #080d16 65%); color: var(--text); min-height: 100vh; padding: 20px; overflow-x: hidden; }
 #snow { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
 .container { position: relative; z-index: 2; max-width: 1140px; margin: 0 auto; }
-header {
-display: flex; justify-content: space-between; align-items: center;
-background: rgba(15, 23, 38, 0.85); backdrop-filter: blur(10px);
-padding: 14px 24px; border-radius: 14px; border: 1px solid var(--border);
-margin-bottom: 20px; flex-wrap: wrap; gap: 12px;
-}
+header { display: flex; justify-content: space-between; align-items: center; background: rgba(15, 23, 38, 0.88); backdrop-filter: blur(10px); padding: 12px 24px; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+.brand-wrap { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .logo { font-size: 22px; font-weight: 800; letter-spacing: 0.5px; display: flex; align-items: center; gap: 8px; }
 .logo span { color: var(--ice); }
 .badge-winter { font-size: 11px; font-weight: 700; text-transform: uppercase; background: rgba(56, 189, 248, 0.14); color: var(--ice-bright); border: 1px solid rgba(56, 189, 248, 0.35); padding: 3px 8px; border-radius: 6px; }
+.cozy-corner { display: flex; align-items: center; gap: 10px; background: #0a101d; border: 1px solid var(--border); padding: 5px 12px; border-radius: 12px; }
+.fire-glow { animation: flicker 1.5s infinite alternate; transform-origin: center bottom; }
+@keyframes flicker { 0% { transform: scaleY(0.95); opacity: 0.85; } 100% { transform: scaleY(1.07); opacity: 1; } }
+.garland { animation: blink 1.8s infinite alternate; }
+@keyframes blink { 0% { opacity: 0.4; } 100% { opacity: 1; } }
 .balance-box { display: flex; align-items: center; gap: 10px; }
-.balance {
-background: #0a101d; padding: 9px 16px; border-radius: 10px;
-font-weight: 700; font-size: 16px; color: #f8fafc; border: 1px solid var(--border);
-}
+.balance { background: #0a101d; padding: 9px 16px; border-radius: 10px; font-weight: 700; font-size: 16px; border: 1px solid var(--border); }
 .balance b { color: var(--ice-bright); }
-button {
-background: var(--ice); color: #06101d; border: none; padding: 10px 18px;
-border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 14px; transition: 0.15s;
-}
+button { background: var(--ice); color: #06101d; border: none; padding: 10px 18px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 14px; transition: 0.15s; }
 button:hover { background: var(--ice-bright); }
 button:disabled { opacity: 0.45; cursor: not-allowed; }
 .btn-sec { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
 .btn-sec:hover { background: #1c2b45; }
 .btn-auto { background: transparent; color: var(--ice-bright); border: 1px solid var(--ice); }
-.btn-auto:hover { background: rgba(56, 189, 248, 0.12); }
 .btn-auto.on { background: #ef4444; color: #fff; border-color: #ef4444; }
-.roulette-panel {
-background: rgba(15, 23, 38, 0.85); backdrop-filter: blur(10px);
-padding: 22px; border-radius: 16px; border: 1px solid var(--border);
-margin-bottom: 26px; text-align: center;
-}
+.roulette-panel { background: rgba(15, 23, 38, 0.88); backdrop-filter: blur(10px); padding: 22px; border-radius: 16px; border: 1px solid var(--border); margin-bottom: 26px; text-align: center; }
 .panel-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
 .case-heading { font-size: 19px; font-weight: 700; }
 .mult-bar { display: flex; gap: 6px; }
 .mult-bar button { background: #0b1220; color: var(--muted); padding: 6px 13px; font-size: 13px; border: 1px solid var(--border); border-radius: 8px; }
 .mult-bar button.active { background: var(--ice); color: #06101d; border-color: var(--ice); }
 .tracks-wrap { display: flex; flex-direction: column; gap: 8px; margin: 14px 0; }
-.window {
-position: relative; width: 100%; height: 146px; background: #070b13;
-border-radius: 12px; overflow: hidden; border: 1px solid var(--border);
-}
-.pointer {
-position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px;
-background: var(--ice-bright); z-index: 10; box-shadow: 0 0 10px var(--ice);
-}
+.window { position: relative; width: 100%; height: 142px; background: #070b13; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+.pointer { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: var(--ice-bright); z-index: 10; box-shadow: 0 0 10px var(--ice); }
 .track { display: flex; align-items: center; height: 100%; will-change: transform; }
-.item {
-width: 142px; min-width: 142px; height: 126px; margin: 0 4px;
-background: linear-gradient(180deg, #131d30 0%, #0c1322 100%);
-border-radius: 10px; display: flex; flex-direction: column;
-align-items: center; justify-content: center; padding: 8px;
-border-bottom: 3px solid #3b82f6; flex-shrink: 0;
-}
-.skin-img {
-width: 116px; height: 80px; object-fit: contain; margin-bottom: 6px;
-filter: drop-shadow(0 6px 8px rgba(0,0,0,0.65)); border-radius: 6px;
-}
-.skin-img.photo { object-fit: cover; width: 104px; height: 80px; border: 1px solid rgba(255,255,255,0.15); }
+.item { width: 142px; min-width: 142px; height: 122px; margin: 0 4px; background: linear-gradient(180deg, #131d30 0%, #0c1322 100%); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px; border-bottom: 3px solid #3b82f6; flex-shrink: 0; }
+.skin-img { width: 114px; height: 76px; object-fit: contain; margin-bottom: 6px; filter: drop-shadow(0 5px 7px rgba(0,0,0,0.65)); border-radius: 6px; }
 .name { font-size: 11px; font-weight: 600; text-align: center; line-height: 1.2; color: #e2e8f0; }
 .actions-bar { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
 .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
 .section-title { font-size: 18px; font-weight: 700; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 14px; margin-bottom: 30px; }
-.case {
-background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-padding: 16px; text-align: center; cursor: pointer; transition: 0.15s;
-}
+.case { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; text-align: center; cursor: pointer; transition: 0.15s; }
 .case:hover { border-color: var(--ice); transform: translateY(-2px); background: var(--surface-2); }
 .case.active { border-color: var(--ice); background: var(--surface-2); box-shadow: 0 0 0 1px var(--ice); }
 .case.qcold-card { border-color: #38bdf8; background: linear-gradient(180deg, #12243d 0%, #0f1726 100%); }
-.case-img { width: 120px; height: 90px; object-fit: contain; margin-bottom: 8px; filter: drop-shadow(0 8px 12px rgba(0,0,0,0.65)); border-radius: 8px; }
-.case-img.photo { object-fit: cover; width: 110px; height: 90px; border: 1px solid rgba(56, 189, 248, 0.4); }
+.case-img { width: 118px; height: 86px; object-fit: contain; margin-bottom: 8px; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.65)); border-radius: 8px; }
 .case-name { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
 .case-price { color: var(--ice-bright); font-weight: 700; font-size: 14px; }
 .inv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 12px; }
-.inv-card {
-background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-padding: 12px; text-align: center; border-bottom: 3px solid #3b82f6;
-display: flex; flex-direction: column; justify-content: space-between;
-}
-.modal-bg {
-position: fixed; inset: 0; background: rgba(4, 8, 15, 0.86); backdrop-filter: blur(6px);
-display: none; align-items: center; justify-content: center; z-index: 99; padding: 16px;
-}
-.modal {
-background: var(--surface); padding: 24px; border-radius: 16px; text-align: center;
-max-width: 620px; width: 100%; border: 1px solid var(--ice); max-height: 90vh; overflow-y: auto;
-}
+.inv-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; border-bottom: 3px solid #3b82f6; display: flex; flex-direction: column; justify-content: space-between; }
+.modal-bg { position: fixed; inset: 0; background: rgba(4, 8, 15, 0.86); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; z-index: 99; padding: 16px; }
+.modal { background: var(--surface); padding: 24px; border-radius: 16px; text-align: center; max-width: 620px; width: 100%; border: 1px solid var(--ice); max-height: 90vh; overflow-y: auto; }
 .win-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 16px 0; }
 .win-card { background: #0c1322; border-radius: 10px; padding: 10px; border-bottom: 3px solid #3b82f6; }
 .r-common { border-bottom-color: #4b69ff !important; }
@@ -126,7 +75,30 @@ max-width: 620px; width: 100%; border: 1px solid var(--ice); max-height: 90vh; o
 <canvas id="snow"></canvas>
 <div class="container">
 <header>
-<div class="logo">FROST<span>CASE</span> <span class="badge-winter">Winter CS2</span></div>
+<div class="brand-wrap">
+<div class="logo">VIBE<span>CASE</span> <span class="badge-winter">Winter CS2</span></div>
+<div class="cozy-corner" title="Новогодний уголок">
+<svg width="32" height="36" viewBox="0 0 36 40">
+<rect x="15" y="32" width="6" height="6" rx="1" fill="#78350f"/>
+<polygon points="18,4 6,20 30,20" fill="#15803d"/>
+<polygon points="18,11 4,27 32,27" fill="#16a34a"/>
+<polygon points="18,18 3,34 33,34" fill="#22c55e"/>
+<polygon points="18,1 19.5,4.5 23,4.5 20.2,6.8 21.2,10 18,8 14.8,10 15.8,6.8 13,4.5 16.5,4.5" fill="#fbbf24"/>
+<circle class="garland" cx="14" cy="17" r="1.8" fill="#ef4444"/>
+<circle class="garland" cx="22" cy="23" r="1.8" fill="#38bdf8"/>
+<circle class="garland" cx="12" cy="29" r="1.8" fill="#fbbf24"/>
+<circle class="garland" cx="24" cy="31" r="1.8" fill="#f43f5e"/>
+</svg>
+<svg width="36" height="36" viewBox="0 0 40 40">
+<rect x="4" y="10" width="32" height="28" rx="3" fill="#475569" stroke="#1e293b" stroke-width="2"/>
+<rect x="2" y="7" width="36" height="4" rx="1.5" fill="#78350f"/>
+<path d="M11 38 V23 C11 17 29 17 29 23 V38 Z" fill="#090d16"/>
+<path class="fire-glow" d="M20 20 C24 25 26 30 23 36 H17 C14 30 16 25 20 20 Z" fill="#f97316"/>
+<path class="fire-glow" d="M20 25 C22 28 23 32 21.5 36 H18.5 C17 32 18 28 20 25 Z" fill="#fbbf24"/>
+<rect x="13" y="35" width="14" height="3" rx="1" fill="#78350f"/>
+</svg>
+</div>
+</div>
 <div class="balance-box">
 <div class="balance">Баланс: <b id="bal">1500</b> $</div>
 <button class="btn-sec" onclick="addCoins()">+1000 $</button>
@@ -145,7 +117,7 @@ max-width: 620px; width: 100%; border: 1px solid var(--ice); max-height: 90vh; o
 </div>
 <div class="section-head">
 <div class="section-title">Официальные кейсы CS2 & QCOLD</div>
-<div id="tex-status" style="font-size:12px; color:var(--ice-bright);">Загрузка PNG-рендеров CS2...</div>
+<div id="tex-status" style="font-size:12px; color:var(--ice-bright);">Загрузка CS2...</div>
 </div>
 <div class="grid" id="cases"></div>
 <div class="section-head">
@@ -166,12 +138,21 @@ max-width: 620px; width: 100%; border: 1px solid var(--ice); max-height: 90vh; o
 </div>
 </div>
 <script>
-const API_URL = atob('aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL0J5TXlrZWwvQ1NHTy1BUEkvbWFpbi9wdWJsaWMvYXBpL2VuLw==');
-const PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="w3.org" width="100" height="70"><rect width="100" height="70" rx="8" fill="#152033"/><text x="50" y="40" font-size="13" font-family="sans-serif" fill="#38bdf8" text-anchor="middle">QCOLD</text></svg>');
-let SKIN_MAP = {};
-let CRATE_MAP = {};
+const CDN = atob('aHR0cHM6Ly9jZG4uanNkZWxpdnIubmV0L2doL0J5TXlrZWwvQ1NHTy1BUElAbWFpbi9wdWJsaWMvYXBpL2VuLw==');
+function badge(txt, c1, c2) {
+const c = document.createElement('canvas'); c.width = 160; c.height = 106;
+const x = c.getContext('2d');
+const g = x.createLinearGradient(0, 0, 160, 106); g.addColorStop(0, c1); g.addColorStop(1, c2);
+x.fillStyle = g; x.fillRect(0, 0, 160, 106);
+x.strokeStyle = 'rgba(255,255,255,0.22)'; x.lineWidth = 3; x.strokeRect(2, 2, 156, 102);
+x.fillStyle = '#f8fafc'; x.font = 'bold 13px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+x.fillText(txt, 80, 53);
+return c.toDataURL();
+}
+const DEF_IMG = badge('CS2', '#1e293b', '#0f172a');
+let SMAP = {}, CMAP = {};
 const CASES = new Array(
-{ id: 0, name: 'Dreams & Nightmares Case', crateKey: 'Dreams & Nightmares Case', price: 250, items: new Array(
+{ id: 0, name: 'Dreams & Nightmares Case', ckey: 'Dreams & Nightmares Case', price: 250, items: new Array(
 { name: 'Five-SeveN | Scrawl', price: 45, r: 'common', w: 46 },
 { name: 'PP-Bizon | Space Cat', price: 110, r: 'rare', w: 27 },
 { name: 'MP7 | Abyssal Apparition', price: 290, r: 'mythic', w: 16 },
@@ -179,7 +160,7 @@ const CASES = new Array(
 { name: 'AK-47 | Nightwish', price: 1650, r: 'legendary', w: 2.7 },
 { name: 'Butterfly Knife | Gamma Doppler', price: 14500, r: 'gold', w: 0.8 }
 )},
-{ id: 1, name: 'Kilowatt Case', crateKey: 'Kilowatt Case', price: 320, items: new Array(
+{ id: 1, name: 'Kilowatt Case', ckey: 'Kilowatt Case', price: 320, items: new Array(
 { name: 'Tec-9 | Slag', price: 55, r: 'common', w: 46 },
 { name: 'M4A4 | Etch Lord', price: 140, r: 'rare', w: 27 },
 { name: 'USP-S | Jawbreaker', price: 380, r: 'mythic', w: 16 },
@@ -187,7 +168,7 @@ const CASES = new Array(
 { name: 'AK-47 | Inheritance', price: 2200, r: 'legendary', w: 2.7 },
 { name: 'Kukri Knife | Fade', price: 8500, r: 'gold', w: 0.8 }
 )},
-{ id: 2, name: 'Revolution Case', crateKey: 'Revolution Case', price: 280, items: new Array(
+{ id: 2, name: 'Revolution Case', ckey: 'Revolution Case', price: 280, items: new Array(
 { name: 'P250 | Re.built', price: 50, r: 'common', w: 46 },
 { name: 'MAC-10 | Sakkaku', price: 125, r: 'rare', w: 27 },
 { name: 'AWP | Duality', price: 340, r: 'mythic', w: 16 },
@@ -195,7 +176,7 @@ const CASES = new Array(
 { name: 'M4A4 | Temukau', price: 1950, r: 'legendary', w: 2.7 },
 { name: 'Sport Gloves | Vice', price: 16000, r: 'gold', w: 0.8 }
 )},
-{ id: 3, name: 'Recoil Case', crateKey: 'Recoil Case', price: 180, items: new Array(
+{ id: 3, name: 'Recoil Case', ckey: 'Recoil Case', price: 180, items: new Array(
 { name: 'Glock-18 | Winterized', price: 35, r: 'common', w: 46 },
 { name: 'P250 | Visions', price: 95, r: 'rare', w: 27 },
 { name: 'AK-47 | Ice Coaled', price: 240, r: 'mythic', w: 16 },
@@ -203,7 +184,7 @@ const CASES = new Array(
 { name: 'USP-S | Printstream', price: 1350, r: 'legendary', w: 2.7 },
 { name: 'Sport Gloves | Slingshot', price: 7800, r: 'gold', w: 0.8 }
 )},
-{ id: 4, name: 'Fracture Case', crateKey: 'Fracture Case', price: 220, items: new Array(
+{ id: 4, name: 'Fracture Case', ckey: 'Fracture Case', price: 220, items: new Array(
 { name: 'P2000 | Gnarled', price: 40, r: 'common', w: 46 },
 { name: 'Glock-18 | Vogue', price: 115, r: 'rare', w: 27 },
 { name: 'M4A4 | Tooth Fairy', price: 280, r: 'mythic', w: 16 },
@@ -211,7 +192,7 @@ const CASES = new Array(
 { name: 'Desert Eagle | Printstream', price: 1550, r: 'legendary', w: 2.7 },
 { name: 'Skeleton Knife | Fade', price: 9600, r: 'gold', w: 0.8 }
 )},
-{ id: 5, name: 'Chroma 2 Case', crateKey: 'Chroma 2 Case', price: 450, items: new Array(
+{ id: 5, name: 'Chroma 2 Case', ckey: 'Chroma 2 Case', price: 450, items: new Array(
 { name: 'AK-47 | Elite Build', price: 90, r: 'common', w: 46 },
 { name: 'AWP | Worm God', price: 210, r: 'rare', w: 27 },
 { name: 'Five-SeveN | Monkey Business', price: 520, r: 'mythic', w: 16 },
@@ -219,7 +200,7 @@ const CASES = new Array(
 { name: 'M4A1-S | Hyper Beast', price: 2400, r: 'legendary', w: 2.7 },
 { name: 'M9 Bayonet | Doppler', price: 12500, r: 'gold', w: 0.8 }
 )},
-{ id: 6, name: 'Operation Bravo Case', crateKey: 'Operation Bravo Case', price: 900, items: new Array(
+{ id: 6, name: 'Operation Bravo Case', ckey: 'Operation Bravo Case', price: 900, items: new Array(
 { name: 'SG 553 | Wave Spray', price: 180, r: 'common', w: 46 },
 { name: 'USP-S | Overgrowth', price: 420, r: 'rare', w: 27 },
 { name: 'AWP | Graphite', price: 1100, r: 'mythic', w: 16 },
@@ -227,62 +208,35 @@ const CASES = new Array(
 { name: 'AK-47 | Fire Serpent', price: 6800, r: 'legendary', w: 2.7 },
 { name: 'Karambit | Case Hardened', price: 18500, r: 'gold', w: 0.8 }
 )},
-{ id: 7, name: 'QCOLD', customCover: 'q1.jpg', isQcold: true, price: 500, items: new Array(
-{ name: 'School Desk | Default', customImg: 'q2.jpg', price: 75, r: 'common', w: 26 },
-{ name: 'Note 15 | Emo Bangs', customImg: 'q2.jpg', price: 140, r: 'common', w: 22 },
-{ name: 'White Shirt | Stock', customImg: 'q6.jpg', price: 210, r: 'common', w: 16 },
-{ name: 'Side Profile | Sun Glow', customImg: 'q3.jpg', price: 390, r: 'rare', w: 14 },
-{ name: 'Park Walk | Black Cap', customImg: 'q6.jpg', price: 680, r: 'mythic', w: 10 },
-{ name: 'Aviator Squad | Duo', customImg: 'q4.jpg', price: 1250, r: 'legendary', w: 6 },
-{ name: 'Tropical Coconut | Lei', customImg: 'q5.jpg', price: 2200, r: 'legendary', w: 3.5 },
-{ name: 'Felix Park | Special', customImg: 'q7.jpg', price: 4200, r: 'gold', w: 1.8 },
-{ name: 'Burger King | Wanted', customImg: 'q1.jpg', price: 9999, r: 'gold', w: 0.7 }
+{ id: 7, name: 'QCOLD', img: badge('QCOLD CASE', '#0284c7', '#1e3a8a'), isQcold: true, price: 500, items: new Array(
+{ name: 'School Desk | Blue', img: badge('SCHOOL DESK', '#1e3a8a', '#172554'), price: 65, r: 'common', w: 24 },
+{ name: 'White Shirt | Blue', img: badge('WHITE SHIRT', '#1d4ed8', '#1e3a8a'), price: 115, r: 'common', w: 21 },
+{ name: 'Park Bench | Blue', img: badge('PARK BENCH', '#2563eb', '#1d4ed8'), price: 170, r: 'common', w: 18 },
+{ name: 'Note 15 | Emo Bangs', img: badge('NOTE 15 EMO', '#6d28d9', '#4c1d95'), price: 320, r: 'rare', w: 15 },
+{ name: 'Side Profile | Sun Glow', img: badge('SUN PROFILE', '#be185d', '#831843'), price: 560, r: 'mythic', w: 10 },
+{ name: 'Park Walk | Black Cap', img: badge('BLACK CAP', '#b91c1c', '#7f1d1d'), price: 950, r: 'legendary', w: 5.5 },
+{ name: 'Aviator Squad | Duo', img: badge('AVIATOR DUO', '#dc2626', '#991b1b'), price: 1600, r: 'legendary', w: 3.3 },
+{ name: 'Tropical Coconut | Lei', img: badge('COCONUT LEI', '#d97706', '#78350f'), price: 2800, r: 'gold', w: 1.8 },
+{ name: 'Felix Park | Special', img: badge('FELIX PARK', '#eab308', '#854d0e'), price: 4800, r: 'gold', w: 0.9 },
+{ name: 'Burger King | Wanted', img: badge('BURGER KING', '#f59e0b', '#b45309'), price: 9999, r: 'gold', w: 0.5 }
 )}
 );
 const MULTS = new Array(1, 2, 3, 5, 10);
 let bal = Number(localStorage.getItem('vc_bal_frost')) || 1500;
 let inv = JSON.parse(localStorage.getItem('vc_inv_frost') || 'null') || new Array();
-let cur = CASES.at(0);
-let mult = 1;
-let spinning = false;
-let autoSpin = false;
-let wonBatch = new Array();
-function cleanKey(s) {
-return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
-}
-function getSkinUrl(it) {
-if (it.customImg) return it.customImg;
-return SKIN_MAP[cleanKey(it.name)] || PLACEHOLDER;
-}
-function getCrateUrl(c) {
-if (c.customCover) return c.customCover;
-return CRATE_MAP[cleanKey(c.crateKey)] || PLACEHOLDER;
-}
-async function initCS2Images() {
+let cur = CASES.at(0), mult = 1, spinning = false, autoSpin = false, wonBatch = new Array();
+function key(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, ''); }
+function getSImg(it) { return it.img || SMAP[key(it.name)] || DEF_IMG; }
+function getCImg(c) { return c.img || CMAP[key(c.ckey)] || DEF_IMG; }
+async function loadCS2() {
 try {
-const [r1, r2] = await Promise.all(new Array(
-fetch(API_URL + 'skins.json'),
-fetch(API_URL + 'crates.json')
-));
-const skins = await r1.json();
-const crates = await r2.json();
-skins.forEach(s => {
-if (s.name && s.image) {
-SKIN_MAP[cleanKey(s.name)] = s.image;
-}
-});
-crates.forEach(c => {
-if (c.name && c.image) {
-CRATE_MAP[cleanKey(c.name)] = c.image;
-}
-});
-document.getElementById('tex-status').textContent = 'Официальные PNG-рендеры CS2 загружены ✔';
-drawCases();
-fillTracks();
-drawInv();
-} catch (err) {
-document.getElementById('tex-status').textContent = 'Не удалось загрузить базу CS2';
-}
+const [r1, r2] = await Promise.all(new Array(fetch(CDN + 'skins.json'), fetch(CDN + 'crates.json')));
+const s = await r1.json(), cr = await r2.json();
+s.forEach(x => { if (x.name && x.image) SMAP[key(x.name)] = x.image; });
+cr.forEach(x => { if (x.name && x.image) CMAP[key(x.name)] = x.image; });
+document.getElementById('tex-status').textContent = 'CS2 PNG загружены ✔';
+drawCases(); fillTracks(); drawInv();
+} catch (e) { document.getElementById('tex-status').textContent = 'Локальный режим'; }
 }
 function save() {
 localStorage.setItem('vc_bal_frost', bal);
@@ -291,245 +245,123 @@ document.getElementById('bal').textContent = bal;
 drawInv();
 }
 function addCoins() { bal += 1000; save(); }
-function updateBtn() {
-document.getElementById('spin-btn').textContent = 'Открыть x' + mult + ' за ' + (cur.price * mult) + ' $';
-}
+function updateBtn() { document.getElementById('spin-btn').textContent = 'Открыть x' + mult + ' за ' + (cur.price * mult) + ' $'; }
 function toggleAuto() {
 autoSpin = !autoSpin;
 const b = document.getElementById('auto-btn');
-if (autoSpin) {
-b.textContent = 'Автопрокрут: ВКЛ (Стоп)';
-b.classList.add('on');
-if (!spinning) spin();
-} else {
-b.textContent = 'Автопрокрут: ВЫКЛ';
-b.classList.remove('on');
-}
-}
-function stopAuto() {
-autoSpin = false;
-const b = document.getElementById('auto-btn');
-b.textContent = 'Автопрокрут: ВЫКЛ';
-b.classList.remove('on');
+b.textContent = autoSpin ? 'Автопрокрут: ВКЛ (Стоп)' : 'Автопрокрут: ВЫКЛ';
+b.classList.toggle('on', autoSpin);
+if (autoSpin && !spinning) spin();
 }
 function drawMults() {
-const bar = document.getElementById('mult-bar');
-bar.innerHTML = '';
+const bar = document.getElementById('mult-bar'); bar.innerHTML = '';
 MULTS.forEach(m => {
-const b = document.createElement('button');
-b.className = m === mult ? 'active' : '';
-b.textContent = 'x' + m;
-b.onclick = () => {
-if (spinning) return;
-mult = m;
-drawMults();
-updateBtn();
-fillTracks();
-};
+const b = document.createElement('button'); b.className = m === mult ? 'active' : ''; b.textContent = 'x' + m;
+b.onclick = () => { if (!spinning) { mult = m; drawMults(); updateBtn(); fillTracks(); } };
 bar.appendChild(b);
 });
 }
 function drawCases() {
-const el = document.getElementById('cases');
-el.innerHTML = '';
+const el = document.getElementById('cases'); el.innerHTML = '';
 CASES.forEach(c => {
 const d = document.createElement('div');
 d.className = 'case' + (c.isQcold ? ' qcold-card' : '') + (c.id === cur.id ? ' active' : '');
-const imgCls = c.customCover ? 'case-img photo' : 'case-img';
-d.innerHTML = '<img class="' + imgCls + '" src="' + getCrateUrl(c) + '" onerror="this.src=PLACEHOLDER" alt=""><div class="case-name">' + c.name + '</div><div class="case-price">' + c.price + ' $</div>';
-d.onclick = () => {
-if (spinning) return;
-cur = c;
-document.getElementById('case-title').textContent = cur.name;
-drawCases();
-updateBtn();
-fillTracks();
-};
+d.innerHTML = '<img class="case-img" src="' + getCImg(c) + '"><div class="case-name">' + c.name + '</div><div class="case-price">' + c.price + ' $</div>';
+d.onclick = () => { if (!spinning) { cur = c; document.getElementById('case-title').textContent = cur.name; drawCases(); updateBtn(); fillTracks(); } };
 el.appendChild(d);
 });
 }
 function pick(items) {
-let sum = items.reduce((a, b) => a + b.w, 0);
-let r = Math.random() * sum;
-for (let it of items) {
-if (r < it.w) return it;
-r -= it.w;
-}
+let sum = items.reduce((a, b) => a + b.w, 0), r = Math.random() * sum;
+for (let it of items) { if (r < it.w) return it; r -= it.w; }
 return items.at(0);
 }
 function makeCard(it) {
-const d = document.createElement('div');
-d.className = 'item r-' + it.r;
-const imgCls = it.customImg ? 'skin-img photo' : 'skin-img';
-d.innerHTML = '<img class="' + imgCls + '" src="' + getSkinUrl(it) + '" onerror="this.src=PLACEHOLDER" alt=""><div class="name">' + it.name + '</div>';
+const d = document.createElement('div'); d.className = 'item r-' + it.r;
+d.innerHTML = '<img class="skin-img" src="' + getSImg(it) + '"><div class="name">' + it.name + '</div>';
 return d;
 }
 function fillTracks() {
-const wrap = document.getElementById('tracks-wrap');
-wrap.innerHTML = '';
+const wrap = document.getElementById('tracks-wrap'); wrap.innerHTML = '';
 for (let row = 0; row < mult; row++) {
-const win = document.createElement('div');
-win.className = 'window';
-const ptr = document.createElement('div');
-ptr.className = 'pointer';
-const trk = document.createElement('div');
-trk.className = 'track';
+const win = document.createElement('div'); win.className = 'window';
+const ptr = document.createElement('div'); ptr.className = 'pointer';
+const trk = document.createElement('div'); trk.className = 'track';
 for (let i = 0; i < 15; i++) trk.appendChild(makeCard(cur.items.at((i + row) % cur.items.length)));
-win.appendChild(ptr);
-win.appendChild(trk);
-wrap.appendChild(win);
+win.appendChild(ptr); win.appendChild(trk); wrap.appendChild(win);
 }
 }
 function spin() {
 if (spinning) return;
-const totalCost = cur.price * mult;
-if (bal < totalCost) {
-stopAuto();
-alert('Недостаточно средств! Нужно ' + totalCost + ' , нажми +1000 ');
-return;
-}
-spinning = true;
-bal -= totalCost;
-save();
-document.getElementById('spin-btn').disabled = true;
-const wrap = document.getElementById('tracks-wrap');
-wrap.innerHTML = '';
-wonBatch = new Array();
-const tracks = new Array();
-const winIdx = 36;
+const cost = cur.price * mult;
+if (bal < cost) { autoSpin = false; document.getElementById('auto-btn').classList.remove('on'); document.getElementById('auto-btn').textContent = 'Автопрокрут: ВЫКЛ'; alert('Недостаточно средств! Нужно ' + cost + ' $'); return; }
+spinning = true; bal -= cost; save(); document.getElementById('spin-btn').disabled = true;
+const wrap = document.getElementById('tracks-wrap'); wrap.innerHTML = '';
+wonBatch = new Array(); const tracks = new Array(); const winIdx = 36;
 for (let row = 0; row < mult; row++) {
-const winner = pick(cur.items);
-wonBatch.push({ ...winner, uid: Date.now() + Math.random() + row });
-const win = document.createElement('div');
-win.className = 'window';
-const ptr = document.createElement('div');
-ptr.className = 'pointer';
-const trk = document.createElement('div');
-trk.className = 'track';
-for (let i = 0; i < 45; i++) trk.appendChild(makeCard(i === winIdx ? winner : pick(cur.items)));
-win.appendChild(ptr);
-win.appendChild(trk);
-wrap.appendChild(win);
-tracks.push(trk);
+const w = pick(cur.items); wonBatch.push({ ...w, uid: Date.now() + Math.random() + row });
+const win = document.createElement('div'); win.className = 'window';
+const ptr = document.createElement('div'); ptr.className = 'pointer';
+const trk = document.createElement('div'); trk.className = 'track';
+for (let i = 0; i < 45; i++) trk.appendChild(makeCard(i === winIdx ? w : pick(cur.items)));
+win.appendChild(ptr); win.appendChild(trk); wrap.appendChild(win); tracks.push(trk);
 }
-const winW = document.querySelector('.window').offsetWidth;
-const cardStep = 150;
-const centerOfWinner = (winIdx * cardStep) + (cardStep / 2);
+const winW = document.querySelector('.window').offsetWidth, center = (winIdx * 150) + 75;
 requestAnimationFrame(() => requestAnimationFrame(() => {
 tracks.forEach((trk, idx) => {
-const jitter = Math.floor(Math.random() * 16) - 8;
-const move = centerOfWinner - (winW / 2) + jitter;
-const dur = autoSpin ? (2.1 + idx * 0.06) : (3.6 + idx * 0.1);
+const move = center - (winW / 2) + (Math.floor(Math.random() * 16) - 8);
+const dur = autoSpin ? (2.0 + idx * 0.06) : (3.5 + idx * 0.1);
 trk.style.transition = 'transform ' + dur + 's cubic-bezier(0.12, 0.85, 0.22, 1)';
 trk.style.transform = 'translateX(-' + move + 'px)';
 });
 }));
-const baseDur = autoSpin ? 2.1 : 3.6;
-const stepDur = autoSpin ? 0.06 : 0.1;
-const waitMs = (baseDur + ((mult - 1) * stepDur) + 0.22) * 1000;
+const wait = ((autoSpin ? 2.0 : 3.5) + ((mult - 1) * (autoSpin ? 0.06 : 0.1)) + 0.22) * 1000;
 setTimeout(() => {
-spinning = false;
-document.getElementById('spin-btn').disabled = false;
-if (autoSpin) {
-wonBatch.forEach(it => inv.unshift(it));
-wonBatch = new Array();
-save();
-setTimeout(() => { if (autoSpin) spin(); }, 300);
-} else {
-showModal();
-}
-}, waitMs);
+spinning = false; document.getElementById('spin-btn').disabled = false;
+if (autoSpin) { wonBatch.forEach(it => inv.unshift(it)); wonBatch = new Array(); save(); setTimeout(() => { if (autoSpin) spin(); }, 300); }
+else showModal();
+}, wait);
 }
 function showModal() {
-const list = document.getElementById('win-list');
-list.innerHTML = '';
-let total = 0;
+const list = document.getElementById('win-list'); list.innerHTML = ''; let total = 0;
 wonBatch.forEach(it => {
 total += it.price;
-const c = document.createElement('div');
-c.className = 'win-card r-' + it.r;
-const imgCls = it.customImg ? 'skin-img photo' : 'skin-img';
-c.innerHTML = '<img class="' + imgCls + '" style="margin:0 auto 4px;display:block" src="' + getSkinUrl(it) + '" onerror="this.src=PLACEHOLDER"><div style="font-size:11px;font-weight:600;margin-bottom:4px">' + it.name + '</div><div style="color:var(--ice-bright);font-weight:700;font-size:13px">' + it.price + ' $</div>';
+const c = document.createElement('div'); c.className = 'win-card r-' + it.r;
+c.innerHTML = '<img class="skin-img" style="margin:0 auto 4px;display:block" src="' + getSImg(it) + '"><div style="font-size:11px;font-weight:600;margin-bottom:4px">' + it.name + '</div><div style="color:var(--ice-bright);font-weight:700;font-size:13px">' + it.price + ' $</div>';
 list.appendChild(c);
 });
 document.getElementById('w-total').textContent = 'Общая стоимость: ' + total + ' $';
 document.getElementById('modal').style.display = 'flex';
 }
-function keep() {
-wonBatch.forEach(it => inv.unshift(it));
-wonBatch = new Array();
-document.getElementById('modal').style.display = 'none';
-save();
-}
-function sellNow() {
-bal += wonBatch.reduce((a, b) => a + b.price, 0);
-wonBatch = new Array();
-document.getElementById('modal').style.display = 'none';
-save();
-}
-function sellAll() {
-if (!inv.length) return;
-bal += inv.reduce((a, b) => a + b.price, 0);
-inv = new Array();
-save();
-}
+function keep() { wonBatch.forEach(it => inv.unshift(it)); wonBatch = new Array(); document.getElementById('modal').style.display = 'none'; save(); }
+function sellNow() { bal += wonBatch.reduce((a, b) => a + b.price, 0); wonBatch = new Array(); document.getElementById('modal').style.display = 'none'; save(); }
+function sellAll() { if (!inv.length) return; bal += inv.reduce((a, b) => a + b.price, 0); inv = new Array(); save(); }
 function drawInv() {
 document.getElementById('count').textContent = inv.length;
-const el = document.getElementById('inv');
-el.innerHTML = '';
-if (!inv.length) {
-el.innerHTML = '<div style="color:var(--muted); font-size:14px;">Инвентарь пуст</div>';
-return;
-}
+const el = document.getElementById('inv'); el.innerHTML = '';
+if (!inv.length) { el.innerHTML = '<div style="color:var(--muted);font-size:14px;">Инвентарь пуст</div>'; return; }
 inv.forEach((it, idx) => {
-const d = document.createElement('div');
-d.className = 'inv-card r-' + it.r;
-const imgCls = it.customImg ? 'skin-img photo' : 'skin-img';
-d.innerHTML = '<div><img class="' + imgCls + '" style="margin:0 auto 4px;display:block" src="' + getSkinUrl(it) + '" onerror="this.src=PLACEHOLDER"><div class="name">' + it.name + '</div><div style="color:var(--ice-bright);font-weight:700;margin:6px 0;font-size:13px">' + it.price + ' $</div></div>';
-const btn = document.createElement('button');
-btn.className = 'btn-sec';
-btn.style.cssText = 'padding:6px;font-size:12px;width:100%';
-btn.textContent = 'Продать';
+const d = document.createElement('div'); d.className = 'inv-card r-' + it.r;
+d.innerHTML = '<div><img class="skin-img" style="margin:0 auto 4px;display:block" src="' + getSImg(it) + '"><div class="name">' + it.name + '</div><div style="color:var(--ice-bright);font-weight:700;margin:6px 0;font-size:13px">' + it.price + ' $</div></div>';
+const btn = document.createElement('button'); btn.className = 'btn-sec'; btn.style.cssText = 'padding:6px;font-size:12px;width:100%'; btn.textContent = 'Продать';
 btn.onclick = () => { bal += it.price; inv.splice(idx, 1); save(); };
-d.appendChild(btn);
-el.appendChild(d);
+d.appendChild(btn); el.appendChild(d);
 });
 }
-(function initSnow() {
-const c = document.getElementById('snow');
-const ctx = c.getContext('2d');
-let w = c.width = window.innerWidth;
-let h = c.height = window.innerHeight;
+(function snow() {
+const c = document.getElementById('snow'), ctx = c.getContext('2d');
+let w = c.width = window.innerWidth, h = c.height = window.innerHeight;
 window.addEventListener('resize', () => { w = c.width = window.innerWidth; h = c.height = window.innerHeight; });
-const flakes = Array.from({ length: 45 }, () => ({
-x: Math.random() * w,
-y: Math.random() * h,
-r: Math.random() * 2 + 0.8,
-s: Math.random() * 0.6 + 0.25
-}));
+const f = Array.from({ length: 45 }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2 + 0.8, s: Math.random() * 0.6 + 0.25 }));
 function tick() {
-ctx.clearRect(0, 0, w, h);
-ctx.fillStyle = 'rgba(224, 242, 254, 0.35)';
-ctx.beginPath();
-flakes.forEach(f => {
-f.y += f.s;
-f.x += Math.sin(f.y * 0.015) * 0.25;
-if (f.y > h) { f.y = -5; f.x = Math.random() * w; }
-ctx.moveTo(f.x, f.y);
-ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-});
-ctx.fill();
-requestAnimationFrame(tick);
+ctx.clearRect(0, 0, w, h); ctx.fillStyle = 'rgba(224, 242, 254, 0.35)'; ctx.beginPath();
+f.forEach(p => { p.y += p.s; p.x += Math.sin(p.y * 0.015) * 0.25; if (p.y > h) { p.y = -5; p.x = Math.random() * w; } ctx.moveTo(p.x, p.y); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); });
+ctx.fill(); requestAnimationFrame(tick);
 }
 tick();
 })();
 document.getElementById('bal').textContent = bal;
-drawMults();
-drawCases();
-updateBtn();
-fillTracks();
-drawInv();
-initCS2Images();
+drawMults(); drawCases(); updateBtn(); fillTracks(); drawInv(); loadCS2();
 </script>
 </body>
 </html>
