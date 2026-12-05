@@ -3,82 +3,131 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VIBECASE — Winter Edition & Profile</title>
+<title>VIBECASE — Winter CS2, Singapore Major 4K & Pick'Em</title>
 <style>
 :root {
 --bg: #070c15; --surface: #0e1625; --surface-2: #152136;
 --border: #1e2e4a; --ice: #38bdf8; --ice-bright: #7dd3fc;
---text: #f1f5f9; --muted: #94a3b8;
+--text: #f1f5f9; --muted: #94a3b8; --green: #22c55e; --gold: #fbbf24;
 }
 • { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; }
-body { background: radial-gradient(circle at 50% 0%, #132540 0%, #070c15 68%); color: var(--text); min-height: 100vh; padding: 20px; overflow-x: hidden; }
+body { background: radial-gradient(circle at 50% 0%, #132540 0%, #070c15 68%); color: var(--text); min-height: 100vh; padding: 16px; overflow-x: hidden; }
 #snow { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
-.cozy-decor { position: fixed; bottom: 0; pointer-events: none; z-index: 1; opacity: 0.9; }
-.decor-left { left: 14px; }
-.decor-right { right: 14px; }
-@media (max-width: 1360px) { .cozy-decor { opacity: 0.32; } }
-@media (max-width: 768px) { .cozy-decor { display: none; } }
+.cozy-decor { position: fixed; bottom: 0; pointer-events: none; z-index: 1; opacity: 0.85; }
+.decor-left { left: 10px; }
+.decor-right { right: 10px; }
+@media (max-width: 1460px) { .cozy-decor { opacity: 0.22; } }
+@media (max-width: 820px) { .cozy-decor { display: none; } }
 @keyframes fireFlicker { 0%, 100% { transform: scale(1); opacity: 0.95; } 50% { transform: scale(1.06, 0.95) translateY(2px); opacity: 0.8; } }
 @keyframes bulbGlow { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 .flame { transform-origin: center bottom; animation: fireFlicker 0.8s infinite ease-in-out; }
 .bulb-1 { animation: bulbGlow 1.4s infinite; }
 .bulb-2 { animation: bulbGlow 1.4s infinite 0.7s; }
-.container { position: relative; z-index: 2; max-width: 1120px; margin: 0 auto; }
-header { display: flex; justify-content: space-between; align-items: center; background: rgba(14, 22, 37, 0.88); backdrop-filter: blur(10px); padding: 12px 22px; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
-.logo { font-size: 22px; font-weight: 800; letter-spacing: 0.5px; display: flex; align-items: center; gap: 8px; }
+.container { position: relative; z-index: 2; max-width: 1260px; margin: 0 auto; }
+header { display: flex; justify-content: space-between; align-items: center; background: rgba(14, 22, 37, 0.92); backdrop-filter: blur(10px); padding: 12px 20px; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 18px; flex-wrap: wrap; gap: 12px; }
+.nav-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.logo { font-size: 21px; font-weight: 800; letter-spacing: 0.5px; display: flex; align-items: center; gap: 6px; margin-right: 6px; }
 .logo span { color: var(--ice); }
-.badge-winter { font-size: 11px; font-weight: 700; text-transform: uppercase; background: rgba(56, 189, 248, 0.14); color: var(--ice-bright); border: 1px solid rgba(56, 189, 248, 0.35); padding: 3px 8px; border-radius: 6px; }
+.nav-tabs { display: flex; gap: 6px; background: #090e18; padding: 4px; border-radius: 10px; border: 1px solid var(--border); }
+.nav-tab { background: transparent; color: var(--muted); padding: 7px 14px; font-size: 13px; border-radius: 8px; font-weight: 700; }
+.nav-tab:hover { color: #fff; background: rgba(255,255,255,0.04); }
+.nav-tab.active { background: var(--ice); color: #06101d; }
+.live-pill { background: #ef4444; color: #fff; font-size: 9px; padding: 1px 5px; border-radius: 4px; margin-left: 4px; text-transform: uppercase; }
 .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .profile-chip { display: flex; align-items: center; gap: 8px; background: #0a101d; border: 1px solid var(--border); padding: 5px 12px 5px 6px; border-radius: 10px; cursor: pointer; transition: 0.15s; }
 .profile-chip:hover { border-color: var(--ice); background: var(--surface-2); }
 .avatar-mini { width: 30px; height: 30px; border-radius: 8px; object-fit: cover; border: 1px solid var(--ice); }
-.balance { background: #0a101d; padding: 9px 15px; border-radius: 10px; font-weight: 700; font-size: 15px; border: 1px solid var(--border); }
+.provider-tag { font-size: 10px; padding: 2px 5px; border-radius: 4px; background: #1e293b; color: var(--ice-bright); font-weight: 700; text-transform: uppercase; }
+.balance { background: #0a101d; padding: 9px 14px; border-radius: 10px; font-weight: 700; font-size: 15px; border: 1px solid var(--border); }
 .balance b { color: var(--ice-bright); }
-button { background: var(--ice); color: #06101d; border: none; padding: 10px 18px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 14px; transition: 0.15s; }
+button { background: var(--ice); color: #06101d; border: none; padding: 9px 16px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 13px; transition: 0.15s; }
 button:hover { background: var(--ice-bright); }
 button:disabled { opacity: 0.45; cursor: not-allowed; }
 .btn-sec { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
 .btn-sec:hover { background: #1c2b45; }
 .btn-auto { background: transparent; color: var(--ice-bright); border: 1px solid var(--ice); }
 .btn-auto.on { background: #ef4444; color: #fff; border-color: #ef4444; }
-.roulette-panel { background: rgba(14, 22, 37, 0.88); backdrop-filter: blur(10px); padding: 22px; border-radius: 16px; border: 1px solid var(--border); margin-bottom: 26px; text-align: center; }
-.panel-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
-.case-heading { font-size: 19px; font-weight: 700; }
-.mult-bar { display: flex; gap: 6px; }
-.mult-bar button { background: #0b1220; color: var(--muted); padding: 6px 13px; font-size: 13px; border: 1px solid var(--border); border-radius: 8px; }
+.btn-steam { background: #171a21; color: #66c0f4; border: 1px solid #2a475e; width: 100%; padding: 12px; font-size: 15px; }
+.btn-google { background: #ffffff; color: #1f2937; border: 1px solid #cbd5e1; width: 100%; padding: 12px; font-size: 15px; }
+.main-layout { display: grid; grid-template-columns: 1fr 290px; gap: 18px; align-items: start; }
+@media (max-width: 980px) { .main-layout { grid-template-columns: 1fr; } }
+/* Рулетка + Зимний арт Руби Хошино */
+.roulette-hero { display: grid; grid-template-columns: 1fr 185px; gap: 16px; background: rgba(14, 22, 37, 0.9); backdrop-filter: blur(10px); padding: 20px; border-radius: 16px; border: 1px solid var(--border); margin-bottom: 22px; align-items: center; }
+@media (max-width: 740px) { .roulette-hero { grid-template-columns: 1fr; } }
+.ruby-card { background: linear-gradient(180deg, #1b2842 0%, #0b1220 100%); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 14px; padding: 10px; text-align: center; }
+.ruby-art { width: 100%; height: 165px; object-fit: cover; border-radius: 10px; margin-bottom: 6px; border: 1px solid rgba(255,255,255,0.12); }
+.ruby-title { font-size: 12px; font-weight: 800; color: var(--ice-bright); }
+.ruby-sub { font-size: 10px; color: var(--muted); }
+.panel-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px; }
+.case-heading { font-size: 18px; font-weight: 700; }
+.mult-bar { display: flex; gap: 5px; }
+.mult-bar button { background: #0b1220; color: var(--muted); padding: 6px 11px; font-size: 12px; border: 1px solid var(--border); border-radius: 8px; }
 .mult-bar button.active { background: var(--ice); color: #06101d; border-color: var(--ice); }
-.tracks-wrap { display: flex; flex-direction: column; gap: 8px; margin: 14px 0; }
-.window { position: relative; width: 100%; height: 142px; background: #070b13; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+.tracks-wrap { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+.window { position: relative; width: 100%; height: 138px; background: #070b13; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
 .pointer { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: var(--ice-bright); z-index: 10; box-shadow: 0 0 10px var(--ice); }
 .track { display: flex; align-items: center; height: 100%; will-change: transform; }
-.item { width: 142px; min-width: 142px; max-width: 142px; height: 122px; margin: 0 4px; background: linear-gradient(180deg, #131d30 0%, #0c1322 100%); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px; border-bottom: 3px solid #3b82f6; flex-shrink: 0; overflow: hidden; }
-.skin-img { width: 114px; height: 76px; object-fit: contain; margin-bottom: 6px; filter: drop-shadow(0 5px 7px rgba(0,0,0,0.65)); border-radius: 6px; }
+.item { width: 142px; min-width: 142px; max-width: 142px; height: 118px; margin: 0 4px; background: linear-gradient(180deg, #131d30 0%, #0c1322 100%); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px; border-bottom: 3px solid #3b82f6; flex-shrink: 0; overflow: hidden; }
+.skin-img { width: 112px; height: 74px; object-fit: contain; margin-bottom: 5px; filter: drop-shadow(0 5px 7px rgba(0,0,0,0.65)); border-radius: 6px; }
 .name { font-size: 11px; font-weight: 600; text-align: center; line-height: 1.2; color: #e2e8f0; }
-.actions-bar { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
-.section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-.section-title { font-size: 18px; font-weight: 700; }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 14px; margin-bottom: 30px; }
-.case { background: rgba(14, 22, 37, 0.92); border: 1px solid var(--border); border-radius: 14px; padding: 16px; text-align: center; cursor: pointer; transition: 0.15s; }
+.actions-bar { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.section-title { font-size: 17px; font-weight: 700; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 24px; }
+.case { background: rgba(14, 22, 37, 0.92); border: 1px solid var(--border); border-radius: 14px; padding: 14px; text-align: center; cursor: pointer; transition: 0.15s; }
 .case:hover { border-color: var(--ice); transform: translateY(-2px); background: var(--surface-2); }
 .case.active { border-color: var(--ice); background: var(--surface-2); box-shadow: 0 0 0 1px var(--ice); }
 .case.qcold-card { border-color: #38bdf8; background: linear-gradient(180deg, #12243d 0%, #0e1625 100%); }
-.case-img { width: 118px; height: 86px; object-fit: contain; margin-bottom: 8px; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.65)); border-radius: 8px; }
-.case-name { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.case-img { width: 110px; height: 80px; object-fit: contain; margin-bottom: 6px; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.65)); border-radius: 8px; }
+.case-name { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
 .case-price { color: var(--ice-bright); font-weight: 700; font-size: 14px; }
-.inv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 12px; }
-.inv-card { background: rgba(14, 22, 37, 0.92); border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; border-bottom: 3px solid #3b82f6; display: flex; flex-direction: column; justify-content: space-between; }
+.inv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(152px, 1fr)); gap: 10px; }
+.inv-card { background: rgba(14, 22, 37, 0.92); border: 1px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; border-bottom: 3px solid #3b82f6; display: flex; flex-direction: column; justify-content: space-between; }
+/* Стрим 4K и Пикем */
+.card-panel { background: rgba(14, 22, 37, 0.92); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 20px; }
+.stream-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.quality-tag { background: rgba(56, 189, 248, 0.16); color: var(--ice-bright); border: 1px solid var(--ice); padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 800; }
+.player-wrap { position: relative; width: 100%; padding-top: 56.25%; background: #05080f; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+.player-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.custom-stream-row { display: flex; gap: 8px; margin-top: 12px; }
+.custom-stream-row input { flex: 1; background: #090e18; border: 1px solid var(--border); color: #fff; padding: 9px 12px; border-radius: 8px; font-size: 13px; }
+.pickem-slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.pick-col { background: #090e18; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+.pick-col h4 { font-size: 13px; margin-bottom: 10px; display: flex; justify-content: space-between; }
+.slot-box { min-height: 44px; border: 1px dashed #2a3f66; border-radius: 8px; padding: 6px; display: flex; flex-wrap: wrap; gap: 6px; }
+.team-pill { background: var(--surface-2); border: 1px solid var(--border); padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: 0.15s; }
+.team-pill:hover { border-color: var(--ice); }
+.team-pill.selected { background: var(--ice); color: #06101d; border-color: var(--ice); }
+.teams-pool { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+/* Правая колонка: Онлайн и Друзья */
+.social-panel { background: rgba(14, 22, 37, 0.92); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: 16px; padding: 16px; position: sticky; top: 16px; }
+.social-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #090e18; padding: 4px; border-radius: 10px; margin-bottom: 12px; }
+.tab-btn { background: transparent; color: var(--muted); padding: 7px; font-size: 12px; border-radius: 8px; }
+.tab-btn.active { background: var(--surface-2); color: var(--ice-bright); }
+.online-badge { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.dot-live { width: 8px; height: 8px; border-radius: 50%; background: var(--green); display: inline-block; margin-right: 6px; box-shadow: 0 0 8px var(--green); }
+.user-list { display: flex; flex-direction: column; gap: 8px; max-height: 460px; overflow-y: auto; }
+.user-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #090e18; border: 1px solid var(--border); padding: 8px 10px; border-radius: 10px; }
+.user-info { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.user-ava { width: 32px; height: 32px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+.user-meta { min-width: 0; }
+.user-nick { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.user-act { font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.btn-xs { padding: 5px 8px; font-size: 11px; border-radius: 7px; flex-shrink: 0; }
+.add-friend-box { display: flex; gap: 6px; margin-bottom: 10px; }
+.add-friend-box input { flex: 1; background: #090e18; border: 1px solid var(--border); color: #fff; padding: 7px 10px; border-radius: 8px; font-size: 12px; min-width: 0; }
 .modal-bg { position: fixed; inset: 0; background: rgba(4, 8, 15, 0.86); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; z-index: 99; padding: 16px; }
-.modal { background: var(--surface); padding: 24px; border-radius: 16px; text-align: center; max-width: 560px; width: 100%; border: 1px solid var(--ice); max-height: 90vh; overflow-y: auto; }
-.win-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 16px 0; }
+.modal { background: var(--surface); padding: 24px; border-radius: 16px; text-align: center; max-width: 520px; width: 100%; border: 1px solid var(--ice); max-height: 90vh; overflow-y: auto; }
+.win-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; margin: 16px 0; }
 .win-card { background: #0c1322; border-radius: 10px; padding: 10px; border-bottom: 3px solid #3b82f6; }
-.prof-top { display: flex; align-items: center; gap: 16px; text-align: left; margin-bottom: 18px; flex-wrap: wrap; }
-.prof-ava { width: 82px; height: 82px; border-radius: 14px; border: 2px solid var(--ice); object-fit: cover; }
+.prof-top { display: flex; align-items: center; gap: 14px; text-align: left; margin-bottom: 16px; flex-wrap: wrap; }
+.prof-ava { width: 76px; height: 76px; border-radius: 14px; border: 2px solid var(--ice); object-fit: cover; }
 .prof-input { background: #090e18; border: 1px solid var(--border); color: #fff; padding: 8px 12px; border-radius: 8px; font-size: 14px; width: 100%; margin-top: 6px; }
-.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
-.stat-box { background: #090e18; border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
-.stat-val { font-size: 18px; font-weight: 800; color: var(--ice-bright); margin-top: 4px; }
-.ava-list { display: flex; gap: 10px; justify-content: center; margin-bottom: 18px; }
-.ava-opt { width: 54px; height: 54px; border-radius: 10px; border: 2px solid transparent; cursor: pointer; }
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+.stat-box { background: #090e18; border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+.stat-val { font-size: 16px; font-weight: 800; color: var(--ice-bright); margin-top: 4px; }
+.ava-list { display: flex; gap: 10px; justify-content: center; margin-bottom: 16px; }
+.ava-opt { width: 52px; height: 52px; border-radius: 10px; border: 2px solid transparent; cursor: pointer; }
 .ava-opt.sel { border-color: var(--ice); transform: scale(1.06); }
 .r-common { border-bottom-color: #4b69ff !important; }
 .r-rare { border-bottom-color: #8847ff !important; }
@@ -90,7 +139,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 <body>
 <canvas id="snow"></canvas>
 <div class="cozy-decor decor-left">
-<svg width="170" height="210" viewBox="0 0 170 210">
+<svg width="160" height="200" viewBox="0 0 170 210">
 <defs><radialGradient id="fireGlow" cx="50%" cy="65%" r="55%"><stop offset="0%" stop-color="#f97316" stop-opacity="0.45"/><stop offset="100%" stop-color="#f97316" stop-opacity="0"/></radialGradient></defs>
 <circle cx="85" cy="145" r="80" fill="url(#fireGlow)"/>
 <rect x="28" y="65" width="114" height="145" rx="6" fill="#1e293b" stroke="#334155" stroke-width="2"/>
@@ -106,7 +155,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 </svg>
 </div>
 <div class="cozy-decor decor-right">
-<svg width="180" height="250" viewBox="0 0 180 250">
+<svg width="170" height="240" viewBox="0 0 180 250">
 <rect x="78" y="210" width="24" height="40" fill="#451a03"/>
 <polygon points="90,75 22,215 158,215" fill="#064e3b"/>
 <polygon points="90,48 34,165 146,165" fill="#047857"/>
@@ -123,17 +172,25 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 </div>
 <div class="container">
 <header>
-<div class="logo">VIBE<span>CASE</span> <span class="badge-winter">Winter CS2</span></div>
-<div class="header-right">
-<div class="profile-chip" onclick="openProfile()">
-<img id="hdr-ava" class="avatar-mini" src="">
-<span id="hdr-name" style="font-size:14px; font-weight:700;">Player</span>
+<div class="nav-group">
+<div class="logo">VIBE<span>CASE</span></div>
+<div class="nav-tabs">
+<button id="page-btn-cases" class="nav-tab active" onclick="switchPage('cases')">🎰 Кейсы</button>
+<button id="page-btn-stream" class="nav-tab" onclick="switchPage('stream')">📺 Singapore Major 4K<span class="live-pill">4K</span></button>
+<button id="page-btn-pickem" class="nav-tab" onclick="switchPage('pickem')">🏆 Pick'Em Major</button>
 </div>
+</div>
+<div class="header-right">
 <div class="balance">Баланс: <b id="bal">1500</b> $</div>
 <button class="btn-sec" onclick="addCoins()">+1000 $</button>
+<div id="auth-area"></div>
 </div>
 </header>
-<div class="roulette-panel">
+<div class="main-layout">
+<div>
+<div id="view-cases">
+<div class="roulette-hero">
+<
 <div class="panel-top">
 <div class="case-heading" id="case-title">Winter Offensive Case</div>
 <div class="mult-bar" id="mult-bar"></div>
@@ -142,6 +199,12 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 <div class="actions-bar">
 <button id="spin-btn" onclick="spin()">Открыть x1 за 200 $</button>
 <button id="auto-btn" class="btn-auto" onclick="toggleAuto()">Автопрокрут: ВЫКЛ</button>
+</div>
+</div>
+<div class="ruby-card">
+<img id="ruby-hero-img" class="ruby-art" src="">
+<div class="ruby-title">Ruby Hoshino ★</div>
+<div class="ruby-sub">Winter Host • +Удача к дропу</div>
 </div>
 </div>
 <div class="section-head">
@@ -154,6 +217,87 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 <button class="btn-sec" onclick="sellAll()">Продать всё</button>
 </div>
 <div class="inv-grid" id="inv"></div>
+</div>
+<div id="view-stream" style="display:none;">
+<div class="card-panel">
+<div class="stream-bar">
+<
+<div style="font-size:18px;font-weight:800;">CS2 Singapore Major — Прямая трансляция</div>
+<div style="font-size:12px;color:var(--muted);">Выбери качество 2160p60 (4K) в шестерёнке плеера</div>
+</div>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+<span class="quality-tag">4K ULTRA HD • 60 FPS </span>
+<button class="btn-sec btn-xs" onclick="setStreamPreset('blast')">BLAST Premier (EN)</button>
+<button class="btn-sec btn-xs" onclick="setStreamPreset('esl')">ESL CS (EN)</button>
+<button class="btn-sec btn-xs" onclick="setStreamPreset('paragon')">Relog / RU Cast</button>
+</div>
+</div>
+<div class="player-wrap">
+<iframe id="major-iframe" allowfullscreen allow="autoplay; fullscreen"></iframe>
+</div>
+<div class="custom-stream-row">
+<input id="custom-stream-inp" placeholder="Вставь ник канала Twitch или ссылку YouTube на эфир Мажора...">
+<button onclick="applyCustomStream()">Включить стрим</button>
+</div>
+</div>
+</div>
+<div id="view-pickem" style="display:none;">
+<div class="card-panel">
+<div class="stream-bar">
+<
+<div style="font-size:18px;font-weight:800;">Singapore Major Pick'Em Challenge</div>
+<div style="font-size:12px;color:var(--muted);">Выбери слот сверху и кликни по команде снизу. За прогноз: +2 500 $!</div>
+</div>
+<div id="pickem-badge" class="quality-tag">Статус: Не подтверждён</div>
+</div>
+<div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+<button id="slot-btn-30" class="btn-sec" onclick="setActiveSlot('s30')">1. Слот 3-0 (Без поражений: макс. 2)</button>
+<button id="slot-btn-adv" class="btn-sec" onclick="setActiveSlot('adv')">2. Пройдут 3-1 / 3-2 (макс. 6)</button>
+<button id="slot-btn-03" class="btn-sec" onclick="setActiveSlot('s03')">3. Вылетят 0-3 (макс. 2)</button>
+</div>
+<div class="pickem-slots">
+<div class="pick-col">
+<h4 style="color:#4ade80;"><span>🔥 3-0 (Без поражений)</span><span id="cnt-30">0/2</span></h4>
+<div class="slot-box" id="box-30"></div>
+</div>
+<div class="pick-col">
+<h4 style="color:var(--ice-bright);"><span>✅ Пройдут дальше</span><span id="cnt-adv">0/6</span></h4>
+<div class="slot-box" id="box-adv"></div>
+</div>
+<div class="pick-col">
+<h4 style="color:#f87171;"><span>💀 0-3 (Вылет)</span><span id="cnt-03">0/2</span></h4>
+<div class="slot-box" id="box-03"></div>
+</div>
+</div>
+<div style="font-size:13px;font-weight:700;color:var(--muted);">Участники Singapore Major (кликни, чтобы добавить в выбранный слот):</div>
+<div class="teams-pool" id="teams-pool"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;">
+<button onclick="submitPickem()">Подтвердить Pick'Em (+2 500 $)</button>
+<button class="btn-sec" onclick="resetPickem()">Сбросить выбор</button>
+</div>
+</div>
+</div>
+</div>
+<aside class="social-panel">
+<div class="social-tabs">
+<button id="tab-online" class="tab-btn active" onclick="setSocialTab('online')">Онлайн (<span id="on-cnt">18</span>)</button>
+<button id="tab-friends" class="tab-btn" onclick="setSocialTab('friends')">Друзья (<span id="fr-cnt">0</span>)</button>
+</div>
+<div id="social-body"></div>
+</aside>
+</div>
+</div>
+<div class="modal-bg" id="auth-modal">
+<div class="modal" style="max-width:400px;">
+<div style="font-size:19px; font-weight:800; margin-bottom:6px;">Вход в VIBECASE</div>
+<div style="font-size:13px; color:var(--muted); margin-bottom:18px;">Выбери способ авторизации для сохранения профиля, Pick'Em и друзей</div>
+<div style="display:flex; flex-direction:column; gap:10px; margin-bottom:16px;">
+<button class="btn-steam" onclick="loginWith('Steam')">🎮 Войти через Steam</button>
+<button class="btn-google" onclick="loginWith('Google')">🔵 Войти через Google</button>
+</div>
+<input id="auth-custom-nick" class="prof-input" style="margin-bottom:14px;" maxlength="18" placeholder="Никнейм (необязательно)">
+<button class="btn-sec" style="width:100%;" onclick="closeAuth()">Отмена</button>
+</div>
 </div>
 <div class="modal-bg" id="modal">
 <div class="modal">
@@ -168,11 +312,11 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 </div>
 <div class="modal-bg" id="prof-modal">
 <div class="modal" style="max-width:460px;">
-<div style="font-size:18px; font-weight:800; margin-bottom:16px;">Профиль игрока</div>
+<div style="font-size:18px; font-weight:800; margin-bottom:14px;">Профиль игрока</div>
 <div class="prof-top">
 <img id="prof-ava-big" class="prof-ava" src="">
 <div style="flex:1;">
-<div style="font-size:12px; color:var(--muted);">Никнейм:</div>
+<div style="font-size:11px; color:var(--ice-bright);" id="prof-id-lbl">ID: #000000 • Гость</div>
 <input id="prof-nick" class="prof-input" maxlength="18" placeholder="Введи ник...">
 </div>
 </div>
@@ -183,41 +327,51 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 <div class="stat-box"><div style="font-size:11px;color:var(--muted)">Лучший дроп</div><div class="stat-val" id="st-best">0 $</div></div>
 <div class="stat-box"><div style="font-size:11px;color:var(--muted)">В инвентаре</div><div class="stat-val" id="st-inv">0 $</div></div>
 </div>
-<div style="display:flex; gap:10px; justify-content:center;">
+<div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
 <button onclick="saveProfile()">Сохранить</button>
 <button class="btn-sec" onclick="closeProfile()">Закрыть</button>
+<button id="logout-btn" class="btn-sec" style="color:#f87171;" onclick="logout()">Выйти</button>
 </div>
 </div>
 </div>
 <script>
 const CDN = atob('aHR0cHM6Ly9jZG4uanNkZWxpdnIubmV0L2doL0J5TXlrZWwvQ1NHTy1BUElAbWFpbi9wdWJsaWMvYXBpL2VuLw==');
-function drawRubyAvatar() {
-const c = document.createElement('canvas'); c.width = 120; c.height = 120;
+const TWITCH_BASE = atob('aHR0cHM6Ly9wbGF5ZXIudHdpdGNoLnR2Lz9jaGFubmVsPQ==');
+const YT_BASE = atob('aHR0cHM6Ly93d3cueW91dHViZS5jb20vZW1iZWQv');
+function drawRubyWinterArt() {
+const c = document.createElement('canvas'); c.width = 240; c.height = 260;
 const x = c.getContext('2d');
-const bg = x.createLinearGradient(0, 0, 120, 120); bg.addColorStop(0, '#ec4899'); bg.addColorStop(1, '#3b82f6');
-x.fillStyle = bg; x.fillRect(0, 0, 120, 120);
-// Волосы (блонд)
-x.fillStyle = '#fde047';
-x.beginPath(); x.arc(60, 56, 36, 0, Math.PI * 2); x.fill();
-x.fillRect(26, 56, 16, 48); x.fillRect(78, 56, 16, 48);
+const bg = x.createLinearGradient(0, 0, 0, 260); bg.addColorStop(0, '#1e3a8a'); bg.addColorStop(1, '#0f172a');
+x.fillStyle = bg; x.fillRect(0, 0, 240, 260);
+// Снежинки на фоне арта
+x.fillStyle = 'rgba(255,255,255,0.45)';
+for (let i = 0; i < 22; i++) { x.beginPath(); x.arc((i * 37) % 240, (i * 53) % 240, 2, 0, Math.PI * 2); x.fill(); }
+// Задние волосы
+x.fillStyle = '#facc15';
+x.beginPath(); x.arc(120, 102, 62, 0, Math.PI * 2); x.fill();
+x.fillRect(58, 102, 26, 115); x.fillRect(156, 102, 26, 115);
+// Зимнее пальто и шарф
+x.fillStyle = '#38bdf8';
+x.beginPath(); x.roundRect(62, 168, 116, 92, 24); x.fill();
+x.fillStyle = '#f8fafc';
+x.fillRect(72, 162, 96, 26);
+x.fillRect(86, 175, 18, 75);
 // Лицо
 x.fillStyle = '#ffedd5';
-x.beginPath(); x.arc(60, 62, 25, 0, Math.PI * 2); x.fill();
-// Чёлка и бантик
-x.fillStyle = '#facc15';
-x.beginPath(); x.moveTo(35, 55); x.lineTo(48, 34); x.lineTo(60, 52); x.lineTo(72, 34); x.lineTo(85, 55); x.fill();
+x.beginPath(); x.arc(120, 112, 44, 0, Math.PI * 2); x.fill();
+// Чёлка и заколка-звезда
+x.fillStyle = '#fde047';
+x.beginPath(); x.moveTo(76, 102); x.lineTo(98, 64); x.lineTo(120, 96); x.lineTo(142, 64); x.lineTo(164, 102); x.fill();
 x.fillStyle = '#f43f5e';
-x.beginPath(); x.arc(82, 34, 8, 0, Math.PI * 2); x.fill();
+x.beginPath(); x.arc(158, 68, 13, 0, Math.PI * 2); x.fill();
 // Глаза со звёздочками
 x.fillStyle = '#db2777';
-x.beginPath(); x.arc(50, 63, 5, 0, Math.PI * 2); x.arc(70, 63, 5, 0, Math.PI * 2); x.fill();
+x.beginPath(); x.arc(103, 115, 8, 0, Math.PI * 2); x.arc(137, 115, 8, 0, Math.PI * 2); x.fill();
 x.fillStyle = '#ffffff';
-x.beginPath(); x.arc(50, 63, 2, 0, Math.PI * 2); x.arc(70, 63, 2, 0, Math.PI * 2); x.fill();
-// Зимний шарфик
-x.fillStyle = '#38bdf8';
-x.fillRect(36, 86, 48, 16);
-x.fillStyle = '#e0f2fe';
-x.fillRect(42, 86, 8, 28);
+x.beginPath(); x.arc(103, 115, 3.2, 0, Math.PI * 2); x.arc(137, 115, 3.2, 0, Math.PI * 2); x.fill();
+// Улыбка
+x.strokeStyle = '#e11d48'; x.lineWidth = 2.5;
+x.beginPath(); x.arc(120, 130, 8, 0.15 * Math.PI, 0.85 * Math.PI); x.stroke();
 return c.toDataURL();
 }
 function badge(txt, c1, c2) {
@@ -230,8 +384,9 @@ x.fillStyle = '#f8fafc'; x.font = 'bold 13px sans-serif'; x.textAlign = 'center'
 x.fillText(txt, 80, 53);
 return c.toDataURL();
 }
+const RUBY_ART = drawRubyWinterArt();
 const AVATARS = new Array(
-drawRubyAvatar(),
+RUBY_ART,
 badge('FROST', '#0284c7', '#1e3a8a'),
 badge('SNIPER', '#4f46e5', '#1e1b4b'),
 badge('GOLD', '#d97706', '#78350f')
@@ -292,17 +447,35 @@ const CASES = new Array(
 { name: 'White Shirt | Blue', img: badge('WHITE SHIRT', '#1d4ed8', '#1e3a8a'), price: 110, r: 'common', w: 22 },
 { name: 'Park Bench | Blue', img: badge('PARK BENCH', '#2563eb', '#1d4ed8'), price: 165, r: 'common', w: 18 },
 { name: 'Note 15 | Winter', img: badge('NOTE 15', '#6d28d9', '#4c1d95'), price: 320, r: 'rare', w: 14 },
-{ name: 'Ruby Hoshino | Star', img: drawRubyAvatar(), price: 780, r: 'mythic', w: 10 },
+{ name: 'Ruby Hoshino | Star', img: RUBY_ART, price: 780, r: 'mythic', w: 10 },
 { name: 'Aviator Squad | Ice', img: badge('AVIATOR DUO', '#dc2626', '#991b1b'), price: 1550, r: 'legendary', w: 6 },
 { name: 'Felix Park | Frost', img: badge('FELIX PARK', '#eab308', '#854d0e'), price: 3900, r: 'gold', w: 3.5 },
 { name: 'Burger King | Wanted', img: badge('BURGER KING', '#f59e0b', '#b45309'), price: 9999, r: 'gold', w: 1.5 }
 )}
 );
+const ONLINE_BOTS = new Array(
+{ id: '76561198841', nick: 's1mple_winter', ava: 2, act: 'Смотрит Singapore Major 4K' },
+{ id: '76561199012', nick: 'RubyFan_01', ava: 0, act: 'Крутит QCOLD Winter x5' },
+{ id: '76561198439', nick: 'KarriganCS', ava: 1, act: 'Поставил PickEm на FaZe' },
+{ id: '76561199188', nick: 'FrostBite_GG', ava: 3, act: 'В инвентаре: 14 200 $' },
+{ id: '76561198774', nick: 'm0NESY_ice', ava: 2, act: 'Открывает Glacier Knives' },
+{ id: '76561199305', nick: 'Dasha_Snow', ava: 0, act: 'Выбила USP-S | Printstream' },
+{ id: '76561198520', nick: 'niko_deagle', ava: 1, act: 'Крутит Arctic Dreams' }
+);
+const MAJOR_TEAMS = new Array(
+'🐉 Team Spirit', '⚡ Natus Vincere', '🐝 Team Vitality', '🐺 G2 Esports',
+'🔴 FaZe Clan', '🐭 MOUZ', '🦅 Team Falcons', '🐻 Virtus.pro',
+'🇧🇷 FURIA', '🐎 Team Liquid', '🔥 Astralis', '⭐ Complexity',
+'🇲🇳 The MongolZ', '🌪️ HEROIC', '🌊 Eternal Fire', '🛡️ paiN Gaming'
+);
 const MULTS = new Array(1, 2, 3, 5, 10);
 let bal = Number(localStorage.getItem('vc_bal_w')) || 1500;
 let inv = JSON.parse(localStorage.getItem('vc_inv_w') || 'null') || new Array();
-let prof = JSON.parse(localStorage.getItem('vc_prof_w') || 'null') || { name: 'WinterPlayer', ava: 0, opened: 0, best: 0 };
-let cur = CASES.at(0), mult = 1, spinning = false, autoSpin = false, wonBatch = new Array(), selAva = prof.ava;
+let prof = JSON.parse(localStorage.getItem('vc_prof_w') || 'null') || { logged: false, provider: '', uid: '76561198' + Math.floor(100 + Math.random() * 899), name: 'WinterPlayer', ava: 0, opened: 0, best: 0 };
+let friends = JSON.parse(localStorage.getItem('vc_fr_w') || 'null') || new Array();
+let pickem = JSON.parse(localStorage.getItem('vc_pick_w') || 'null') || { s30: new Array(), adv: new Array(), s03: new Array(), claimed: false };
+let activeSlot = 's30';
+let cur = CASES.at(0), mult = 1, spinning = false, autoSpin = false, wonBatch = new Array(), selAva = prof.ava, socialTab = 'online';
 function key(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, ''); }
 function getSImg(it) { return it.img || SMAP[key(it.name)] || DEF_IMG; }
 function getCImg(c) { return c.img || CMAP[key(c.ckey)] || DEF_IMG; }
@@ -316,18 +489,139 @@ document.getElementById('tex-status').textContent = 'CS2 PNG загружены 
 drawCases(); fillTracks(); drawInv();
 } catch (e) { document.getElementById('tex-status').textContent = 'Локальный режим'; }
 }
-function renderHeaderProf() {
-document.getElementById('hdr-name').textContent = prof.name;
-document.getElementById('hdr-ava').src = AVATARS.at(prof.ava) || AVATARS.at(0);
+function switchPage(page) {
+document.getElementById('view-cases').style.display = page === 'cases' ? 'block' : 'none';
+document.getElementById('view-stream').style.display = page === 'stream' ? 'block' : 'none';
+document.getElementById('view-pickem').style.display = page === 'pickem' ? 'block' : 'none';
+document.getElementById('page-btn-cases').classList.toggle('active', page === 'cases');
+document.getElementById('page-btn-stream').classList.toggle('active', page === 'stream');
+document.getElementById('page-btn-pickem').classList.toggle('active', page === 'pickem');
+if (page === 'stream' && !document.getElementById('major-iframe').src) {
+setStreamPreset('blast');
+}
+}
+function setStreamPreset(type) {
+const parent = location.hostname || 'localhost';
+const ifr = document.getElementById('major-iframe');
+if (type === 'blast') ifr.src = TWITCH_BASE + 'blastpremier&parent=' + parent + '&quality=chunked';
+else if (type === 'esl') ifr.src = TWITCH_BASE + 'eslcs&parent=' + parent + '&quality=chunked';
+else ifr.src = TWITCH_BASE + 'relog_ru&parent=' + parent + '&quality=chunked';
+}
+function applyCustomStream() {
+const val = document.getElementById('custom-stream-inp').value.trim();
+if (!val) return;
+const parent = location.hostname || 'localhost';
+const ifr = document.getElementById('major-iframe');
+if (val.includes('youtu.be/') || val.includes('youtube.com')) {
+let vid = val.split('v=').at(1) || val.split('/').pop();
+if (vid && vid.includes('&')) vid = vid.split('&').at(0);
+ifr.src = YT_BASE + vid + '?autoplay=1&vq=hd2160';
+} else {
+const ch = val.split('/').pop() || val;
+ifr.src = TWITCH_BASE + ch + '&parent=' + parent + '&quality=chunked';
+}
+}
+function setActiveSlot(sl) {
+activeSlot = sl;
+document.getElementById('slot-btn-30').style.borderColor = sl === 's30' ? 'var(--ice)' : 'var(--border)';
+document.getElementById('slot-btn-adv').style.borderColor = sl === 'adv' ? 'var(--ice)' : 'var(--border)';
+document.getElementById('slot-btn-03').style.borderColor = sl === 's03' ? 'var(--ice)' : 'var(--border)';
+}
+function togglePickTeam(team) {
+const in30 = pickem.s30.indexOf(team);
+const inAdv = pickem.adv.indexOf(team);
+const in03 = pickem.s03.indexOf(team);
+if (in30 !== -1) { pickem.s30.splice(in30, 1); renderPickem(); return; }
+if (inAdv !== -1) { pickem.adv.splice(inAdv, 1); renderPickem(); return; }
+if (in03 !== -1) { pickem.s03.splice(in03, 1); renderPickem(); return; }
+if (activeSlot === 's30' && pickem.s30.length < 2) pickem.s30.push(team);
+else if (activeSlot === 'adv' && pickem.adv.length < 6) pickem.adv.push(team);
+else if (activeSlot === 's03' && pickem.s03.length < 2) pickem.s03.push(team);
+else alert('Этот слот уже заполнен! Выбери другой слот или убери команду кликом.');
+renderPickem();
+}
+function renderPickem() {
+localStorage.setItem('vc_pick_w', JSON.stringify(pickem));
+document.getElementById('cnt-30').textContent = pickem.s30.length + '/2';
+document.getElementById('cnt-adv').textContent = pickem.adv.length + '/6';
+document.getElementById('cnt-03').textContent = pickem.s03.length + '/2';
+document.getElementById('pickem-badge').textContent = pickem.claimed ? 'Статус: Подтверждён ✔ (+2500 $)' : 'Статус: Не подтверждён';
+const fillBox = (id, arr) => {
+const b = document.getElementById(id); b.innerHTML = '';
+arr.forEach(t => {
+const p = document.createElement('div'); p.className = 'team-pill selected'; p.textContent = t + ' ✕';
+p.onclick = () => togglePickTeam(t);
+b.appendChild(p);
+});
+};
+fillBox('box-30', pickem.s30);
+fillBox('box-adv', pickem.adv);
+fillBox('box-03', pickem.s03);
+const pool = document.getElementById('teams-pool'); pool.innerHTML = '';
+MAJOR_TEAMS.forEach(t => {
+const used = pickem.s30.includes(t) || pickem.adv.includes(t) || pickem.s03.includes(t);
+const p = document.createElement('div');
+p.className = 'team-pill' + (used ? ' selected' : '');
+p.textContent = t;
+p.onclick = () => togglePickTeam(t);
+pool.appendChild(p);
+});
+}
+function submitPickem() {
+if (pickem.s30.length < 2 || pickem.adv.length < 6 || pickem.s03.length < 2) {
+alert('Заполни все 10 слотов (2 команды на 3-0, 6 на проход и 2 на 0-3)!');
+return;
+}
+if (!pickem.claimed) {
+pickem.claimed = true;
+bal += 2500;
+save();
+alert('PickEm на Singapore Major сохранён! Тебе начислено +2 500 $!');
+} else {
+alert('Твой прогноз на Singapore Major обновлён!');
+}
+renderPickem();
+}
+function resetPickem() {
+pickem.s30 = new Array(); pickem.adv = new Array(); pickem.s03 = new Array();
+renderPickem();
+}
+function renderAuthArea() {
+const el = document.getElementById('auth-area');
+if (!prof.logged) {
+el.innerHTML = '<button onclick="openAuth()">Войти (Steam / Google)</button>';
+} else {
+el.innerHTML = '<div class="profile-chip" onclick="openProfile()">' +
+'<img class="avatar-mini" src="' + (AVATARS.at(prof.ava) || AVATARS.at(0)) + '">' +
+'<span style="font-size:13px;font-weight:700;">' + prof.name + '</span>' +
+'<span class="provider-tag">' + prof.provider + '</span></div>';
+}
+renderSocial();
+}
+function openAuth() { document.getElementById('auth-modal').style.display = 'flex'; }
+function closeAuth() { document.getElementById('auth-modal').style.display = 'none'; }
+function loginWith(provider) {
+const custom = document.getElementById('auth-custom-nick').value.trim();
+prof.logged = true;
+prof.provider = provider;
+if (custom) prof.name = custom;
+else if (prof.name === 'WinterPlayer') prof.name = provider === 'Steam' ? 'SteamPlayer_' + prof.uid.slice(-3) : 'GoogleUser_' + prof.uid.slice(-3);
+save();
+renderAuthArea();
+closeAuth();
+}
+function logout() {
+prof.logged = false; prof.provider = '';
+save(); renderAuthArea(); closeProfile();
 }
 function openProfile() {
 selAva = prof.ava;
 document.getElementById('prof-nick').value = prof.name;
 document.getElementById('prof-ava-big').src = AVATARS.at(selAva);
+document.getElementById('prof-id-lbl').textContent = 'ID: ' + prof.uid + ' • ' + (prof.provider || 'Аккаунт');
 document.getElementById('st-opened').textContent = prof.opened;
 document.getElementById('st-best').textContent = prof.best + ' $';
-const invSum = inv.reduce((a, b) => a + b.price, 0);
-document.getElementById('st-inv').textContent = invSum + ' $';
+document.getElementById('st-inv').textContent = inv.reduce((a, b) => a + b.price, 0) + ' $';
 const list = document.getElementById('ava-list'); list.innerHTML = '';
 AVATARS.forEach((src, i) => {
 const img = document.createElement('img');
@@ -341,11 +635,92 @@ function saveProfile() {
 const val = document.getElementById('prof-nick').value.trim();
 if (val) prof.name = val;
 prof.ava = selAva;
-localStorage.setItem('vc_prof_w', JSON.stringify(prof));
-renderHeaderProf();
-closeProfile();
+save(); renderAuthArea(); closeProfile();
 }
 function closeProfile() { document.getElementById('prof-modal').style.display = 'none'; }
+function setSocialTab(t) {
+socialTab = t;
+document.getElementById('tab-online').classList.toggle('active', t === 'online');
+document.getElementById('tab-friends').classList.toggle('active', t === 'friends');
+renderSocial();
+}
+function addFriend(id, nick, ava) {
+if (!prof.logged) { openAuth(); return; }
+if (friends.some(f => f.id === id)) return;
+friends.push({ id: id, nick: nick, ava: ava });
+localStorage.setItem('vc_fr_w', JSON.stringify(friends));
+renderSocial();
+}
+function addFriendByInput() {
+if (!prof.logged) { openAuth(); return; }
+const inp = document.getElementById('fr-inp');
+const val = inp.value.trim();
+if (!val) return;
+const id = '7656119' + Math.floor(1000 + Math.random() * 8999);
+addFriend(id, val, Math.floor(Math.random() * AVATARS.length));
+inp.value = '';
+}
+function giftCoins(nick) {
+if (bal < 200) { alert('Нужно минимум 200 $ для подарка другу!'); return; }
+bal -= 200; save();
+alert('Ты отправил 200 $ другу ' + nick + '!');
+}
+function removeFriend(id) {
+friends = friends.filter(f => f.id !== id);
+localStorage.setItem('vc_fr_w', JSON.stringify(friends));
+renderSocial();
+}
+function renderSocial() {
+document.getElementById('fr-cnt').textContent = friends.length;
+const onlineList = new Array();
+if (prof.logged) onlineList.push({ id: prof.uid, nick: prof.name + ' (Вы)', ava: prof.ava, act: 'В сети • ' + prof.provider, isMe: true });
+ONLINE_BOTS.forEach(b => onlineList.push(b));
+document.getElementById('on-cnt').textContent = onlineList.length + 11;
+const body = document.getElementById('social-body');
+body.innerHTML = '';
+if (socialTab === 'online') {
+const head = document.createElement('div');
+head.className = 'online-badge';
+head.innerHTML = '<span><span class="dot-live"></span>Сейчас на сайте</span><b style="color:var(--ice-bright)">' + (onlineList.length + 11) + ' чел.</b>';
+body.appendChild(head);
+const list = document.createElement('div');
+list.className = 'user-list';
+onlineList.forEach(u => {
+const isFr = friends.some(f => f.id === u.id);
+const row = document.createElement('div');
+row.className = 'user-row';
+let btnHtml = '';
+if (!u.isMe) {
+btnHtml = isFr ? '<span style="font-size:11px;color:var(--green);font-weight:700;">Друг ✔</span>' : '<button class="btn-sec btn-xs" onclick="addFriend('' + u.id + '','' + u.nick + '',' + u.ava + ')">+ Друг</button>';
+}
+row.innerHTML = '<div class="user-info"><img class="user-ava" src="' + AVATARS.at(u.ava) + '"><div class="user-meta"><div class="user-nick">' + u.nick + '</div><div class="user-act">' + u.act + '</div></div></div>' + btnHtml;
+list.appendChild(row);
+});
+body.appendChild(list);
+} else {
+const box = document.createElement('div');
+box.className = 'add-friend-box';
+box.innerHTML = '<input id="fr-inp" placeholder="Ник или SteamID..."><button class="btn-xs" onclick="addFriendByInput()">Добавить</button>';
+body.appendChild(box);
+if (!friends.length) {
+const empty = document.createElement('div');
+empty.style.cssText = 'font-size:12px;color:var(--muted);text-align:center;padding:18px 6px;';
+empty.textContent = prof.logged ? 'Список друзей пуст. Добавь игроков из вкладки Онлайн!' : 'Войди через Steam или Google, чтобы добавлять друзей.';
+body.appendChild(empty);
+return;
+}
+const list = document.createElement('div');
+list.className = 'user-list';
+friends.forEach(f => {
+const row = document.createElement('div');
+row.className = 'user-row';
+row.innerHTML = '<div class="user-info"><img class="user-ava" src="' + AVATARS.at(f.ava) + '"><div class="user-meta"><div class="user-nick">' + f.nick + '</div><div class="user-act" style="color:var(--green);">● В сети</div></div></div>' +
+'<div style="display:flex;gap:4px;"><button class="btn-sec btn-xs" title="Подарить 200 " onclick="giftCoins(\'' + f.nick + '\')">🎁 200</button><button class="btn-sec btn-xs" style="color:#f87171;" onclick="removeFriend('' + f.id + '')">✕</button></div>';
+list.appendChild(row);
+});
+body.appendChild(list);
+}
+}
 function save() {
 localStorage.setItem('vc_bal_w', bal);
 localStorage.setItem('vc_inv_w', JSON.stringify(inv));
@@ -473,7 +848,8 @@ ctx.fill(); requestAnimationFrame(tick);
 tick();
 })();
 document.getElementById('bal').textContent = bal;
-renderHeaderProf(); drawMults(); drawCases(); updateBtn(); fillTracks(); drawInv(); loadCS2();
+document.getElementById('ruby-hero-img').src = RUBY_ART;
+renderAuthArea(); setActiveSlot('s30'); renderPickem(); drawMults(); drawCases(); updateBtn(); fillTracks(); drawInv(); loadCS2();
 </script>
 </body>
 </html>
