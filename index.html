@@ -18,20 +18,18 @@ button:hover { filter: brightness(1.1); }
 button:disabled { opacity: 0.45; cursor: not-allowed; }
 .btn-sec { background: #232a3b; color: #f3f4f6; border: 1px solid #313a52; }
 .btn-auto { background: #1e293b; color: #38bdf8; border: 1px solid #38bdf8; }
-.btn-auto.on { background: #ef4444; color: #fff; border-color: #ef4444; animation: pulse 1.2s infinite; }
-@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.75; } }
+.btn-auto.on { background: #ef4444; color: #fff; border-color: #ef4444; }
 .box { background: #141822; padding: 20px; border-radius: 16px; border: 1px solid #242b3d; margin-bottom: 24px; text-align: center; }
 .controls-top { display: flex; justify-content: center; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
 .mult-btn { background: #1b202e; color: #9ca3af; padding: 7px 14px; font-size: 13px; border: 1px solid #2a3246; }
 .mult-btn.active { background: #f59e0b; color: #111; border-color: #f59e0b; }
 .actions-bar { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
 .tracks-wrap { display: flex; flex-direction: column; gap: 8px; margin: 14px 0; }
-.window { position: relative; width: 100%; height: 144px; background: #090b10; border-radius: 12px; overflow: hidden; border: 2px solid #262e42; }
+.window { position: relative; width: 100%; height: 136px; background: #090b10; border-radius: 12px; overflow: hidden; border: 2px solid #262e42; }
 .pointer { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; margin-left: -1.5px; background: #ef4444; z-index: 10; box-shadow: 0 0 12px #ef4444; }
-.track { display: flex; align-items: center; height: 100%; }
-.item { width: 140px; min-width: 140px; height: 124px; margin: 0 5px; background: radial-gradient(circle at center, #232b3e 0%, #131722 100%); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px; border-bottom: 4px solid #3b82f6; flex-shrink: 0; }
-.skin-img { width: 112px; height: 74px; object-fit: contain; margin-bottom: 4px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.65)); }
-.case-img { width: 108px; height: 82px; object-fit: contain; margin-bottom: 6px; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.6)); }
+.track { display: flex; align-items: center; height: 100%; will-change: transform; }
+.item { width: 140px; min-width: 140px; height: 116px; margin: 0 5px; background: linear-gradient(180deg, #1e2536 0%, #131722 100%); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px; border-bottom: 4px solid #3b82f6; flex-shrink: 0; }
+.art-box { width: 114px; height: 54px; display: flex; align-items: center; justify-content: center; margin-bottom: 6px; }
 .name { font-size: 11px; font-weight: 600; text-align: center; line-height: 1.2; color: #e5e7eb; }
 .title { font-size: 19px; font-weight: 700; margin-bottom: 12px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 28px; }
@@ -48,8 +46,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .r-rare { border-color: #8847ff !important; }
 .r-mythic { border-color: #d32ce6 !important; }
 .r-legendary { border-color: #eb4b4b !important; }
-.r-gold { border-color: #ffd700 !important; box-shadow: inset 0 0 22px rgba(255,215,0,0.24); }
-.status-bar { font-size: 12px; color: #38bdf8; margin-bottom: 8px; }
+.r-gold { border-color: #ffd700 !important; box-shadow: inset 0 0 22px rgba(255,215,0,0.22); }
 </style>
 </head>
 <body>
@@ -63,7 +60,6 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 </header>
 <div class="box">
 <div class="title" id="case-title">Recoil Case</div>
-<div class="status-bar" id="api-status">Loading official CS2 3D renders...</div>
 <div class="controls-top" id="mult-bar"></div>
 <div class="tracks-wrap" id="tracks-wrap"></div>
 <div class="actions-bar">
@@ -91,81 +87,121 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 </div>
 </div>
 <script>
-const FALLBACK_IMG = 'githubusercontent.com';
-let SKIN_IMAGES = {};
-let CRATE_IMAGES = {};
+const SVG_CACHE = {};
+function renderSkinSVG(type, c1, c2, c3) {
+const key = type + c1 + c2 + (c3 || '');
+if (SVG_CACHE[key]) return SVG_CACHE[key];
+const gid = 'g_' + Math.random().toString(36).slice(2, 8);
+const accent = c3 || '#111827';
+let shape = '';
+if (type === 'pistol') {
+shape = '<path d="M22 16 H92 V29 H56 L47 50 H31 L38 29 H22 Z" fill="url(#' + gid + ')" stroke="#090b10" stroke-width="2"/>' +
+'<path d="M26 20 H88 V24 H26 Z" fill="' + accent + '" opacity="0.75"/>' +
+'<rect x="52" y="29" width="13" height="6" rx="2" fill="#090b10"/>';
+} else if (type === 'smg') {
+shape = '<path d="M12 19 H98 V30 H74 L78 49 H66 L62 30 H45 L40 48 H29 L34 30 H12 Z" fill="url(#' + gid + ')" stroke="#090b10" stroke-width="2"/>' +
+'<rect x="28" y="22" width="44" height="4" fill="' + accent + '" opacity="0.8"/>' +
+'<rect x="98" y="22" width="10" height="5" fill="#334155"/>';
+} else if (type === 'rifle') {
+shape = '<path d="M6 22 L32 22 L39 17 H94 L98 20 H134 V25 H98 L92 30 H75 L81 50 H69 L63 30 H47 L42 46 H31 L36 30 H23 L10 38 L6 33 Z" fill="url(#' + gid + ')" stroke="#090b10" stroke-width="2"/>' +
+'<path d="M40 21 H90 L86 26 H40 Z" fill="' + accent + '" opacity="0.7"/>' +
+'<rect x="54" y="13" width="22" height="4" rx="1" fill="#1e293b"/>';
+} else if (type === 'sniper') {
+shape = '<rect x="46" y="10" width="38" height="7" rx="3" fill="#1e293b" stroke="#090b10" stroke-width="1.5"/>' +
+'<rect x="54" y="17" width="4" height="4" fill="#475569"/>' +
+'<rect x="72" y="17" width="4" height="4" fill="#475569"/>' +
+'<path d="M4 23 H36 L45 19 H97 V21 H146 V25 H97 L90 30 H73 L76 45 H65 L62 30 H44 L38 45 H27 L32 30 H17 L6 39 L4 32 Z" fill="url(#' + gid + ')" stroke="#090b10" stroke-width="2"/>' +
+'<path d="M44 23 H92 V26 H44 Z" fill="' + accent + '" opacity="0.75"/>';
+} else if (type === 'gloves') {
+shape = '<path d="M26 16 C34 12 46 14 50 22 L54 44 C54 49 46 52 38 52 H26 C20 52 18 46 20 38 Z" fill="url(#' + gid + ')" stroke="#090b10" stroke-width="2"/>' +
+'<path d="M68 16 C76 12 88 14 92 22 L96 44 C96 49 88 52 80 52 H68 C62 52 60 46 62 38 Z" fill="url(#' + gid + ')" stroke="#090b10" stroke-width="2"/>' +
+'<rect x="24" y="26" width="22" height="6" rx="2" fill="' + accent + '"/>' +
+'<rect x="66" y="26" width="22" height="6" rx="2" fill="' + accent + '"/>';
+} else {
+shape = '<path d="M18 35 C33 35 45 28 55 23 C75 14 96 16 110 26 C92 33 73 35 55 33 L33 46 C23 48 14 42 18 35 Z" fill="url(#' + gid + ')" stroke="#090b10" stroke-width="2"/>' +
+'<path d="M56 26 C73 19 90 20 102 26 C87 30 71 31 56 29 Z" fill="' + accent + '" opacity="0.65"/>' +
+'<circle cx="25" cy="39" r="4.5" fill="#0b0e14" stroke="' + c1 + '" stroke-width="1.5"/>';
+}
+const svg = '<svg viewBox="0 0 150 58" width="112" height="50"><defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="0.4"><stop offset="0%" stop-color="' + c1 + '"/><stop offset="55%" stop-color="' + c2 + '"/><stop offset="100%" stop-color="' + c1 + '"/></linearGradient></defs>' + shape + '</svg>';
+SVG_CACHE[key] = svg;
+return svg;
+}
+function renderCaseSVG(c1, c2) {
+const gid = 'c_' + c1.slice(1) + c2.slice(1);
+return '<svg viewBox="0 0 100 68" width="92" height="60"><defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="' + c1 + '"/><stop offset="100%" stop-color="' + c2 + '"/></linearGradient></defs><rect x="12" y="14" width="76" height="44" rx="8" fill="url(#' + gid + ')" stroke="#090b10" stroke-width="2.5"/><rect x="12" y="28" width="76" height="8" fill="#090b10" opacity="0.45"/><rect x="24" y="14" width="8" height="44" fill="#090b10" opacity="0.35"/><rect x="68" y="14" width="8" height="44" fill="#090b10" opacity="0.35"/><rect x="42" y="25" width="16" height="14" rx="3" fill="#fbbf24" stroke="#090b10" stroke-width="2"/></svg>';
+}
 const CASES = new Array(
-{ id: 0, name: 'Recoil Case', crateKey: 'Recoil Case', price: 60, items: new Array(
-{ name: 'Glock-18 | Winterized', price: 15, r: 'common', w: 46 },
-{ name: 'UMP-45 | Roadblock', price: 32, r: 'common', w: 28 },
-{ name: 'P250 | Visions', price: 95, r: 'rare', w: 16 },
-{ name: 'AK-47 | Ice Coaled', price: 240, r: 'mythic', w: 7 },
-{ name: 'USP-S | Printstream', price: 680, r: 'legendary', w: 2.3 },
-{ name: 'Sport Gloves | Slingshot', price: 2400, r: 'gold', w: 0.7 }
+{ id: 0, name: 'Recoil Case', price: 60, c1: '#3b82f6', c2: '#1e3a8a', items: new Array(
+{ name: 'Glock-18 | Winterized', type: 'pistol', c1: '#94a3b8', c2: '#475569', c3: '#cbd5e1', price: 15, r: 'common', w: 46 },
+{ name: 'UMP-45 | Roadblock', type: 'smg', c1: '#64748b', c2: '#334155', c3: '#f59e0b', price: 32, r: 'common', w: 28 },
+{ name: 'P250 | Visions', type: 'pistol', c1: '#ec4899', c2: '#8b5cf6', c3: '#38bdf8', price: 95, r: 'rare', w: 16 },
+{ name: 'AK-47 | Ice Coaled', type: 'rifle', c1: '#06b6d4', c2: '#10b981', c3: '#1e293b', price: 240, r: 'mythic', w: 7 },
+{ name: 'USP-S | Printstream', type: 'pistol', c1: '#f8fafc', c2: '#cbd5e1', c3: '#111827', price: 680, r: 'legendary', w: 2.3 },
+{ name: '★ Sport Gloves | Slingshot', type: 'gloves', c1: '#ef4444', c2: '#f8fafc', c3: '#1e293b', price: 2400, r: 'gold', w: 0.7 }
 )},
-{ id: 1, name: 'Fracture Case', crateKey: 'Fracture Case', price: 150, items: new Array(
-{ name: 'P2000 | Gnarled', price: 40, r: 'common', w: 45 },
-{ name: 'MP5-SD | Kitbash', price: 85, r: 'common', w: 27 },
-{ name: 'Glock-18 | Vogue', price: 210, r: 'rare', w: 17 },
-{ name: 'M4A4 | Tooth Fairy', price: 460, r: 'mythic', w: 7.5 },
-{ name: 'AK-47 | Legion of Anubis', price: 1150, r: 'legendary', w: 2.7 },
-{ name: 'Skeleton Knife | Fade', price: 4200, r: 'gold', w: 0.8 }
+{ id: 1, name: 'Fracture Case', price: 150, c1: '#8b5cf6', c2: '#4c1d95', items: new Array(
+{ name: 'P2000 | Gnarled', type: 'pistol', c1: '#475569', c2: '#1e293b', c3: '#94a3b8', price: 40, r: 'common', w: 45 },
+{ name: 'MP5-SD | Kitbash', type: 'smg', c1: '#6366f1', c2: '#312e81', c3: '#a5b4fc', price: 85, r: 'common', w: 27 },
+{ name: 'Glock-18 | Vogue', type: 'pistol', c1: '#f43f5e', c2: '#fb923c', c3: '#fde047', price: 210, r: 'rare', w: 17 },
+{ name: 'M4A4 | Tooth Fairy', type: 'rifle', c1: '#e2e8f0', c2: '#991b1b', c3: '#111827', price: 460, r: 'mythic', w: 7.5 },
+{ name: 'AK-47 | Legion of Anubis', type: 'rifle', c1: '#eab308', c2: '#0f766e', c3: '#111827', price: 1150, r: 'legendary', w: 2.7 },
+{ name: '★ Skeleton Knife | Fade', type: 'knife', c1: '#f43f5e', c2: '#fbbf24', c3: '#a855f7', price: 4200, r: 'gold', w: 0.8 }
 )},
-{ id: 2, name: 'Asiimov Collection', crateKey: 'Operation Phoenix Weapon Case', price: 350, items: new Array(
-{ name: 'P250 | Asiimov', price: 110, r: 'common', w: 46 },
-{ name: 'P90 | Asiimov', price: 230, r: 'rare', w: 27 },
-{ name: 'AK-47 | Asiimov', price: 540, r: 'mythic', w: 16 },
-{ name: 'M4A4 | Asiimov', price: 1250, r: 'legendary', w: 7.5 },
-{ name: 'AWP | Asiimov', price: 2400, r: 'legendary', w: 2.7 },
-{ name: 'Karambit | Tiger Tooth', price: 6500, r: 'gold', w: 0.8 }
+{ id: 2, name: 'Asiimov Collection', price: 350, c1: '#f97316', c2: '#9a3412', items: new Array(
+{ name: 'P250 | Asiimov', type: 'pistol', c1: '#f8fafc', c2: '#f97316', c3: '#111827', price: 110, r: 'common', w: 46 },
+{ name: 'P90 | Asiimov', type: 'smg', c1: '#f8fafc', c2: '#f97316', c3: '#111827', price: 230, r: 'rare', w: 27 },
+{ name: 'AK-47 | Asiimov', type: 'rifle', c1: '#f8fafc', c2: '#f97316', c3: '#111827', price: 540, r: 'mythic', w: 16 },
+{ name: 'M4A4 | Asiimov', type: 'rifle', c1: '#f8fafc', c2: '#f97316', c3: '#111827', price: 1250, r: 'legendary', w: 7.5 },
+{ name: 'AWP | Asiimov', type: 'sniper', c1: '#f8fafc', c2: '#f97316', c3: '#111827', price: 2400, r: 'legendary', w: 2.7 },
+{ name: '★ Karambit | Tiger Tooth', type: 'knife', c1: '#f59e0b', c2: '#d97706', c3: '#451a03', price: 6500, r: 'gold', w: 0.8 }
 )},
-{ id: 3, name: 'Printstream Case', crateKey: 'Operation Broken Fang Case', price: 550, items: new Array(
-{ name: 'CZ75-Auto | Tuxedo', price: 160, r: 'common', w: 47 },
-{ name: 'MAC-10 | Whitefish', price: 320, r: 'rare', w: 27 },
-{ name: 'USP-S | Printstream', price: 780, r: 'mythic', w: 15 },
-{ name: 'Desert Eagle | Printstream', price: 1550, r: 'legendary', w: 7.5 },
-{ name: 'M4A1-S | Printstream', price: 3200, r: 'legendary', w: 2.7 },
-{ name: 'Butterfly Knife | Doppler', price: 9200, r: 'gold', w: 0.8 }
+{ id: 3, name: 'Printstream Case', price: 550, c1: '#e2e8f0', c2: '#64748b', items: new Array(
+{ name: 'CZ75-Auto | Tuxedo', type: 'pistol', c1: '#1e293b', c2: '#f8fafc', c3: '#090b10', price: 160, r: 'common', w: 47 },
+{ name: 'MAC-10 | Whitefish', type: 'smg', c1: '#cbd5e1', c2: '#475569', c3: '#94a3b8', price: 320, r: 'rare', w: 27 },
+{ name: 'USP-S | Printstream', type: 'pistol', c1: '#f8fafc', c2: '#f472b6', c3: '#111827', price: 780, r: 'mythic', w: 15 },
+{ name: 'Desert Eagle | Printstream', type: 'pistol', c1: '#f8fafc', c2: '#38bdf8', c3: '#111827', price: 1550, r: 'legendary', w: 7.5 },
+{ name: 'M4A1-S | Printstream', type: 'rifle', c1: '#f8fafc', c2: '#c084fc', c3: '#111827', price: 3200, r: 'legendary', w: 2.7 },
+{ name: '★ Butterfly Knife | Doppler', type: 'knife', c1: '#3b82f6', c2: '#1e1b4b', c3: '#ec4899', price: 9200, r: 'gold', w: 0.8 }
 )},
-{ id: 4, name: 'Huntsman & Vulcan', crateKey: 'Huntsman Weapon Case', price: 800, items: new Array(
-{ name: 'Tec-9 | Isaac', price: 220, r: 'common', w: 46 },
-{ name: 'USP-S | Caiman', price: 480, r: 'rare', w: 28 },
-{ name: 'M4A1-S | Atomic Alloy', price: 1100, r: 'mythic', w: 15 },
-{ name: 'AK-47 | Vulcan', price: 2800, r: 'legendary', w: 7.8 },
-{ name: 'M4A4 | Howl', price: 6400, r: 'legendary', w: 2.4 },
-{ name: 'Huntsman Knife | Doppler', price: 11500, r: 'gold', w: 0.8 }
+{ id: 4, name: 'Huntsman & Vulcan', price: 800, c1: '#06b6d4', c2: '#155e75', items: new Array(
+{ name: 'Tec-9 | Isaac', type: 'pistol', c1: '#ef4444', c2: '#1e293b', c3: '#f87171', price: 220, r: 'common', w: 46 },
+{ name: 'USP-S | Caiman', type: 'pistol', c1: '#3b82f6', c2: '#1d4ed8', c3: '#fbbf24', price: 480, r: 'rare', w: 28 },
+{ name: 'M4A1-S | Atomic Alloy', type: 'rifle', c1: '#f97316', c2: '#334155', c3: '#111827', price: 1100, r: 'mythic', w: 15 },
+{ name: 'AK-47 | Vulcan', type: 'rifle', c1: '#0ea5e9', c2: '#f8fafc', c3: '#0f172a', price: 2800, r: 'legendary', w: 7.8 },
+{ name: 'M4A4 | Howl', type: 'rifle', c1: '#dc2626', c2: '#f59e0b', c3: '#111827', price: 6400, r: 'legendary', w: 2.4 },
+{ name: '★ Huntsman Knife | Sapphire', type: 'knife', c1: '#2563eb', c2: '#60a5fa', c3: '#1e3a8a', price: 11500, r: 'gold', w: 0.8 }
 )},
-{ id: 5, name: 'Sniper Elite Case', crateKey: 'Chroma 2 Case', price: 1200, items: new Array(
-{ name: 'SSG 08 | Dragonfire', price: 360, r: 'common', w: 46 },
-{ name: 'AWP | Hyper Beast', price: 780, r: 'rare', w: 28 },
-{ name: 'AWP | Containment Breach', price: 1850, r: 'mythic', w: 15 },
-{ name: 'AWP | Fade', price: 4200, r: 'legendary', w: 7.6 },
-{ name: 'AWP | Gungnir', price: 9800, r: 'gold', w: 2.6 },
-{ name: 'M9 Bayonet | Lore', price: 14500, r: 'gold', w: 0.8 }
+{ id: 5, name: 'Sniper Elite Case', price: 1200, c1: '#ef4444', c2: '#7f1d1d', items: new Array(
+{ name: 'SSG 08 | Dragonfire', type: 'sniper', c1: '#f97316', c2: '#3b82f6', c3: '#fbbf24', price: 360, r: 'common', w: 46 },
+{ name: 'AWP | Hyper Beast', type: 'sniper', c1: '#ec4899', c2: '#06b6d4', c3: '#22c55e', price: 780, r: 'rare', w: 28 },
+{ name: 'AWP | Containment Breach', type: 'sniper', c1: '#22c55e', c2: '#14532d', c3: '#a3e635', price: 1850, r: 'mythic', w: 15 },
+{ name: 'AWP | Fade', type: 'sniper', c1: '#f43f5e', c2: '#fbbf24', c3: '#a855f7', price: 4200, r: 'legendary', w: 7.6 },
+{ name: 'AWP | Gungnir', type: 'sniper', c1: '#38bdf8', c2: '#1e3a8a', c3: '#e0f2fe', price: 9800, r: 'gold', w: 2.6 },
+{ name: '★ M9 Bayonet | Lore', type: 'knife', c1: '#eab308', c2: '#15803d', c3: '#fef08a', price: 14500, r: 'gold', w: 0.8 }
 )},
-{ id: 6, name: 'Cobblestone Souvenir', crateKey: 'ESL One Cologne 2014 Cobblestone Souvenir Package', price: 2500, items: new Array(
-{ name: 'USP-S | Royal Blue', price: 650, r: 'common', w: 48 },
-{ name: 'P2000 | Chainmail', price: 1400, r: 'rare', w: 27 },
-{ name: 'CZ75-Auto | Chalice', price: 3200, r: 'mythic', w: 14.5 },
-{ name: 'M4A1-S | Knight', price: 6800, r: 'legendary', w: 7.2 },
-{ name: 'AWP | Dragon Lore', price: 16500, r: 'gold', w: 2.5 },
-{ name: 'Karambit | Crimson Web', price: 22000, r: 'gold', w: 0.8 }
+{ id: 6, name: 'Cobblestone Souvenir', price: 2500, c1: '#eab308', c2: '#713f12', items: new Array(
+{ name: 'USP-S | Royal Blue', type: 'pistol', c1: '#2563eb', c2: '#1e3a8a', c3: '#93c5fd', price: 650, r: 'common', w: 48 },
+{ name: 'P2000 | Chainmail', type: 'pistol', c1: '#94a3b8', c2: '#334155', c3: '#e2e8f0', price: 1400, r: 'rare', w: 27 },
+{ name: 'CZ75-Auto | Chalice', type: 'pistol', c1: '#fbbf24', c2: '#1e293b', c3: '#fef08a', price: 3200, r: 'mythic', w: 14.5 },
+{ name: 'M4A1-S | Knight', type: 'rifle', c1: '#1e293b', c2: '#eab308', c3: '#fde047', price: 6800, r: 'legendary', w: 7.2 },
+{ name: 'AWP | Dragon Lore', type: 'sniper', c1: '#eab308', c2: '#dc2626', c3: '#15803d', price: 16500, r: 'gold', w: 2.5 },
+{ name: '★ Karambit | Crimson Web', type: 'knife', c1: '#b91c1c', c2: '#111827', c3: '#ef4444', price: 22000, r: 'gold', w: 0.8 }
 )},
-{ id: 7, name: 'Wild Lotus Vault', crateKey: 'Operation Riptide Case', price: 3500, items: new Array(
-{ name: 'MP9 | Wild Lily', price: 950, r: 'common', w: 47 },
-{ name: 'Desert Eagle | Emerald Jormungandr', price: 2100, r: 'rare', w: 27 },
-{ name: 'AK-47 | Gold Arabesque', price: 5400, r: 'mythic', w: 15 },
-{ name: 'AK-47 | Wild Lotus', price: 12500, r: 'legendary', w: 7.6 },
-{ name: 'Butterfly Knife | Gamma Doppler', price: 24000, r: 'gold', w: 2.6 },
-{ name: 'Sport Gloves | Pandoras Box', price: 28000, r: 'gold', w: 0.8 }
+{ id: 7, name: 'Wild Lotus Vault', price: 3500, c1: '#10b981', c2: '#064e3b', items: new Array(
+{ name: 'MP9 | Wild Lily', type: 'smg', c1: '#3b82f6', c2: '#ec4899', c3: '#93c5fd', price: 950, r: 'common', w: 47 },
+{ name: 'Desert Eagle | Emerald', type: 'pistol', c1: '#10b981', c2: '#064e3b', c3: '#6ee7b7', price: 2100, r: 'rare', w: 27 },
+{ name: 'AK-47 | Gold Arabesque', type: 'rifle', c1: '#fbbf24', c2: '#b45309', c3: '#fef08a', price: 5400, r: 'mythic', w: 15 },
+{ name: 'AK-47 | Wild Lotus', type: 'rifle', c1: '#10b981', c2: '#f43f5e', c3: '#fbbf24', price: 12500, r: 'legendary', w: 7.6 },
+{ name: '★ Butterfly Knife | Emerald', type: 'knife', c1: '#10b981', c2: '#34d399', c3: '#064e3b', price: 24000, r: 'gold', w: 2.6 },
+{ name: '★ Sport Gloves | Pandoras Box', type: 'gloves', c1: '#7c3aed', c2: '#3b0764', c3: '#c084fc', price: 28000, r: 'gold', w: 0.8 }
 )},
-{ id: 8, name: 'All Knives God Case', crateKey: 'Dreams & Nightmares Case', price: 5000, items: new Array(
-{ name: 'Navaja Knife | Rust Coat', price: 1600, r: 'common', w: 45 },
-{ name: 'Flip Knife | Autotronic', price: 3400, r: 'rare', w: 28 },
-{ name: 'Talon Knife | Marble Fade', price: 6800, r: 'mythic', w: 15 },
-{ name: 'M9 Bayonet | Doppler', price: 14500, r: 'legendary', w: 8 },
-{ name: 'Karambit | Gamma Doppler', price: 25000, r: 'gold', w: 3 },
-{ name: 'Butterfly Knife | Fade', price: 35000, r: 'gold', w: 1 }
+{ id: 8, name: 'All Knives God Case', price: 5000, c1: '#fbbf24', c2: '#92400e', items: new Array(
+{ name: '★ Navaja Knife | Rust Coat', type: 'knife', c1: '#92400e', c2: '#451a03', c3: '#b45309', price: 1600, r: 'common', w: 45 },
+{ name: '★ Flip Knife | Autotronic', type: 'knife', c1: '#dc2626', c2: '#94a3b8', c3: '#111827', price: 3400, r: 'rare', w: 28 },
+{ name: '★ Talon Knife | Marble Fade', type: 'knife', c1: '#eab308', c2: '#2563eb', c3: '#ef4444', price: 6800, r: 'mythic', w: 15 },
+{ name: '★ M9 Bayonet | Doppler Ruby', type: 'knife', c1: '#e11d48', c2: '#881337', c3: '#fda4af', price: 14500, r: 'legendary', w: 8 },
+{ name: '★ Karambit | Sapphire', type: 'knife', c1: '#2563eb', c2: '#1e3a8a', c3: '#93c5fd', price: 25000, r: 'gold', w: 3 },
+{ name: '★ Butterfly Knife | Emerald', type: 'knife', c1: '#059669', c2: '#6ee7b7', c3: '#064e3b', price: 35000, r: 'gold', w: 1 }
 )}
 );
 const MULTS = new Array(1, 2, 3, 5, 10);
@@ -176,43 +212,6 @@ let mult = 1;
 let spinning = false;
 let autoSpin = false;
 let wonBatch = new Array();
-function normName(str) {
-return str.toLowerCase().replace(/[^a-z0-9]/g, '');
-}
-function getSkinImg(name) {
-const key = normName(name);
-return SKIN_IMAGES[key] || FALLBACK_IMG;
-}
-function getCrateImg(crateKey) {
-const key = normName(crateKey);
-return CRATE_IMAGES[key] || FALLBACK_IMG;
-}
-async function loadCS2Textures() {
-try {
-const [skinsRes, cratesRes] = await Promise.all(new Array(
-fetch('githubusercontent.com'),
-fetch('githubusercontent.com')
-));
-const skins = await skinsRes.json();
-const crates = await cratesRes.json();
-skins.forEach(s => {
-if (s.name && s.image) {
-SKIN_IMAGES[normName(s.name)] = s.image;
-}
-});
-crates.forEach(c => {
-if (c.name && c.image) {
-CRATE_IMAGES[normName(c.name)] = c.image;
-}
-});
-document.getElementById('api-status').textContent = 'Official CS2 3D Skins Loaded ✔';
-drawCases();
-fillTracks();
-drawInv();
-} catch (e) {
-document.getElementById('api-status').textContent = 'CS2 Skins Ready';
-}
-}
 function save() {
 localStorage.setItem('vc_bal_cs2', bal);
 localStorage.setItem('vc_inv_cs2', JSON.stringify(inv));
@@ -264,8 +263,7 @@ el.innerHTML = '';
 CASES.forEach(c => {
 const d = document.createElement('div');
 d.className = 'case' + (c.id === cur.id ? ' active' : '');
-const imgUrl = getCrateImg(c.crateKey);
-d.innerHTML = '<img class="case-img" src="' + imgUrl + '" alt=""><div style="font-size:15px;font-weight:700;margin-bottom:4px">' + c.name + '</div><div style="color:#fbbf24;font-weight:700;font-size:15px">' + c.price + ' $</div>';
+d.innerHTML = '<div style="margin-bottom:6px">' + renderCaseSVG(c.c1, c.c2) + '</div><div style="font-size:15px;font-weight:700;margin-bottom:4px">' + c.name + '</div><div style="color:#fbbf24;font-weight:700;font-size:15px">' + c.price + ' $</div>';
 d.onclick = () => {
 if (spinning) return;
 cur = c;
@@ -289,8 +287,7 @@ return items.at(0);
 function makeCard(it) {
 const d = document.createElement('div');
 d.className = 'item r-' + it.r;
-const imgUrl = getSkinImg(it.name);
-d.innerHTML = '<img class="skin-img" src="' + imgUrl + '" alt=""><div class="name">' + it.name + '</div>';
+d.innerHTML = '<div class="art-box">' + renderSkinSVG(it.type, it.c1, it.c2, it.c3) + '</div><div class="name">' + it.name + '</div>';
 return d;
 }
 function fillTracks() {
@@ -348,14 +345,14 @@ requestAnimationFrame(() => requestAnimationFrame(() => {
 tracks.forEach((trk, idx) => {
 const jitter = Math.floor(Math.random() * 18) - 9;
 const move = centerOfWinner - (winW / 2) + jitter;
-const dur = autoSpin ? (2.2 + idx * 0.08) : (3.8 + idx * 0.12);
+const dur = autoSpin ? (2.0 + idx * 0.06) : (3.6 + idx * 0.1);
 trk.style.transition = 'transform ' + dur + 's cubic-bezier(0.12, 0.85, 0.22, 1)';
 trk.style.transform = 'translateX(-' + move + 'px)';
 });
 }));
-const baseDur = autoSpin ? 2.2 : 3.8;
-const stepDur = autoSpin ? 0.08 : 0.12;
-const waitMs = (baseDur + ((mult - 1) * stepDur) + 0.25) * 1000;
+const baseDur = autoSpin ? 2.0 : 3.6;
+const stepDur = autoSpin ? 0.06 : 0.1;
+const waitMs = (baseDur + ((mult - 1) * stepDur) + 0.22) * 1000;
 setTimeout(() => {
 spinning = false;
 document.getElementById('spin-btn').disabled = false;
@@ -363,7 +360,7 @@ if (autoSpin) {
 wonBatch.forEach(it => inv.unshift(it));
 wonBatch = new Array();
 save();
-setTimeout(() => { if (autoSpin) spin(); }, 350);
+setTimeout(() => { if (autoSpin) spin(); }, 300);
 } else {
 showModal();
 }
@@ -377,7 +374,7 @@ wonBatch.forEach(it => {
 total += it.price;
 const c = document.createElement('div');
 c.className = 'win-card r-' + it.r;
-c.innerHTML = '<img class="skin-img" style="margin:0 auto 4px;display:block" src="' + getSkinImg(it.name) + '"><div style="font-size:11px;font-weight:600;margin-bottom:4px">' + it.name + '</div><div style="color:#fbbf24;font-weight:700;font-size:13px">' + it.price + ' $</div>';
+c.innerHTML = '<div class="art-box" style="margin:0 auto 4px">' + renderSkinSVG(it.type, it.c1, it.c2, it.c3) + '</div><div style="font-size:11px;font-weight:600;margin-bottom:4px">' + it.name + '</div><div style="color:#fbbf24;font-weight:700;font-size:13px">' + it.price + ' $</div>';
 list.appendChild(c);
 });
 document.getElementById('w-total').textContent = 'Total Value: ' + total + ' $';
@@ -412,7 +409,7 @@ return;
 inv.forEach((it, idx) => {
 const d = document.createElement('div');
 d.className = 'inv-card r-' + it.r;
-d.innerHTML = '<div><img class="skin-img" style="margin:0 auto 4px;display:block" src="' + getSkinImg(it.name) + '"><div class="name">' + it.name + '</div><div style="color:#fbbf24;font-weight:700;margin:6px 0;font-size:13px">' + it.price + ' $</div></div>';
+d.innerHTML = '<div><div class="art-box" style="margin:0 auto 4px">' + renderSkinSVG(it.type, it.c1, it.c2, it.c3) + '</div><div class="name">' + it.name + '</div><div style="color:#fbbf24;font-weight:700;margin:6px 0;font-size:13px">' + it.price + ' $</div></div>';
 const btn = document.createElement('button');
 btn.className = 'btn-sec';
 btn.style.cssText = 'padding:6px;font-size:12px;width:100%';
@@ -428,7 +425,6 @@ drawCases();
 updateBtn();
 fillTracks();
 drawInv();
-loadCS2Textures();
 </script>
 </body>
 </html>
