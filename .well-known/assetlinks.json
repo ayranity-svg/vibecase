@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.ayranity_svg.twa",
+        "sha256_cert_fingerprints": ["56:8E:6D:54:15:44:0D:F3:E4:D5:EE:24:5A:61:65:49:D4:B4:19:FC:C4:7E:C3:23:90:8A:72:58:45:8D:B6:F2"]
+      }
+    }]
