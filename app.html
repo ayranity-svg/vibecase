@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0b0e14">
+<link rel="manifest" href="/vibecase/manifest.json">
+<link rel="apple-touch-icon" href="/vibecase/icon.png">
+<title>VIBECASE — CS2 Case Simulator</title>
+<style>
+:root {
+--bg: #0b0e14;
+--panel: #121721;
+--panel-2: #181f2c;
+--border: #232d3f;
+--text: #eef2f6;
+--muted: #8492a6;
+--accent: #38bdf8;
+--green: #10b981;
+--red: #ef4444;
+--gold: #f59e0b;
+}
+• { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 12px; overflow-x: hidden; }
+#snow { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+.wrap { position: relative; z-index: 2; max-width: 1280px; margin: 0 auto; }
+.topbar { display: flex; justify-content: space-between; align-items: center; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; gap: 10px; flex-wrap: wrap; }
+.top-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.brand { font-size: 18px; font-weight: 900; letter-spacing: 0.6px; color: #fff; }
+.brand span { color: var(--accent); }
+.nav { display: flex; gap: 4px; background: var(--bg); padding: 3px; border-radius: 8px; border: 1px solid var(--border); }
+.nav-btn { background: transparent; color: var(--muted); border: none; padding: 8px 12px; border-radius: 6px; font-size: 13px; font-weight: 700; cursor: pointer; }
+.nav-btn.active { background: var(--panel-2); color: #fff; border: 1px solid var(--border); }
+.top-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.bal-box { background: var(--bg); border: 1px solid var(--border); padding: 6px 10px; border-radius: 8px; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.bal-box b { color: var(--green); font-variant-numeric: tabular-nums; }
+.plus-btn { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); padding: 5px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; }
+.user-pill { display: flex; align-items: center; gap: 8px; background: var(--bg); border: 1px solid var(--border); padding: 4px 10px 4px 5px; border-radius: 8px; cursor: pointer; }
+.user-pill img { width: 28px; height: 28px; border-radius: 6px; object-fit: cover; border: 1px solid var(--accent); }
+.user-pill .u-name { font-size: 12.5px; font-weight: 700; }
+.user-pill .u-tag { font-size: 10px; color: var(--accent); font-weight: 700; }
+.btn { background: var(--accent); color: #06101d; border: none; padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 800; cursor: pointer; min-height: 40px; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-dark { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); padding: 9px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; min-height: 38px; }
+.btn-auto { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); padding: 10px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; min-height: 40px; }
+.btn-auto.on { background: var(--red); border-color: var(--red); color: #fff; }
+.btn-xs { padding: 6px 9px; font-size: 11px; border-radius: 6px; min-height: 28px; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 14px; align-items: start; }
+.main-col { min-width: 0; }
+.roulette-box { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 18px; }
+.r-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
+.r-title { font-size: 17px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+.r-price-tag { font-size: 11.5px; color: var(--muted); background: var(--bg); padding: 3px 8px; border-radius: 6px; border: 1px solid var(--border); }
+.mults { display: flex; gap: 4px; }
+.mults button { background: var(--bg); color: var(--muted); border: 1px solid var(--border); padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; }
+.mults button.active { background: var(--accent); color: #06101d; border-color: var(--accent); }
+.tracks { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.window { position: relative; width: 100%; height: 124px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; contain: layout style paint; }
+.pointer { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: var(--gold); z-index: 10; }
+.pointer::before { content: ''; position: absolute; top: 0; left: -5px; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 7px solid var(--gold); }
+.pointer::after { content: ''; position: absolute; bottom: 0; left: -5px; border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 7px solid var(--gold); }
+.track { display: flex; align-items: center; height: 100%; will-change: transform; transform: translate3d(0,0,0); }
+.item { width: 132px; min-width: 132px; height: 106px; margin: 0 4px; background: var(--panel); border: 1px solid var(--border); border-bottom: 3px solid #3b82f6; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 5px; flex-shrink: 0; }
+.skin-img { width: 98px; height: 62px; object-fit: contain; margin-bottom: 4px; }
+.name { font-size: 10.5px; font-weight: 600; text-align: center; line-height: 1.2; color: #dce3ec; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.r-controls { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
+.sec-title { font-size: 15.5px; font-weight: 800; }
+.sec-sub { font-size: 12px; color: var(--muted); }
+.contents-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 8px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-bottom: 20px; }
+.c-item { background: var(--bg); border: 1px solid var(--border); border-bottom: 3px solid #3b82f6; border-radius: 8px; padding: 7px; text-align: center; content-visibility: auto; }
+.c-meta { font-size: 10.5px; color: var(--muted); margin-top: 3px; font-weight: 600; }
+.cases-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; margin-bottom: 22px; }
+.case-card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 10px; text-align: center; cursor: pointer; content-visibility: auto; }
+.case-card.active { border-color: var(--accent); background: var(--panel-2); }
+.case-img { width: 96px; height: 70px; object-fit: contain; margin-bottom: 5px; }
+.case-name { font-size: 12.5px; font-weight: 700; margin-bottom: 3px; }
+.case-price { font-size: 12.5px; font-weight: 800; color: var(--green); }
+.inv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.inv-card { background: var(--panel); border: 1px solid var(--border); border-bottom: 3px solid #3b82f6; border-radius: 8px; padding: 8px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; content-visibility: auto; }
+.panel-card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 18px; }
+.upg-arena { display: grid; grid-template-columns: 1fr 160px 1fr; gap: 12px; align-items: center; margin: 14px 0; }
+.upg-slot { background: var(--bg); border: 1px dashed var(--border); border-radius: 10px; padding: 14px; text-align: center; min-height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.upg-wheel { width: 150px; height: 150px; border-radius: 50%; margin: 0 auto; position: relative; display: flex; align-items: center; justify-content: center; border: 3px solid var(--border); }
+.upg-inner { width: 108px; height: 108px; border-radius: 50%; background: var(--panel); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 2; }
+.upg-needle { position: absolute; top: -8px; left: 50%; width: 4px; height: 22px; background: #fff; margin-left: -2px; border-radius: 2px; transform-origin: 50% 83px; z-index: 4; }
+.upg-mults { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-bottom: 12px; }
+.upg-pick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; max-height: 280px; overflow-y: auto; margin-top: 10px; }
+.pick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 12px 0 14px; }
+.pick-col { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
+.pick-col h4 { font-size: 12px; margin-bottom: 8px; display: flex; justify-content: space-between; }
+.slot-area { min-height: 40px; border: 1px dashed var(--border); border-radius: 6px; padding: 6px; display: flex; flex-wrap: wrap; gap: 6px; }
+.team-chip { background: var(--panel-2); border: 1px solid var(--border); padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; }
+.team-chip.sel { background: var(--accent); color: #06101d; border-color: var(--accent); }
+.teams-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
+.sidebar { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px; position: sticky; top: 12px; }
+.side-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--bg); padding: 3px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 10px; }
+.side-tab { background: transparent; color: var(--muted); border: none; padding: 7px; font-size: 12px; font-weight: 700; border-radius: 6px; cursor: pointer; }
+.side-tab.active { background: var(--panel-2); color: #fff; }
+.live-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid var(--border); }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: inline-block; margin-right: 6px; }
+.u-list { display: flex; flex-direction: column; gap: 6px; max-height: 360px; overflow-y: auto; }
+.u-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--bg); border: 1px solid var(--border); padding: 6px 8px; border-radius: 8px; }
+.u-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.u-left img { width: 28px; height: 28px; border-radius: 6px; object-fit: cover; flex-shrink: 0; }
+.u-info { min-width: 0; }
+.u-nick { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.u-sub { font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.code-box { background: var(--bg); border: 1px dashed var(--border); border-radius: 8px; padding: 8px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+.fr-add { display: flex; gap: 6px; margin-bottom: 8px; }
+.fr-add input { flex: 1; background: var(--bg); border: 1px solid var(--border); color: #fff; padding: 7px 8px; border-radius: 6px; font-size: 12px; min-width: 0; text-transform: uppercase; }
+.modal-bg { position: fixed; inset: 0; background: rgba(5, 7, 11, 0.9); display: none; align-items: center; justify-content: center; z-index: 99; padding: 12px; }
+.modal { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px; max-width: 470px; width: 100%; max-height: 92vh; overflow-y: auto; text-align: center; }
+.win-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin: 12px 0; }
+.win-item { background: var(--bg); border: 1px solid var(--border); border-bottom: 3px solid #3b82f6; border-radius: 8px; padding: 8px; }
+.prof-head { display: flex; align-items: center; gap: 12px; text-align: left; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.prof-ava { width: 64px; height: 64px; border-radius: 10px; border: 2px solid var(--accent); object-fit: cover; flex-shrink: 0; }
+.inp { background: var(--bg); border: 1px solid var(--border); color: #fff; padding: 8px 10px; border-radius: 7px; font-size: 13px; width: 100%; margin-top: 4px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: left; margin-bottom: 12px; }
+.dots { display: flex; gap: 7px; margin-top: 6px; }
+.dot-c { width: 24px; height: 24px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; }
+.dot-c.sel { border-color: #fff; }
+.ava-row { display: flex; gap: 8px; justify-content: center; margin-bottom: 12px; flex-wrap: wrap; }
+.ava-pick { width: 42px; height: 42px; border-radius: 8px; border: 2px solid transparent; cursor: pointer; object-fit: cover; }
+.ava-pick.sel { border-color: var(--accent); }
+.stats-6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 14px; text-align: left; }
+.st-card { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 9px; }
+.st-lbl { font-size: 10.5px; color: var(--muted); }
+.st-num { font-size: 13.5px; font-weight: 800; color: #fff; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.btn-steam { background: #171a21; color: #66c0f4; border: 1px solid #2a475e; width: 100%; padding: 11px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 14px; }
+.btn-google { background: #fff; color: #111827; border: none; width: 100%; padding: 11px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 14px; }
+.disclaimer { text-align: center; font-size: 11px; color: var(--muted); margin-top: 24px; padding: 12px; border-top: 1px solid var(--border); }
+.r-common { border-bottom-color: #4b69ff !important; }
+.r-rare { border-bottom-color: #8847ff !important; }
+.r-mythic { border-bottom-color: #d32ce6 !important; }
+.r-legendary { border-bottom-color: #eb4b4b !important; }
+.r-gold { border-bottom-color: #f59e0b !important; background: #17140d !important; }
+@media (max-width: 920px) {
+.layout { grid-template-columns: minmax(0, 1fr); }
+.sidebar { position: static; }
+}
+@media (max-width: 600px) {
+body { padding: 8px; }
+.topbar { padding: 9px 10px; }
+.nav { width: 100%; justify-content: space-between; }
+.nav-btn { flex: 1; padding: 8px 4px; font-size: 12px; text-align: center; }
+.top-right { width: 100%; justify-content: space-between; }
+.r-controls { flex-direction: column; }
+.r-controls button { width: 100%; }
+.window { height: 112px; }
+.item { width: 116px; min-width: 116px; height: 96px; }
+.skin-img { width: 86px; height: 54px; }
+.contents-grid, .cases-grid, .inv-grid { grid-template-columns: repeat(2, 1fr); gap: 7px; }
+.upg-arena { grid-template-columns: 1fr; }
+.form-grid { grid-template-columns: 1fr; }
+.stats-6 { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="wrap">
+<header class="topbar">
+<div class="top-left">
+<div class="brand">VIBE<span>CASE</span></div>
+<div class="nav">
+<button id="p-cases" class="nav-btn active" onclick="switchPage('cases')">Кейсы (14)</button>
+<button id="p-upgrade" class="nav-btn" onclick="switchPage('upgrade')">Апгрейд</button>
+<button id="p-pickem" class="nav-btn" onclick="switchPage('pickem')">Pick'Em</button>
+</div>
+</div>
+<div class="top-right">
+<div class="bal-box">
+<span>Баланс: <b id="bal">1500</b> $</span>
+<button class="plus-btn" onclick="addCoins()">+1000 $</button>
+</div>
+<div id="auth-area"></div>
+</div>
+</header>
+<div class="layout">
+<div class="main-col">
+<div id="view-cases">
+<div class="roulette-box">
+<div class="r-header">
+<div class="r-title">
+<span id="case-title">Kilowatt Case</span>
+<span class="r-price-tag" id="case-unit-price">250 $ / шт</span>
+</div>
+<div class="mults" id="mult-bar"></div>
+</div>
+<div class="tracks" id="tracks-wrap"></div>
+<div class="r-controls">
+<button id="spin-btn" class="btn" onclick="spin()">Открыть x1 за 250 $</button>
+<button id="auto-btn" class="btn-auto" onclick="toggleAuto()">Автопрокрут: ВЫКЛ</button>
+</div>
+</div>
+<div class="sec-head">
+<div class="sec-title">Содержимое кейса</div>
+<div class="sec-sub">12 предметов • Редкий дроп: 3.5%</div>
+</div>
+<div class="contents-grid" id="case-contents"></div>
+<div class="sec-head">
+<div class="sec-title">Все кейсы (14)</div>
+<div class="sec-sub" id="tex-status">Загрузка...</div>
+</div>
+<div class="cases-grid" id="cases"></div>
+<div class="sec-head">
+<div class="sec-title">Инвентарь (<span id="count">0</span>) • <span id="inv-sum" style="color:var(--green);">0 $</span></div>
+<button class="btn-dark btn-xs" onclick="sellAll()">Продать всё</button>
+</div>
+<div class="inv-grid" id="inv"></div>
+<div id="inv-more-wrap" style="text-align:center;margin-top:10px;display:none;">
+<button class="btn-dark btn-xs" onclick="showMoreInv()">Показать ещё скины</button>
+</div>
+</div>
+<div id="view-upgrade" style="display:none;">
+<div class="panel-card">
+<div class="sec-head">
+<div>
+<div class="sec-title">Апгрейд скинов</div>
+<div class="sec-sub">Выбери скин из инвентаря снизу и множитель апгрейда</div>
+</div>
+<div id="upg-res-badge" class="sec-sub" style="font-weight:800;color:var(--accent);">Готов к апгрейду</div>
+</div>
+<div class="upg-mults" id="upg-mults"></div>
+<div class="upg-arena">
+<div class="upg-slot" id="upg-left">
+<div class="sec-sub">1. Выберите ваш скин снизу</div>
+</div>
+<div style="text-align:center;">
+<div class="upg-wheel" id="upg-wheel">
+<div class="upg-needle" id="upg-needle"></div>
+<div class="upg-inner">
+<div id="upg-chance" style="font-size:20px;font-weight:900;color:#fff;">0%</div>
+<div style="font-size:10px;color:var(--muted);">ШАНСТAG_OPEN/div>
+</div>
+</div>
+</div>
+<div class="upg-slot" id="upg-right">
+<div class="sec-sub">2. Желаемый предмет</div>
+</div>
+</div>
+<div style="text-align:center;">
+<button id="upg-btn" class="btn" onclick="runUpgrade()" disabled>Запустить апгрейд</button>
+</div>
+<div class="sec-title" style="margin-top:18px;">Выберите скин для апгрейда:</div>
+<div class="upg-pick-grid" id="upg-inv-list"></div>
+</div>
+</div>
+<div id="view-pickem" style="display:none;">
+<div class="panel-card">
+<div class="sec-head">
+<div>
+<div class="sec-title">Major Pick'Em Challenge</div>
+<div class="sec-sub">Заполни все 10 слотов и получи +2 500 $ на баланс</div>
+</div>
+<div class="sec-sub" id="pickem-badge" style="color:var(--accent);font-weight:700;">Не подтверждён</div>
+</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;">
+<button id="slot-btn-30" class="btn-dark btn-xs" onclick="setActiveSlot('s30')">1. 3-0 (2 команды)</button>
+<button id="slot-btn-adv" class="btn-dark btn-xs" onclick="setActiveSlot('adv')">2. Пройдут (6 команд)</button>
+<button id="slot-btn-03" class="btn-dark btn-xs" onclick="setActiveSlot('s03')">3. 0-3 (2 команды)</button>
+</div>
+<div class="pick-grid">
+<div class="pick-col">
+<h4 style="color:var(--green);"><span>3-0 (Без поражений)</span><span id="cnt-30">0/2</span></h4>
+<div class="slot-area" id="box-30"></div>
+</div>
+<div class="pick-col">
+<h4 style="color:var(--accent);"><span>Пройдут дальше</span><span id="cnt-adv">0/6</span></h4>
+<div class="slot-area" id="box-adv"></div>
+</div>
+<div class="pick-col">
+<h4 style="color:var(--red);"><span>0-3 (Вылет)</span><span id="cnt-03">0/2</span></h4>
+<div class="slot-area" id="box-03"></div>
+</div>
+</div>
+<div class="sec-sub" style="font-weight:700;">Команды турнира:</div>
+<div class="teams-wrap" id="teams-pool"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;">
+<button class="btn" onclick="submitPickem()">Подтвердить Pick'Em (+2 500 $)</button>
+<button class="btn-dark" onclick="resetPickem()">Сбросить</button>
+</div>
+</div>
+</div>
+</div>
+<aside class="sidebar">
+<div class="side-tabs">
+<button id="tab-online" class="side-tab active" onclick="setSocialTab('online')">Онлайн (<span id="on-cnt">1</span>)</button>
+<button id="tab-friends" class="side-tab" onclick="setSocialTab('friends')">Друзья (<span id="fr-cnt">0</span>)</button>
+</div>
+<div id="social-body"></div>
+</aside>
+</div>
+<footer class="disclaimer">
+VIBECASE — развлекательный симулятор открытия кейсов. Приложение не связано с Valve Corporation. Все предметы и валюта являются виртуальными, покупка за реальные деньги и вывод предметов отсутствуют.
+</footer>
+</div>
+<div class="modal-bg" id="auth-modal">
+<div class="modal" style="max-width:390px;">
+<div style="font-size:19px;font-weight:900;margin-bottom:6px;">Вход в VIBECASE</div>
+<div style="font-size:13px;color:var(--muted);margin-bottom:14px;">Создай профиль, чтобы сохранять инвентарь, статистику и получить Код дружбы.</div>
+<div id="auth-step-1" style="display:flex;flex-direction:column;gap:8px;">
+<button class="btn-steam" onclick="selectAuthProvider('Steam')">Войти через Steam</button>
+<button class="btn-google" onclick="selectAuthProvider('Google')">Войти через Google</button>
+<button class="btn-dark" onclick="quickGuest()">Быстрый гостевой вход</button>
+</div>
+<div id="auth-step-2" style="display:none;text-align:left;">
+<div id="auth-step-title" style="font-size:14px;font-weight:800;color:var(--accent);margin-bottom:8px;">Авторизация</div>
+<div style="font-size:12px;color:var(--muted);">Никнейм на сайте:</div>
+<input id="auth-nick-inp" class="inp" style="margin-bottom:10px;" maxlength="18" placeholder="Введи ник...">
+<div id="auth-extra-lbl" style="font-size:12px;color:var(--muted);">Профиль:</div>
+<input id="auth-extra-inp" class="inp" style="margin-bottom:12px;" placeholder="">
+<div style="display:flex;gap:8px;">
+<button class="btn" style="flex:1;" onclick="finishAuth()">Продолжить</button>
+<button class="btn-dark" onclick="backAuthStep()">Назад</button>
+</div>
+</div>
+</div>
+</div>
+<div class="modal-bg" id="modal">
+<div class="modal">
+<div style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:700;">Выпавшие предметы</div>
+<div class="win-grid" id="win-list"></div>
+<div id="w-total" style="font-size:16px;font-weight:800;color:var(--green);margin-bottom:14px;">Сумма: 0 $</div>
+<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+<button class="btn-dark" onclick="keep()">В инвентарь</button>
+<button class="btn" onclick="sellNow()">Продать сразу</button>
+</div>
+</div>
+</div>
+<div class="modal-bg" id="prof-modal">
+<div class="modal" style="max-width:460px;">
+<div class="prof-head">
+<img id="prof-ava-big" class="prof-ava" src="">
+<div style="flex:1;min-width:0;">
+<div style="font-size:11px;color:var(--accent);font-weight:700;" id="prof-id-lbl">Аккаунт: Steam</div>
+<input id="prof-nick" class="inp" maxlength="18" placeholder="Никнейм...">
+</div>
+</div>
+<div class="code-box">
+<span>Код дружбы: <b id="prof-fcode" style="color:var(--accent);">VC-0000</b></span>
+<button class="btn-dark btn-xs" onclick="copyFriendCode()">Копировать</button>
+</div>
+<div style="font-size:12px;font-weight:800;text-align:left;margin-bottom:6px;">Статистика игрока</div>
+<div class="stats-6">
+<div class="st-card"><div class="st-lbl">Открыто кейсов</div><div class="st-num" id="st-opened">0</div></div>
+<div class="st-card"><div class="st-lbl">Потрачено</div><div class="st-num" id="st-spent">0 $</div></div>
+<div class="st-card"><div class="st-lbl">Выбито всего</div><div class="st-num" id="st-won">0 $</div></div>
+<div class="st-card"><div class="st-lbl">Окуп (RTP)</div><div class="st-num" id="st-roi">0%</div></div>
+<div class="st-card"><div class="st-lbl">Лучший дроп</div><div class="st-num" id="st-best" style="color:var(--gold);">0 $</div></div>
+<div class="st-card"><div class="st-lbl">Ножи / Перчатки</div><div class="st-num" id="st-golds" style="color:var(--gold);">0</div></div>
+</div>
+<div class="form-grid">
+<div>
+<div class="st-lbl">Статус профиля:</div>
+<input id="prof-bio" class="inp" maxlength="32" placeholder="Статус...">
+</div>
+<div>
+<div class="st-lbl">Команда Major:</div>
+<select id="prof-team" class="inp"></select>
+</div>
+<div>
+<div class="st-lbl">Цвет акцента:</div>
+<div class="dots" id="color-dots"></div>
+</div>
+<div>
+<div class="st-lbl">Загрузить аватар:</div>
+<input type="file" id="ava-upload" accept="image/*" style="display:none;" onchange="handleAvaUpload(event)">
+<button class="btn-dark" style="width:100%;margin-top:4px;padding:7px;font-size:12px;" onclick="document.getElementById('ava-upload').click()">Выбрать файл</button>
+</div>
+</div>
+<div class="ava-row" id="ava-list"></div>
+<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+<button class="btn" onclick="saveProfile()">Сохранить</button>
+<button class="btn-dark" onclick="closeProfile()">Закрыть</button>
+<button class="btn-dark" style="color:var(--red);" onclick="logout()">Сменить аккаунт</button>
+</div>
+</div>
+</div>
+<script>
+const CDN = atob('aHR0cHM6Ly9jZG4uanNkZWxpdnIubmV0L2doL0J5TXlrZWwvQ1NHTy1BUElAbWFpbi9wdWJsaWMvYXBpL2VuLw==');
+function badge(txt, c1, c2) {
+const c = document.createElement('canvas'); c.width = 140; c.height = 92;
+const x = c.getContext('2d');
+const g = x.createLinearGradient(0, 0, 140, 92); g.addColorStop(0, c1); g.addColorStop(1, c2);
+x.fillStyle = g; x.fillRect(0, 0, 140, 92);
+x.strokeStyle = 'rgba(255,255,255,0.2)'; x.lineWidth = 2; x.strokeRect(1, 1, 138, 90);
+x.fillStyle = '#f8fafc'; x.font = 'bold 13px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+x.fillText(txt, 70, 46);
+return c.toDataURL();
+}
+const AVATARS = new Array(
+badge('CS2 PRO', '#1e293b', '#0f172a'),
+badge('AWPER', '#0284c7', '#1e3a8a'),
+badge('ENTRY', '#4f46e5', '#1e1b4b'),
+badge('CLUTCH', '#d97706', '#78350f'),
+badge('MAJOR', '#dc2626', '#7f1d1d')
+);
+const THEME_COLORS = new Array('#38bdf8', '#10b981', '#f59e0b', '#ef4444', '#a855f7');
+const DEF_IMG = badge('SKIN', '#1e293b', '#0f172a');
+let SMAP = {}, CMAP = {};
+const RAW_CASES = new Array(
+{ name: 'Kilowatt Case', ckey: 'Kilowatt Case', price: 250, s: new Array(
+'Tec-9 | Slag', 'XM1014 | Irezumi', 'MAC-10 | Light Box', 'MP7 | Just Smile',
+'Glock-18 | Block-18', 'M4A4 | Etch Lord', 'USP-S | Jawbreaker', 'Zeus x27 | Olympus',
+'AWP | Chrome Cannon', 'AK-47 | Inheritance', 'Kukri Knife | Fade', 'Kukri Knife | Slaughter'
+)},
+{ name: 'Gallery Case', ckey: 'Gallery Case', price: 300, s: new Array(
+'MP5-SD | Statics', 'AUG | Luxe Trim', 'M249 | Hypnosis', 'R8 Revolver | Tango',
+'P90 | Randy Rush', 'SSG 08 | Rapid Transit', 'P250 | Epicenter', 'AK-47 | The Outsiders',
+'Glock-18 | Gold Toof', 'M4A1-S | Vaporwave', 'Kukri Knife | Crimson Web', 'Kukri Knife | Case Hardened'
+)},
+{ name: 'Dreams & Nightmares', ckey: 'Dreams & Nightmares Case', price: 280, s: new Array(
+'Five-SeveN | Scrawl', 'MAC-10 | Ensnared', 'MAG-7 | Foresight', 'PP-Bizon | Space Cat',
+'G3SG1 | Dream Glade', 'XM1014 | Zombie Offensive', 'Dual Berettas | Melondrama', 'MP7 | Abyssal Apparition',
+'MP9 | Starlight Protector', 'AK-47 | Nightwish', 'Butterfly Knife | Gamma Doppler', 'Butterfly Knife | Lore'
+)},
+{ name: 'Revolution Case', ckey: 'Revolution Case', price: 260, s: new Array(
+'P250 | Re.built', 'MP9 | Featherweight', 'SCAR-20 | Fragments', 'MAC-10 | Sakkaku',
+'Glock-18 | Umbral Rabbit', 'P90 | Neoqueen', 'AWP | Duality', 'UMP-45 | Wild Child',
+'AK-47 | Head Shot', 'M4A4 | Temukau', 'Sport Gloves | Vice', 'Sport Gloves | Amphibious'
+)},
+{ name: 'Recoil Case', ckey: 'Recoil Case', price: 200, s: new Array(
+'Glock-18 | Winterized', 'FAMAS | Meow 36', 'Galil AR | Destroyer', 'P250 | Visions',
+'R8 Revolver | Crazy 8', 'SG 553 | Dragon Tech', 'AK-47 | Ice Coaled', 'Sawed-Off | Kiss♥Love',
+'AWP | Chromatic Aberration', 'USP-S | Printstream', 'Sport Gloves | Slingshot', 'Broken Fang Gloves | Jade'
+)},
+{ name: 'Fracture Case', ckey: 'Fracture Case', price: 220, s: new Array(
+'P2000 | Gnarled', "SG 553 | Ol' Rusty", 'Negev | Ultralight', 'Glock-18 | Vogue',
+'Tec-9 | Brother', 'MAC-10 | Allure', 'M4A4 | Tooth Fairy', 'XM1014 | Entombed',
+'AK-47 | Legion of Anubis', 'Desert Eagle | Printstream', 'Skeleton Knife | Fade', 'Nomad Knife | Fade'
+)},
+{ name: 'Snakebite Case', ckey: 'Snakebite Case', price: 190, s: new Array(
+'Glock-18 | Clear Polymer', 'Nova | Windblown', 'R8 Revolver | Junk Yard', 'P250 | Cyber Shell',
+'MAC-10 | Button Masher', 'Negev | dev_texture', 'AK-47 | Slate', 'Desert Eagle | Trigger Discipline',
+'USP-S | The Traitor', 'M4A4 | In Living Color', 'Broken Fang Gloves | Snow Leopard', 'Driver Gloves | King Snake'
+)},
+{ name: 'Prisma 2 Case', ckey: 'Prisma 2 Case', price: 240, s: new Array(
+'AWP | Capillary', 'Desert Eagle | Blue Ply', 'MP5-SD | Desert Strike', 'SSG 08 | Fever Dream',
+'SCAR-20 | Enforcer', 'Sawed-Off | Apocalypto', 'AK-47 | Phantom Disruptor', 'MAC-10 | Disco Tech',
+'M4A1-S | Player Two', 'Glock-18 | Bullet Queen', 'Talon Knife | Doppler', 'Ursus Knife | Marble Fade'
+)},
+{ name: 'Danger Zone Case', ckey: 'Danger Zone Case', price: 270, s: new Array(
+'MP9 | Modest Threat', 'Glock-18 | Oxide Blaze', 'Nova | Wood Fired', 'USP-S | Flashback',
+'P250 | Nevermore', 'MAC-10 | Pipe Down', 'Desert Eagle | Mecha Industries', 'MP5-SD | Phosphor',
+'AWP | Neo-Noir', 'AK-47 | Asiimov', 'Talon Knife | Fade', 'Stiletto Knife | Doppler'
+)},
+{ name: 'Clutch Case', ckey: 'Clutch Case', price: 320, s: new Array(
+'PP-Bizon | Night Riot', 'Five-SeveN | Flame Test', 'MP9 | Black Sand', 'Glock-18 | Moonrise',
+'Negev | Lionfish', 'Nova | Wild Six', 'AWP | Mortis', 'USP-S | Cortex',
+'M4A4 | Neo-Noir', 'MP7 | Bloodsport', 'Sport Gloves | Vice', 'Driver Gloves | Imperial Plaid'
+)},
+{ name: 'Spectrum 2 Case', ckey: 'Spectrum 2 Case', price: 350, s: new Array(
+'Glock-18 | Off World', 'AUG | Triqua', 'Tec-9 | Cracked Opal', 'CZ75-Auto | Tacticat',
+'UMP-45 | Exposure', 'XM1014 | Ziggy', 'PP-Bizon | High Roller', 'R8 Revolver | Llama Cannon',
+'AK-47 | The Empress', 'P250 | See Ya Later', 'Butterfly Knife | Doppler', 'Huntsman Knife | Marble Fade'
+)},
+{ name: 'Chroma 2 Case', ckey: 'Chroma 2 Case', price: 420, s: new Array(
+'AK-47 | Elite Build', 'MP7 | Armor Core', 'Desert Eagle | Bronze Deco', 'AWP | Worm God',
+'MAG-7 | Heat', 'CZ75-Auto | Pole Position', 'Five-SeveN | Monkey Business', 'FAMAS | Djinn',
+'MAC-10 | Neon Rider', 'M4A1-S | Hyper Beast', 'M9 Bayonet | Doppler', 'Karambit | Tiger Tooth'
+)},
+{ name: 'Glove Case', ckey: 'Glove Case', price: 550, s: new Array(
+'CZ75-Auto | Polymer', 'Glock-18 | Ironwork', 'MP7 | Cirrus', 'Dual Berettas | Royal Consorts',
+'G3SG1 | Stinger', 'Nova | Gila', 'FAMAS | Mecha Industries', 'P90 | Shallow Grave',
+'SSG 08 | Dragonfire', 'M4A4 | Buzz Kill', "Sport Gloves | Pandora's Box", 'Sport Gloves | Hedge Maze'
+)},
+{ name: 'Operation Bravo Case', ckey: 'Operation Bravo Case', price: 850, s: new Array(
+'SG 553 | Wave Spray', 'Dual Berettas | Black Limba', 'Nova | Tempest', 'USP-S | Overgrowth',
+'MAC-10 | Graven', 'M4A4 | Zirka', 'AWP | Graphite', 'P2000 | Ocean Foam',
+'Desert Eagle | Golden Koi', 'AK-47 | Fire Serpent', 'Karambit | Case Hardened', 'Karambit | Fade'
+)}
+);
+const TIERS = new Array(
+{ r: 'common', w: 15, mult: 0.28 }, { r: 'common', w: 14, mult: 0.34 }, { r: 'common', w: 12, mult: 0.42 },
+{ r: 'rare', w: 10, mult: 0.58 }, { r: 'rare', w: 9, mult: 0.72 }, { r: 'rare', w: 7, mult: 0.88 },
+{ r: 'mythic', w: 9, mult: 1.15 }, { r: 'mythic', w: 8, mult: 1.45 },
+{ r: 'legendary', w: 6.5, mult: 2.3 }, { r: 'legendary', w: 6.0, mult: 3.4 },
+{ r: 'gold', w: 2.0, mult: 9.5 }, { r: 'gold', w: 1.5, mult: 14.0 }
+);
+const CASES = RAW_CASES.map((rc, idx) => ({
+id: idx, name: rc.name, ckey: rc.ckey, price: rc.price,
+items: rc.s.map((sname, i) => ({
+name: sname, r: TIERS.at(i).r, w: TIERS.at(i).w,
+price: Math.max(15, Math.round((rc.price * TIERS.at(i).mult) / 5) * 5)
+}))
+}));
+const ALL_SKINS = CASES.flatMap(c => c.items).sort((a, b) => a.price - b.price);
+const MAJOR_TEAMS = new Array(
+'Team Spirit', 'Natus Vincere', 'Team Vitality', 'G2 Esports',
+'FaZe Clan', 'MOUZ', 'Team Falcons', 'Virtus.pro',
+'FURIA', 'Team Liquid', 'Astralis', 'Complexity',
+'The MongolZ', 'HEROIC', 'Eternal Fire', 'paiN Gaming'
+);
+const MULTS = new Array(1, 2, 3, 5, 10);
+const UPG_MULTS = new Array(1.5, 2, 3, 5, 10);
+const TAB_ID = 'tab_' + Math.random().toString(36).slice(2, 9);
+let bal = Number(localStorage.getItem('vc_bal_v5')) || 1500;
+let inv = JSON.parse(localStorage.getItem('vc_inv_v5') || 'null') || new Array();
+let prof = JSON.parse(localStorage.getItem('vc_prof_v5') || 'null') || {
+logged: false, provider: '', extra: '',
+fcode: 'VC-' + Math.floor(1000 + Math.random() * 8999),
+name: 'Player_' + Math.floor(100 + Math.random() * 899),
+bio: 'CS2 Case Opener', team: 'Team Spirit', accent: '#38bdf8',
+ava: 0, customAva: '',
+opened: 0, spent: 0, won: 0, best: 0, golds: 0
+};
+let friends = JSON.parse(localStorage.getItem('vc_fr_v5') || 'null') || new Array();
+let pickem = JSON.parse(localStorage.getItem('vc_pick_v5') || 'null') || { s30: new Array(), adv: new Array(), s03: new Array(), claimed: false };
+let activeSlot = 's30', pendingProvider = 'Steam';
+let cur = CASES.at(0), mult = 1, spinning = false, autoSpin = false, wonBatch = new Array(), selAva = prof.ava, tempCustomAva = prof.customAva, selAccent = prof.accent, socialTab = 'online';
+let invLimit = 40, upgSrcIdx = -1, upgMult = 2, upgTarget = null, upgSpinning = false;
+function getUserAva(p) {
+if (p && p.customAva) return p.customAva;
+return AVATARS.at((p && typeof p.ava === 'number') ? p.ava : 0) || AVATARS.at(0);
+}
+function applyThemeColor(col) {
+document.documentElement.style.setProperty('--accent', col || '#38bdf8');
+}
+function key(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, ''); }
+function getSImg(it) { return SMAP[key(it.name)] || DEF_IMG; }
+function getCImg(c) { return CMAP[key(c.ckey)] || DEF_IMG; }
+const neededKeys = new Set();
+CASES.forEach(c => { neededKeys.add(key(c.ckey)); c.items.forEach(it => neededKeys.add(key(it.name))); });
+async function loadCS2() {
+const cached = localStorage.getItem('vc_tex_cache_v3');
+if (cached) {
+try {
+const parsed = JSON.parse(cached);
+SMAP = parsed.s || {}; CMAP = parsed.c || {};
+document.getElementById('tex-status').textContent = '168 скинов (кэш)';
+drawCases(); drawCaseContents(); fillTracks(); drawInv();
+return;
+} catch (e) {}
+}
+try {
+const [r1, r2] = await Promise.all(new Array(fetch(CDN + 'skins.json'), fetch(CDN + 'crates.json')));
+const s = await r1.json(), cr = await r2.json();
+s.forEach(x => { if (x.name && x.image) { const k = key(x.name); if (neededKeys.has(k)) SMAP[k] = x.image; } });
+cr.forEach(x => { if (x.name && x.image) { const k = key(x.name); if (neededKeys.has(k)) CMAP[k] = x.image; } });
+localStorage.setItem('vc_tex_cache_v3', JSON.stringify({ s: SMAP, c: CMAP }));
+document.getElementById('tex-status').textContent = '168 скинов загружены';
+drawCases(); drawCaseContents(); fillTracks(); drawInv();
+} catch (e) { document.getElementById('tex-status').textContent = 'Офлайн-режим'; }
+}
+function heartbeatOnline() {
+const now = Date.now();
+let sessions = {};
+try { sessions = JSON.parse(localStorage.getItem('vc_real_online') || '{}'); } catch (e) {}
+sessions[TAB_ID] = {
+tab: TAB_ID, fcode: prof.fcode, name: prof.name, ava: prof.ava,
+act: spinning ? ('Крутит ' + cur.name) : (prof.team || cur.name), ts: now
+};
+Object.keys(sessions).forEach(k => { if (now - sessions[k].ts > 12000) delete sessions[k]; });
+localStorage.setItem('vc_real_online', JSON.stringify(sessions));
+renderSocial();
+}
+window.addEventListener('beforeunload', () => {
+try {
+const sessions = JSON.parse(localStorage.getItem('vc_real_online') || '{}');
+delete sessions[TAB_ID];
+localStorage.setItem('vc_real_online', JSON.stringify(sessions));
+} catch (e) {}
+});
+window.addEventListener('storage', (e) => { if (e.key === 'vc_real_online') renderSocial(); });
+setInterval(heartbeatOnline, 5000);
+function checkInitialAuth() {
+if (!prof.logged) {
+document.getElementById('auth-step-1').style.display = 'flex';
+document.getElementById('auth-step-2').style.display = 'none';
+document.getElementById('auth-modal').style.display = 'flex';
+}
+}
+function selectAuthProvider(prov) {
+pendingProvider = prov;
+document.getElementById('auth-step-1').style.display = 'none';
+document.getElementById('auth-step-2').style.display = 'block';
+document.getElementById('auth-step-title').textContent = prov === 'Steam' ? 'Вход через Steam' : 'Вход через Google';
+document.getElementById('auth-extra-lbl').textContent = prov === 'Steam' ? 'SteamID или ссылка (необязательно):' : 'Google Email (необязательно):';
+document.getElementById('auth-extra-inp').placeholder = prov === 'Steam' ? 'steamcommunity.com...' : 'player@gmail.com';
+document.getElementById('auth-nick-inp').value = prof.name.startsWith('Player_') ? '' : prof.name;
+}
+function backAuthStep() {
+document.getElementById('auth-step-1').style.display = 'flex';
+document.getElementById('auth-step-2').style.display = 'none';
+}
+function finishAuth() {
+const nick = document.getElementById('auth-nick-inp').value.trim();
+const extra = document.getElementById('auth-extra-inp').value.trim();
+prof.logged = true;
+prof.provider = pendingProvider;
+if (nick) prof.name = nick;
+if (extra) prof.extra = extra;
+save();
+renderAuthArea();
+document.getElementById('auth-modal').style.display = 'none';
+}
+function quickGuest() {
+prof.logged = true;
+prof.provider = 'Guest';
+save();
+renderAuthArea();
+document.getElementById('auth-modal').style.display = 'none';
+}
+function renderAuthArea() {
+const el = document.getElementById('auth-area');
+el.innerHTML = '<div class="user-pill" onclick="openProfile()">' +
+'<img src="' + getUserAva(prof) + '">' +
+'<div style="text-align:left;line-height:1.15;"><div class="u-name">' + prof.name + '</div>' +
+'<div class="u-tag">' + (prof.provider || 'Profile') + ' • ' + prof.fcode + '</div></div></div>';
+heartbeatOnline();
+}
+function logout() {
+prof.logged = false;
+save();
+document.getElementById('prof-modal').style.display = 'none';
+checkInitialAuth();
+}
+function copyFriendCode() {
+if (navigator.clipboard) navigator.clipboard.writeText(prof.fcode);
+alert('Код дружбы ' + prof.fcode + ' скопирован.');
+}
+function handleAvaUpload(e) {
+const file = e.target.files.at(0);
+if (!file) return;
+const reader = new FileReader();
+reader.onload = (ev) => {
+const img = new Image();
+img.onload = () => {
+const c = document.createElement('canvas'); c.width = 128; c.height = 128;
+const ctx = c.getContext('2d');
+const min = Math.min(img.width, img.height);
+ctx.drawImage(img, (img.width - min) / 2, (img.height - min) / 2, min, min, 0, 0, 128, 128);
+tempCustomAva = c.toDataURL('image/jpeg', 0.8);
+document.getElementById('prof-ava-big').src = tempCustomAva;
+};
+img.src = ev.target.result;
+};
+reader.readAsDataURL(file);
+}
+function openProfile() {
+selAva = prof.ava;
+tempCustomAva = prof.customAva || '';
+selAccent = prof.accent || '#38bdf8';
+document.getElementById('prof-nick').value = prof.name;
+document.getElementById('prof-bio').value = prof.bio || '';
+document.getElementById('prof-ava-big').src = tempCustomAva || AVATARS.at(selAva);
+document.getElementById('prof-id-lbl').textContent = 'Аккаунт: ' + (prof.provider || 'Гость') + (prof.extra ? ' (' + prof.extra + ')' : '');
+document.getElementById('prof-fcode').textContent = prof.fcode;
+const spent = prof.spent || 0;
+const won = prof.won || 0;
+const roi = spent > 0 ? Math.round((won / spent) * 100) : 0;
+const roiEl = document.getElementById('st-roi');
+roiEl.textContent = roi + '%';
+roiEl.style.color = roi >= 100 ? 'var(--green)' : (roi > 0 ? 'var(--text)' : 'var(--muted)');
+document.getElementById('st-opened').textContent = prof.opened || 0;
+document.getElementById('st-spent').textContent = spent + ' $';
+document.getElementById('st-won').textContent = won + ' $';
+document.getElementById('st-best').textContent = (prof.best || 0) + ' $';
+document.getElementById('st-golds').textContent = prof.golds || 0;
+const teamSel = document.getElementById('prof-team'); teamSel.innerHTML = '';
+MAJOR_TEAMS.forEach(t => {
+const opt = document.createElement('option'); opt.value = t; opt.textContent = t;
+if (t === prof.team) opt.selected = true;
+teamSel.appendChild(opt);
+});
+const dots = document.getElementById('color-dots'); dots.innerHTML = '';
+THEME_COLORS.forEach(col => {
+const d = document.createElement('div');
+d.className = 'dot-c' + (col === selAccent ? ' sel' : '');
+d.style.background = col;
+d.onclick = () => { selAccent = col; applyThemeColor(col); openProfile(); };
+dots.appendChild(d);
+});
+const list = document.getElementById('ava-list'); list.innerHTML = '';
+AVATARS.forEach((src, i) => {
+const img = document.createElement('img');
+img.src = src; img.className = 'ava-pick' + (!tempCustomAva && i === selAva ? ' sel' : '');
+img.onclick = () => { tempCustomAva = ''; selAva = i; document.getElementById('prof-ava-big').src = src; openProfile(); };
+list.appendChild(img);
+});
+document.getElementById('prof-modal').style.display = 'flex';
+}
+function saveProfile() {
+const val = document.getElementById('prof-nick').value.trim();
+if (val) prof.name = val;
+prof.bio = document.getElementById('prof-bio').value.trim();
+prof.team = document.getElementById('prof-team').value;
+prof.ava = selAva;
+prof.customAva = tempCustomAva;
+prof.accent = selAccent;
+applyThemeColor(prof.accent);
+save();
+renderAuthArea();
+closeProfile();
+}
+function closeProfile() {
+applyThemeColor(prof.accent);
+document.getElementById('prof-modal').style.display = 'none';
+}
+function switchPage(page) {
+document.getElementById('view-cases').style.display = page === 'cases' ? 'block' : 'none';
+document.getElementById('view-upgrade').style.display = page === 'upgrade' ? 'block' : 'none';
+document.getElementById('view-pickem').style.display = page === 'pickem' ? 'block' : 'none';
+document.getElementById('p-cases').classList.toggle('active', page === 'cases');
+document.getElementById('p-upgrade').classList.toggle('active', page === 'upgrade');
+document.getElementById('p-pickem').classList.toggle('active', page === 'pickem');
+if (page === 'upgrade') renderUpgrade();
+}
+function renderUpgrade() {
+const mBar = document.getElementById('upg-mults'); mBar.innerHTML = '';
+UPG_MULTS.forEach(m => {
+const b = document.createElement('button');
+b.className = 'btn-dark btn-xs';
+if (m === upgMult) { b.style.borderColor = 'var(--accent)'; b.style.color = '#fff'; }
+b.textContent = 'x' + m;
+b.onclick = () => { if (!upgSpinning) { upgMult = m; renderUpgrade(); } };
+mBar.appendChild(b);
+});
+const list = document.getElementById('upg-inv-list'); list.innerHTML = '';
+if (!inv.length) {
+list.innerHTML = '<div class="sec-sub">Инвентарь пуст. Открой кейс, чтобы получить скин для апгрейда.</div>';
+} else {
+inv.slice(0, 40).forEach((it, idx) => {
+const d = document.createElement('div');
+d.className = 'inv-card r-' + it.r;
+d.style.cursor = 'pointer';
+if (idx === upgSrcIdx) d.style.borderColor = 'var(--accent)';
+d.innerHTML = '<img class="skin-img" loading="lazy" src="' + getSImg(it) + '"><div class="name">' + it.name + '</div><div style="color:var(--green);font-weight:800;font-size:12px;margin-top:4px;">' + it.price + ' $</div>';
+d.onclick = () => { if (!upgSpinning) { upgSrcIdx = idx; renderUpgrade(); } };
+list.appendChild(d);
+});
+}
+const leftEl = document.getElementById('upg-left');
+const rightEl = document.getElementById('upg-right');
+const wheel = document.getElementById('upg-wheel');
+const chanceEl = document.getElementById('upg-chance');
+const btn = document.getElementById('upg-btn');
+if (upgSrcIdx < 0 || upgSrcIdx >= inv.length) {
+upgSrcIdx = -1; upgTarget = null;
+leftEl.innerHTML = '<div class="sec-sub">1. Выберите ваш скин снизу</div>';
+rightEl.innerHTML = '<div class="sec-sub">2. Желаемый предмет</div>';
+wheel.style.background = 'var(--bg)';
+chanceEl.textContent = '0%';
+btn.disabled = true;
+return;
+}
+const src = inv.at(upgSrcIdx);
+const desiredPrice = src.price * upgMult;
+let best = ALL_SKINS.at(ALL_SKINS.length - 1);
+for (let i = 0; i < ALL_SKINS.length; i++) {
+if (ALL_SKINS.at(i).price >= desiredPrice) { best = ALL_SKINS.at(i); break; }
+}
+if (best.price <= src.price) best = { name: 'Karambit | Fade', r: 'gold', price: Math.round(src.price * upgMult) };
+upgTarget = best;
+const rawChance = Math.min(80, Math.max(5, Number(((src.price / best.price) * 88).toFixed(1))));
+const deg = (rawChance / 100) * 360;
+wheel.style.background = 'conic-gradient(var(--green) 0deg ' + deg + 'deg, var(--panel-2) ' + deg + 'deg 360deg)';
+chanceEl.textContent = rawChance + '%';
+leftEl.innerHTML = '<img class="skin-img" src="' + getSImg(src) + '"><div style="font-size:12px;font-weight:700;">' + src.name + '</div><div style="color:var(--green);font-weight:800;font-size:13px;margin-top:4px;">' + src.price + ' $</div>';
+rightEl.innerHTML = '<img class="skin-img" src="' + getSImg(best) + '"><div style="font-size:12px;font-weight:700;">' + best.name + '</div><div style="color:var(--gold);font-weight:800;font-size:13px;margin-top:4px;">' + best.price + ' $</div>';
+btn.disabled = false;
+btn.dataset.chance = rawChance;
+}
+function runUpgrade() {
+if (upgSpinning || upgSrcIdx < 0 || !upgTarget) return;
+const btn = document.getElementById('upg-btn');
+const chance = Number(btn.dataset.chance);
+const needle = document.getElementById('upg-needle');
+const badgeEl = document.getElementById('upg-res-badge');
+upgSpinning = true;
+btn.disabled = true;
+badgeEl.textContent = 'Крутим колесо...';
+badgeEl.style.color = 'var(--muted)';
+const win = (Math.random() * 100) < chance;
+const winDeg = (chance / 100) * 360;
+const stopAngle = win
+? (Math.random() * Math.max(8, winDeg - 10) + 5)
+: (winDeg + 8 + Math.random() * Math.max(10, 360 - winDeg - 16));
+const totalRot = 1440 + stopAngle;
+needle.style.transition = 'none';
+needle.style.transform = 'rotate(0deg)';
+requestAnimationFrame(() => requestAnimationFrame(() => {
+needle.style.transition = 'transform 2.4s cubic-bezier(0.15, 0.85, 0.25, 1)';
+needle.style.transform = 'rotate(' + totalRot + 'deg)';
+}));
+setTimeout(() => {
+inv.splice(upgSrcIdx, 1);
+if (win) {
+const wonSkin = { ...upgTarget, uid: Date.now() + Math.random() };
+inv.unshift(wonSkin);
+if (wonSkin.price > (prof.best || 0)) prof.best = wonSkin.price;
+if (wonSkin.r === 'gold') prof.golds = (prof.golds || 0) + 1;
+badgeEl.textContent = 'УСПЕХ! Получен ' + wonSkin.name;
+badgeEl.style.color = 'var(--green)';
+} else {
+badgeEl.textContent = 'Неудача. Скин сгорел.';
+badgeEl.style.color = 'var(--red)';
+}
+upgSrcIdx = -1;
+upgSpinning = false;
+save();
+renderUpgrade();
+}, 2550);
+}
+function setActiveSlot(sl) {
+activeSlot = sl;
+document.getElementById('slot-btn-30').style.borderColor = sl === 's30' ? 'var(--accent)' : 'var(--border)';
+document.getElementById('slot-btn-adv').style.borderColor = sl === 'adv' ? 'var(--accent)' : 'var(--border)';
+document.getElementById('slot-btn-03').style.borderColor = sl === 's03' ? 'var(--accent)' : 'var(--border)';
+}
+function togglePickTeam(team) {
+const in30 = pickem.s30.indexOf(team), inAdv = pickem.adv.indexOf(team), in03 = pickem.s03.indexOf(team);
+if (in30 !== -1) { pickem.s30.splice(in30, 1); renderPickem(); return; }
+if (inAdv !== -1) { pickem.adv.splice(inAdv, 1); renderPickem(); return; }
+if (in03 !== -1) { pickem.s03.splice(in03, 1); renderPickem(); return; }
+if (activeSlot === 's30' && pickem.s30.length < 2) pickem.s30.push(team);
+else if (activeSlot === 'adv' && pickem.adv.length < 6) pickem.adv.push(team);
+else if (activeSlot === 's03' && pickem.s03.length < 2) pickem.s03.push(team);
+else alert('Этот слот заполнен');
+renderPickem();
+}
+function renderPickem() {
+localStorage.setItem('vc_pick_v5', JSON.stringify(pickem));
+document.getElementById('cnt-30').textContent = pickem.s30.length + '/2';
+document.getElementById('cnt-adv').textContent = pickem.adv.length + '/6';
+document.getElementById('cnt-03').textContent = pickem.s03.length + '/2';
+document.getElementById('pickem-badge').textContent = pickem.claimed ? 'Подтверждён (+2 500 $)' : 'Не подтверждён';
+const fillBox = (id, arr) => {
+const b = document.getElementById(id); b.innerHTML = '';
+arr.forEach(t => {
+const p = document.createElement('div'); p.className = 'team-chip sel'; p.textContent = t + ' ✕';
+p.onclick = () => togglePickTeam(t);
+b.appendChild(p);
+});
+};
+fillBox('box-30', pickem.s30); fillBox('box-adv', pickem.adv); fillBox('box-03', pickem.s03);
+const pool = document.getElementById('teams-pool'); pool.innerHTML = '';
+MAJOR_TEAMS.forEach(t => {
+const used = pickem.s30.includes(t) || pickem.adv.includes(t) || pickem.s03.includes(t);
+const p = document.createElement('div'); p.className = 'team-chip' + (used ? ' sel' : ''); p.textContent = t;
+p.onclick = () => togglePickTeam(t);
+pool.appendChild(p);
+});
+}
+function submitPickem() {
+if (pickem.s30.length < 2 || pickem.adv.length < 6 || pickem.s03.length < 2) { alert('Заполни все 10 слотов'); return; }
+if (!pickem.claimed) { pickem.claimed = true; bal += 2500; save(); alert('PickEm сохранён! Начислено +2 500 $'); }
+else alert('Прогноз обновлён');
+renderPickem();
+}
+function resetPickem() { pickem.s30 = new Array(); pickem.adv = new Array(); pickem.s03 = new Array(); renderPickem(); }
+function setSocialTab(t) {
+socialTab = t;
+document.getElementById('tab-online').classList.toggle('active', t === 'online');
+document.getElementById('tab-friends').classList.toggle('active', t === 'friends');
+renderSocial();
+}
+function addFriendByCode(codeRaw, customNick, customAva) {
+const code = (codeRaw || '').trim().toUpperCase();
+if (!code) return;
+if (code === prof.fcode) { alert('Нельзя добавить свой код дружбы'); return; }
+if (friends.some(f => f.fcode === code)) { alert('Игрок уже в друзьях'); return; }
+if (!/^VC-[A-Z0-9]{3,8}$/.test(code)) { alert('Формат кода: VC-XXXX'); return; }
+let sessions = {};
+try { sessions = JSON.parse(localStorage.getItem('vc_real_online') || '{}'); } catch (e) {}
+const found = Object.values(sessions).find(s => s.fcode === code);
+const nick = customNick || (found ? found.name : ('Player #' + code.replace('VC-', '')));
+const ava = typeof customAva === 'number' ? customAva : (found ? found.ava : Math.floor(Math.random() * AVATARS.length));
+friends.push({ fcode: code, nick: nick, ava: ava });
+localStorage.setItem('vc_fr_v5', JSON.stringify(friends));
+renderSocial();
+}
+function addFriendFromInput() {
+const inp = document.getElementById('fr-inp');
+addFriendByCode(inp.value);
+inp.value = '';
+}
+function giftCoins(nick) {
+if (bal < 200) { alert('Нужно минимум 200 $'); return; }
+bal -= 200; save();
+alert('Отправлено 200 $ игроку ' + nick);
+}
+function removeFriend(code) {
+friends = friends.filter(f => f.fcode !== code);
+localStorage.setItem('vc_fr_v5', JSON.stringify(friends));
+renderSocial();
+}
+function renderSocial() {
+document.getElementById('fr-cnt').textContent = friends.length;
+let sessions = {};
+try { sessions = JSON.parse(localStorage.getItem('vc_real_online') || '{}'); } catch (e) {}
+const realUsers = Object.values(sessions);
+if (!realUsers.length) realUsers.push({ tab: TAB_ID, fcode: prof.fcode, name: prof.name, ava: prof.ava, act: prof.team || 'На сайте' });
+document.getElementById('on-cnt').textContent = realUsers.length;
+const body = document.getElementById('social-body');
+body.innerHTML = '';
+if (socialTab === 'online') {
+const head = document.createElement('div');
+head.className = 'live-row';
+head.innerHTML = '<span><span class="dot"></span>В сети</span><b style="color:#fff">' + realUsers.length + '</b>';
+body.appendChild(head);
+const list = document.createElement('div');
+list.className = 'u-list';
+realUsers.forEach(u => {
+const isMe = u.tab === TAB_ID;
+const isFr = friends.some(f => f.fcode === u.fcode);
+const row = document.createElement('div');
+row.className = 'u-item';
+const info = document.createElement('div');
+info.className = 'u-left';
+const avaSrc = isMe ? getUserAva(prof) : (AVATARS.at(u.ava) || AVATARS.at(0));
+info.innerHTML = '<img src="' + avaSrc + '"><div class="u-info"><div class="u-nick">' + u.name + (isMe ? ' (Вы)' : '') + '</div><div class="u-sub">' + u.fcode + ' • ' + u.act + '</div></div>';
+row.appendChild(info);
+if (!isMe) {
+if (isFr) {
+const sp = document.createElement('span'); sp.style.cssText = 'font-size:11px;color:var(--green);font-weight:700;'; sp.textContent = 'Друг';
+row.appendChild(sp);
+} else {
+const btn = document.createElement('button'); btn.className = 'btn-dark btn-xs'; btn.textContent = '+ Код';
+btn.onclick = () => addFriendByCode(u.fcode, u.name, u.ava);
+row.appendChild(btn);
+}
+}
+list.appendChild(row);
+});
+body.appendChild(list);
+} else {
+const myCodeBox = document.createElement('div');
+myCodeBox.className = 'code-box';
+myCodeBox.innerHTML = '<span>Ваш код: <b style="color:var(--accent)">' + prof.fcode + '</b></span>';
+const cpBtn = document.createElement('button'); cpBtn.className = 'btn-dark btn-xs'; cpBtn.textContent = 'Копировать'; cpBtn.onclick = copyFriendCode;
+myCodeBox.appendChild(cpBtn);
+body.appendChild(myCodeBox);
+const box = document.createElement('div');
+box.className = 'fr-add';
+box.innerHTML = '<input id="fr-inp" placeholder="Код друга (VC-XXXX)"><button class="btn btn-xs" onclick="addFriendFromInput()">+</button>';
+body.appendChild(box);
+if (!friends.length) {
+const empty = document.createElement('div');
+empty.style.cssText = 'font-size:12px;color:var(--muted);text-align:center;padding:12px 6px;';
+empty.textContent = 'Список друзей пуст. Введите код друга выше.';
+body.appendChild(empty);
+return;
+}
+const list = document.createElement('div');
+list.className = 'u-list';
+friends.forEach(f => {
+const isOnline = realUsers.some(u => u.fcode === f.fcode);
+const row = document.createElement('div');
+row.className = 'u-item';
+const info = document.createElement('div');
+info.className = 'u-left';
+info.innerHTML = '<img src="' + (AVATARS.at(f.ava) || AVATARS.at(0)) + '"><div class="u-info"><div class="u-nick">' + f.nick + '</div><div class="u-sub" style="color:' + (isOnline ? 'var(--green)' : 'var(--muted)') + ';">' + (isOnline ? 'Онлайн' : 'Оффлайн') + ' • ' + f.fcode + '</div></div>';
+row.appendChild(info);
+const acts = document.createElement('div');
+acts.style.cssText = 'display:flex;gap:4px;';
+const gBtn = document.createElement('button'); gBtn.className = 'btn-dark btn-xs'; gBtn.textContent = '200$'; gBtn.onclick = () => giftCoins(f.nick);
+const rBtn = document.createElement('button'); rBtn.className = 'btn-dark btn-xs'; rBtn.style.color = 'var(--red)'; rBtn.textContent = '✕'; rBtn.onclick = () => removeFriend(f.fcode);
+acts.appendChild(gBtn); acts.appendChild(rBtn);
+row.appendChild(acts);
+list.appendChild(row);
+});
+body.appendChild(list);
+}
+}
+function save() {
+localStorage.setItem('vc_bal_v5', bal);
+localStorage.setItem('vc_inv_v5', JSON.stringify(inv));
+localStorage.setItem('vc_prof_v5', JSON.stringify(prof));
+document.getElementById('bal').textContent = bal;
+drawInv();
+}
+function addCoins() { bal += 1000; save(); }
+function updateBtn() {
+document.getElementById('spin-btn').textContent = 'Открыть x' + mult + ' за ' + (cur.price * mult) + ' $';
+document.getElementById('case-unit-price').textContent = cur.price + ' $ / шт';
+}
+function toggleAuto() {
+autoSpin = !autoSpin;
+const b = document.getElementById('auto-btn');
+b.textContent = autoSpin ? 'Автопрокрут: ВКЛ (Стоп)' : 'Автопрокрут: ВЫКЛ';
+b.classList.toggle('on', autoSpin);
+if (autoSpin && !spinning) spin();
+}
+function drawMults() {
+const bar = document.getElementById('mult-bar'); bar.innerHTML = '';
+MULTS.forEach(m => {
+const b = document.createElement('button'); b.className = m === mult ? 'active' : ''; b.textContent = 'x' + m;
+b.onclick = () => { if (!spinning) { mult = m; drawMults(); updateBtn(); fillTracks(); } };
+bar.appendChild(b);
+});
+}
+function drawCaseContents() {
+const el = document.getElementById('case-contents'); el.innerHTML = '';
+const frag = document.createDocumentFragment();
+cur.items.forEach(it => {
+const d = document.createElement('div');
+d.className = 'c-item r-' + it.r;
+d.innerHTML = '<img class="skin-img" loading="lazy" decoding="async" style="height:54px;width:86px;" src="' + getSImg(it) + '">' +
+'<div class="name">' + it.name + '</div>' +
+'<div class="c-meta">' + it.price + ' $ • ' + it.w + '%</div>';
+frag.appendChild(d);
+});
+el.appendChild(frag);
+}
+function drawCases() {
+const el = document.getElementById('cases'); el.innerHTML = '';
+const frag = document.createDocumentFragment();
+CASES.forEach(c => {
+const d = document.createElement('div');
+d.className = 'case-card' + (c.id === cur.id ? ' active' : '');
+d.innerHTML = '<img class="case-img" loading="lazy" decoding="async" src="' + getCImg(c) + '"><div class="case-name">' + c.name + '</div><div class="case-price">' + c.price + ' $</div>';
+d.onclick = () => {
+if (!spinning) {
+cur = c;
+document.getElementById('case-title').textContent = cur.name;
+drawCases(); drawCaseContents(); updateBtn(); fillTracks(); heartbeatOnline();
+}
+};
+frag.appendChild(d);
+});
+el.appendChild(frag);
+}
+function pick(items) {
+let sum = items.reduce((a, b) => a + b.w, 0), r = Math.random() * sum;
+for (let it of items) { if (r < it.w) return it; r -= it.w; }
+return items.at(0);
+}
+function makeCard(it) {
+const d = document.createElement('div'); d.className = 'item r-' + it.r;
+d.innerHTML = '<img class="skin-img" decoding="async" src="' + getSImg(it) + '"><div class="name">' + it.name + '</div>';
+return d;
+}
+function fillTracks() {
+const wrap = document.getElementById('tracks-wrap'); wrap.innerHTML = '';
+for (let row = 0; row < mult; row++) {
+const win = document.createElement('div'); win.className = 'window';
+const ptr = document.createElement('div'); ptr.className = 'pointer';
+const trk = document.createElement('div'); trk.className = 'track';
+const frag = document.createDocumentFragment();
+for (let i = 0; i < 12; i++) frag.appendChild(makeCard(cur.items.at((i + row) % cur.items.length)));
+trk.appendChild(frag); win.appendChild(ptr); win.appendChild(trk); wrap.appendChild(win);
+}
+}
+function spin() {
+if (spinning) return;
+const cost = cur.price * mult;
+if (bal < cost) {
+autoSpin = false;
+document.getElementById('auto-btn').classList.remove('on');
+document.getElementById('auto-btn').textContent = 'Автопрокрут: ВЫКЛ';
+alert('Недостаточно средств! Нужно ' + cost + ' $');
+return;
+}
+spinning = true;
+bal -= cost;
+prof.opened = (prof.opened || 0) + mult;
+prof.spent = (prof.spent || 0) + cost;
+save();
+heartbeatOnline();
+document.getElementById('spin-btn').disabled = true;
+const wrap = document.getElementById('tracks-wrap');
+wrap.innerHTML = '';
+wonBatch = new Array();
+const trackData = new Array();
+const winIdx = 28;
+for (let row = 0; row < mult; row++) {
+const w = pick(cur.items);
+prof.won = (prof.won || 0) + w.price;
+if (w.price > (prof.best || 0)) prof.best = w.price;
+if (w.r === 'gold') prof.golds = (prof.golds || 0) + 1;
+wonBatch.push({ ...w, uid: Date.now() + Math.random() + row });
+const win = document.createElement('div'); win.className = 'window';
+const ptr = document.createElement('div'); ptr.className = 'pointer';
+const trk = document.createElement('div'); trk.className = 'track';
+const frag = document.createDocumentFragment();
+for (let i = 0; i < 36; i++) {
+const cardItem = (i === winIdx) ? w : pick(cur.items);
+const cardEl = makeCard(cardItem);
+if (i === winIdx) cardEl.dataset.win = '1';
+frag.appendChild(cardEl);
+}
+trk.appendChild(frag);
+win.appendChild(ptr);
+win.appendChild(trk);
+wrap.appendChild(win);
+trackData.push({ win: win, trk: trk });
+}
+save();
+requestAnimationFrame(() => requestAnimationFrame(() => {
+trackData.forEach((td, idx) => {
+const targetCard = td.trk.querySelector('[data-win="1"]');
+const winCenter = td.win.clientWidth / 2;
+const cardCenter = targetCard.offsetLeft + (targetCard.offsetWidth / 2);
+const jitter = Math.floor(Math.random() * 20) - 10;
+const move = cardCenter - winCenter + jitter;
+const dur = autoSpin ? (1.7 + idx * 0.04) : (3.0 + idx * 0.07);
+td.trk.style.transition = 'transform ' + dur + 's cubic-bezier(0.12, 0.85, 0.22, 1)';
+td.trk.style.transform = 'translate3d(-' + move + 'px, 0, 0)';
+});
+}));
+const wait = ((autoSpin ? 1.7 : 3.0) + ((mult - 1) * (autoSpin ? 0.04 : 0.07)) + 0.15) * 1000;
+setTimeout(() => {
+spinning = false;
+document.getElementById('spin-btn').disabled = false;
+heartbeatOnline();
+if (autoSpin) {
+wonBatch.forEach(it => inv.unshift(it));
+wonBatch = new Array();
+save();
+setTimeout(() => { if (autoSpin) spin(); }, 220);
+} else {
+showModal();
+}
+}, wait);
+}
+function showModal() {
+const list = document.getElementById('win-list'); list.innerHTML = ''; let total = 0;
+wonBatch.forEach(it => {
+total += it.price;
+const c = document.createElement('div'); c.className = 'win-item r-' + it.r;
+c.innerHTML = '<img class="skin-img" style="margin:0 auto 4px;display:block" src="' + getSImg(it) + '"><div style="font-size:11px;font-weight:700;margin-bottom:4px">' + it.name + '</div><div style="color:var(--green);font-weight:800;font-size:13px">' + it.price + ' $</div>';
+list.appendChild(c);
+});
+document.getElementById('w-total').textContent = 'Общая стоимость: ' + total + ' $';
+document.getElementById('modal').style.display = 'flex';
+}
+function keep() { wonBatch.forEach(it => inv.unshift(it)); wonBatch = new Array(); document.getElementById('modal').style.display = 'none'; save(); }
+function sellNow() { bal += wonBatch.reduce((a, b) => a + b.price, 0); wonBatch = new Array(); document.getElementById('modal').style.display = 'none'; save(); }
+function sellAll() { if (!inv.length) return; bal += inv.reduce((a, b) => a + b.price, 0); inv = new Array(); invLimit = 40; save(); }
+function showMoreInv() { invLimit += 40; drawInv(); }
+function drawInv() {
+document.getElementById('count').textContent = inv.length;
+const sum = inv.reduce((a, b) => a + b.price, 0);
+document.getElementById('inv-sum').textContent = sum + ' $';
+const el = document.getElementById('inv'); el.innerHTML = '';
+const moreWrap = document.getElementById('inv-more-wrap');
+if (!inv.length) {
+el.innerHTML = '<div style="color:var(--muted);font-size:13px;">Инвентарь пуст</div>';
+moreWrap.style.display = 'none';
+return;
+}
+const frag = document.createDocumentFragment();
+inv.slice(0, invLimit).forEach((it, idx) => {
+const d = document.createElement('div'); d.className = 'inv-card r-' + it.r;
+d.innerHTML = '<div><img class="skin-img" loading="lazy" decoding="async" style="margin:0 auto 4px;display:block" src="' + getSImg(it) + '"><div class="name">' + it.name + '</div><div style="color:var(--green);font-weight:800;margin:5px 0;font-size:12.5px">' + it.price + ' $</div></div>';
+const btn = document.createElement('button'); btn.className = 'btn-dark btn-xs'; btn.style.width = '100%'; btn.textContent = 'Продать';
+btn.onclick = () => { bal += it.price; inv.splice(idx, 1); save(); };
+d.appendChild(btn); frag.appendChild(d);
+});
+el.appendChild(frag);
+moreWrap.style.display = inv.length > invLimit ? 'block' : 'none';
+}
+(function initSnow() {
+const c = document.getElementById('snow'), ctx = c.getContext('2d');
+let w = c.width = window.innerWidth, h = c.height = window.innerHeight;
+window.addEventListener('resize', () => { w = c.width = window.innerWidth; h = c.height = window.innerHeight; });
+const isMobile = w < 768;
+const count = isMobile ? 24 : 55;
+const flakes = Array.from({ length: count }, () => {
+const d = Math.random();
+return { x: Math.random() * w, y: Math.random() * h, r: 1 + d * 2, vy: 0.5 + d * 1.1, phase: Math.random() * 6.28 };
+});
+function renderSnow() {
+if (!document.hidden && !spinning) {
+ctx.clearRect(0, 0, w, h);
+ctx.fillStyle = 'rgba(220, 235, 255, 0.45)';
+ctx.beginPath();
+for (let i = 0; i < flakes.length; i++) {
+const f = flakes.at(i);
+f.phase += 0.015;
+f.y += f.vy;
+f.x += Math.sin(f.phase) * 0.3;
+if (f.y > h + 5) { f.y = -5; f.x = Math.random() * w; }
+ctx.moveTo(f.x, f.y);
+ctx.arc(f.x, f.y, f.r, 0, 6.283);
+}
+ctx.fill();
+}
+requestAnimationFrame(renderSnow);
+}
+renderSnow();
+})();
+if ('serviceWorker' in navigator) {
+window.addEventListener('load', () => navigator.serviceWorker.register('/vibecase/sw.js').catch(() => {}));
+}
+document.getElementById('bal').textContent = bal;
+applyThemeColor(prof.accent);
+renderAuthArea(); checkInitialAuth(); setActiveSlot('s30'); renderPickem(); drawMults(); drawCases(); drawCaseContents(); updateBtn(); fillTracks(); drawInv(); loadCS2();
+</script>
+</body>
+</html>
