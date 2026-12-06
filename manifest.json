@@ -1,0 +1,19 @@
+{
+  "name": "VIBECASE — Case Simulator",
+  "short_name": "VIBECASE",
+  "description": "Симулятор открытия кейсов, апгрейдов и Pick'Em",
+  "start_url": "/vibecase/app.html",
+  "scope": "/vibecase/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0e14",
+  "theme_color": "#0b0e14",
+  "icons": [
+    {
+      "src": "/vibecase/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
