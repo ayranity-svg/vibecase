@@ -1111,3 +1111,372 @@ renderAuthArea(); checkInitialAuth(); setActiveSlot('s30'); renderPickem(); draw
 </script>
 </body>
 </html>
+<style>
+.live-bar { display: flex; gap: 8px; overflow: hidden; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; margin-bottom: 14px; align-items: center; }
+.live-tag { background: var(--red); color: #fff; font-size: 10px; font-weight: 900; padding: 3px 7px; border-radius: 5px; letter-spacing: 0.5px; flex-shrink: 0; animation: pulseLive 1.5s infinite; }
+@keyframes pulseLive { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+.live-track { display: flex; gap: 8px; overflow: hidden; flex: 1; }
+.live-pill { display: flex; align-items: center; gap: 7px; background: var(--bg); border: 1px solid var(--border); border-left: 3px solid var(--accent); padding: 4px 10px; border-radius: 7px; font-size: 11px; flex-shrink: 0; animation: slideIn 0.3s ease; }
+@keyframes slideIn { from { transform: translateX(-20px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+.upg-grid { display: grid; grid-template-columns: 1fr 220px 1fr; gap: 16px; align-items: center; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+@media (max-width: 820px) { .upg-grid { grid-template-columns: 1fr; } }
+.upg-wheel { width: 190px; height: 190px; border-radius: 50%; margin: 0 auto; position: relative; display: flex; align-items: center; justify-content: center; border: 4px solid var(--border); background: conic-gradient(var(--green) 0deg, var(--panel-2) 0deg); transition: transform 3s cubic-bezier(0.15, 0.85, 0.25, 1); }
+.upg-inner { width: 142px; height: 142px; border-radius: 50%; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border: 1px solid var(--border); }
+.upg-arrow { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 9px solid transparent; border-right: 9px solid transparent; border-top: 14px solid var(--gold); z-index: 5; }
+.pick-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px; max-height: 280px; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); gap: 8px; margin-top: 10px; }
+.pick-card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 8px; text-align: center; cursor: pointer; font-size: 11px; transition: 0.15s; }
+.pick-card.sel { border-color: var(--accent); background: var(--panel-2); }
+.contract-slots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 14px; }
+.c-slot { height: 74px; background: var(--bg); border: 1px dashed var(--border); border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 10px; text-align: center; padding: 4px; cursor: pointer; }
+.c-slot.filled { border-style: solid; border-color: var(--accent); background: var(--panel-2); }
+.vc-footer { margin-top: 28px; padding: 16px; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 11.5px; line-height: 1.5; }
+</style>
+<div id="vc-upgrade-view" style="display:none;">
+<div class="upg-grid">
+<div>
+<div class="sec-title">1. Твой скин из инвентаря</div>
+<div id="upg-my-sel" style="margin:8px 0;padding:10px;background:var(--bg);border-radius:8px;border:1px solid var(--border);font-size:13px;">Выбери скин ниже</div>
+<div class="pick-box" id="upg-my-list"></div>
+</div>
+<div style="text-align:center;">
+<div style="position:relative;width:190px;margin:0 auto 14px;">
+<div class="upg-arrow"></div>
+<div class="upg-wheel" id="upg-wheel">
+<div class="upg-inner">
+<div style="font-size:24px;font-weight:900;color:var(--green);" id="upg-chance">0%</div>
+<div style="font-size:11px;color:var(--muted);">ШАНС УСПЕХА</div>
+</div>
+</div>
+</div>
+<button class="btn" id="upg-go" onclick="runUpgrade()" style="width:100%;">ПРОКАЧАТЬ СКИН</button>
+</div>
+<div>
+<div class="sec-title">2. Желаемый скин (цель)</div>
+<div id="upg-tar-sel" style="margin:8px 0;padding:10px;background:var(--bg);border-radius:8px;border:1px solid var(--border);font-size:13px;">Выбери цель ниже</div>
+<div class="pick-box" id="upg-tar-list"></div>
+</div>
+</div>
+</div>
+<div id="vc-contract-view" style="display:none;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:20px;">
+<div class="sec-head">
+<div class="sec-title">Контракт обмена (10 скинов → 1 скин дороже)</div>
+<button class="btn" id="contract-btn" onclick="runContract()">ОБМЕНЯТЬ (0/10)</button>
+</div>
+<div class="contract-slots" id="contract-slots"></div>
+<div class="sec-sub">Нажми на скины из своего инвентаря ниже, чтобы добавить в контракт:</div>
+<div class="pick-box" id="contract-inv"></div>
+</div>
+<div id="quiz-modal" style="position:fixed;inset:0;background:rgba(0,0,0,0.8);display:none;align-items:center;justify-content:center;z-index:999;">
+<div style="background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:22px;max-width:420px;width:92%;text-align:center;">
+<div class="sec-title" style="margin-bottom:8px;">CS2 Квиз — Заработок монет (+300 $)</div>
+<p id="quiz-q" style="color:var(--text);font-size:14px;margin-bottom:14px;">Вопрос</p>
+<div id="quiz-opts" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;"></div>
+<button class="btn-dark" onclick="document.getElementById('quiz-modal').style.display='none'">Закрыть</button>
+</div>
+</div>
+<footer class="vc-footer">
+VIBECASE — фанатский развлекательный симулятор открытия кейсов CS2. Все скины, кейсы и внутриигровой баланс являются виртуальными, вывод реальных средств или предметов в Steam не предусмотрен. Проект не связан с Valve Corporation и не является азартной игрой.
+</footer>
+<script>
+(function() {
+// 1. Live-лента дропов
+const wrap = document.querySelector('.wrap');
+const topbar = document.querySelector('.topbar');
+if (wrap && topbar) {
+const liveBar = document.createElement('div');
+liveBar.className = 'live-bar';
+liveBar.innerHTML = '<div class="live-tag">LIVE ДРОПЫ</div><div class="live-track" id="live-track"></div>';
+topbar.after(liveBar);
+}
+const BOTS = ['s1mple_fan', 'ZywOo_CS', 'donk666', 'm0NESY_AWP', 'NikoTap', 'b1t_head', 'KarriganIGL', 'ropz_lurk'];
+const LIVE_DROPS = [
+{ name: '★ Karambit | Doppler', price: 1450, col: '#f59e0b' },
+{ name: 'AWP | Dragon Lore', price: 3200, col: '#ef4444' },
+{ name: '★ Butterfly Knife | Fade', price: 2100, col: '#f59e0b' },
+{ name: 'AK-47 | Wild Lotus', price: 1850, col: '#ef4444' },
+{ name: 'M4A1-S | Printstream', price: 420, col: '#ec4899' },
+{ name: 'Desert Eagle | Blaze', price: 690, col: '#8b5cf6' },
+{ name: '★ Sport Gloves | Pandora', price: 2900, col: '#f59e0b' }
+];
+window.pushLiveDrop = function(user, skinName, price, col) {
+const track = document.getElementById('live-track');
+if (!track) return;
+const pill = document.createElement('div');
+pill.className = 'live-pill';
+pill.style.borderLeftColor = col || '#38bdf8';
+pill.innerHTML = '<b style="color:#fff;">' + user + '</b> <span style="color:var(--muted);">выбил</span> <b style="color:' + (col || '#38bdf8') + ';">' + skinName + '</b> <span style="color:var(--green);">(' + price + ' $)</span>';
+track.prepend(pill);
+while (track.children.length > 7) track.lastChild.remove();
+};
+for (let i = 0; i < 5; i++) {
+const d = LIVE_DROPS[i % LIVE_DROPS.length];
+pushLiveDrop(BOTS[i % BOTS.length], d.name, d.price, d.col);
+}
+setInterval(() => {
+const b = BOTS[Math.floor(Math.random() * BOTS.length)];
+const d = LIVE_DROPS[Math.floor(Math.random() * LIVE_DROPS.length)];
+pushLiveDrop(b, d.name, d.price, d.col);
+}, 4500);
+// 2. Звуковой движок + Mute + Квиз + Ежедневный бонус
+let muted = localStorage.getItem('vc_muted') === '1';
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+window.playTick = function(freq, dur) {
+if (muted) return;
+try {
+if (audioCtx.state === 'suspended') audioCtx.resume();
+const osc = audioCtx.createOscillator();
+const gain = audioCtx.createGain();
+osc.type = 'triangle';
+osc.frequency.value = freq || 520;
+gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (dur || 0.05));
+osc.connect(gain); gain.connect(audioCtx.destination);
+osc.start(); osc.stop(audioCtx.currentTime + (dur || 0.05));
+} catch (e) {}
+};
+const topRight = document.querySelector('.top-right');
+if (topRight) {
+const muteBtn = document.createElement('button');
+muteBtn.className = 'plus-btn';
+muteBtn.textContent = muted ? '🔇' : '🔊';
+muteBtn.title = 'Звук';
+muteBtn.onclick = () => {
+muted = !muted;
+localStorage.setItem('vc_muted', muted ? '1' : '0');
+muteBtn.textContent = muted ? '🔇' : '🔊';
+};
+topRight.prepend(muteBtn);
+const quizBtn = document.createElement('button');
+quizBtn.className = 'plus-btn';
+quizBtn.textContent = '🎯 Квиз +300$';
+quizBtn.onclick = openQuiz;
+topRight.prepend(quizBtn);
+}
+// Замена бесконечной кнопки +1000$ на ежедневный бонус 24ч
+const plusBtn = document.querySelector('.bal-box .plus-btn');
+if (plusBtn) {
+function updDailyBtn() {
+const last = Number(localStorage.getItem('vc_daily_ts') || 0);
+const diff = 86400000 - (Date.now() - last);
+if (diff <= 0) {
+plusBtn.textContent = '🎁 Бонус +1000$';
+plusBtn.disabled = false;
+} else {
+const h = Math.floor(diff / 3600000);
+const m = Math.floor((diff % 3600000) / 60000);
+plusBtn.textContent = '⏳ ' + h + 'ч ' + m + 'м';
+plusBtn.disabled = true;
+}
+}
+plusBtn.onclick = () => {
+const last = Number(localStorage.getItem('vc_daily_ts') || 0);
+if (Date.now() - last < 86400000) return;
+localStorage.setItem('vc_daily_ts', Date.now());
+if (typeof bal !== 'undefined') { bal += 1000; if (typeof save === 'function') save(); }
+playTick(880, 0.2);
+updDailyBtn();
+};
+updDailyBtn();
+setInterval(updDailyBtn, 30000);
+}
+// Квиз по CS2
+const QUIZ = [
+{ q: 'Сколько стоит стандартная винтовка AK-47 в CS2?', a: ['2700 $', '2900 ', '3100 '], ok: 0 },
+{ q: 'Сколько секунд горит коктейль Молотова / зажигательная граната в CS2?', a: ['5.5 сек', '7.0 сек', '8.5 сек'], ok: 0 },
+{ q: 'Какой максимальный стартовый бонус за серию поражений в CS2?', a: ['2900 $', '3400 ', '3900 '], ok: 1 },
+{ q: 'Сколько патронов в одном магазине AWP в CS2?', a: ['5', '7', '10'], ok: 0 }
+];
+window.openQuiz = function() {
+const item = QUIZ[Math.floor(Math.random() * QUIZ.length)];
+document.getElementById('quiz-q').textContent = item.q;
+const box = document.getElementById('quiz-opts');
+box.innerHTML = '';
+item.a.forEach((ans, idx) => {
+const b = document.createElement('button');
+b.className = 'btn-dark';
+b.textContent = ans;
+b.onclick = () => {
+if (idx === item.ok) {
+if (typeof bal !== 'undefined') { bal += 300; if (typeof save === 'function') save(); }
+playTick(920, 0.25);
+alert('Верно! +300 $ начислено на баланс.');
+} else {
+playTick(200, 0.25);
+alert('Неверно! Попробуй другой вопрос.');
+}
+document.getElementById('quiz-modal').style.display = 'none';
+};
+box.appendChild(b);
+});
+document.getElementById('quiz-modal').style.display = 'flex';
+};
+// 3. Добавляем вкладки Апгрейд и Контракты в верхнее меню
+const nav = document.querySelector('.nav');
+const mainCol = document.querySelector('.main-col') || document.querySelector('.wrap');
+const upgView = document.getElementById('vc-upgrade-view');
+const conView = document.getElementById('vc-contract-view');
+if (mainCol && upgView && conView) {
+mainCol.prepend(conView);
+mainCol.prepend(upgView);
+}
+if (nav) {
+const bUpg = document.createElement('button');
+bUpg.className = 'nav-btn'; bUpg.id = 'p-upgrade'; bUpg.textContent = 'Апгрейд';
+bUpg.onclick = () => switchExtraTab('upgrade');
+const bCon = document.createElement('button');
+bCon.className = 'nav-btn'; bCon.id = 'p-contract'; bCon.textContent = 'Контракты';
+bCon.onclick = () => switchExtraTab('contract');
+nav.appendChild(bUpg);
+nav.appendChild(bCon);
+}
+const origSwitch = window.switchPage;
+window.switchPage = function(p) {
+if (upgView) upgView.style.display = 'none';
+if (conView) conView.style.display = 'none';
+document.getElementById('p-upgrade')?.classList.remove('active');
+document.getElementById('p-contract')?.classList.remove('active');
+if (typeof origSwitch === 'function') origSwitch(p);
+};
+window.switchExtraTab = function(tab) {
+['view-cases', 'view-stream', 'view-pickem'].forEach(id => {
+const el = document.getElementById(id);
+if (el) el.style.display = 'none';
+});
+document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+upgView.style.display = tab === 'upgrade' ? 'block' : 'none';
+conView.style.display = tab === 'contract' ? 'block' : 'none';
+document.getElementById('p-' + tab)?.classList.add('active');
+if (tab === 'upgrade') renderUpgrade();
+if (tab === 'contract') renderContract();
+};
+// Логика Апгрейда
+let upgMyIdx = -1, upgTar = null, upgSpinning = false;
+const UPG_TARGETS = [
+{ name: 'AK-47 | Redline', price: 180, r: 'mythic' },
+{ name: 'M4A1-S | Printstream', price: 420, r: 'mythic' },
+{ name: 'AWP | Asiimov', price: 650, r: 'legendary' },
+{ name: 'Desert Eagle | Blaze', price: 890, r: 'legendary' },
+{ name: '★ Bayonet | Doppler', price: 1500, r: 'gold' },
+{ name: '★ Karambit | Fade', price: 2800, r: 'gold' },
+{ name: 'AWP | Dragon Lore', price: 4500, r: 'gold' }
+];
+function calcUpgChance() {
+const myList = window.inv || [];
+if (upgMyIdx < 0 || !myList[upgMyIdx] || !upgTar) return 0;
+const raw = (myList[upgMyIdx].price / upgTar.price) * 90;
+return Math.max(5, Math.min(75, Math.round(raw)));
+}
+window.renderUpgrade = function() {
+const myList = window.inv || [];
+const myBox = document.getElementById('upg-my-list');
+const tarBox = document.getElementById('upg-tar-list');
+myBox.innerHTML = ''; tarBox.innerHTML = '';
+myList.forEach((it, idx) => {
+const d = document.createElement('div');
+d.className = 'pick-card' + (idx === upgMyIdx ? ' sel' : '');
+d.innerHTML = '<b>' + it.name + '</b><div style="color:var(--green);margin-top:4px;">' + it.price + ' $</div>';
+d.onclick = () => { if (!upgSpinning) { upgMyIdx = idx; renderUpgrade(); } };
+myBox.appendChild(d);
+});
+UPG_TARGETS.forEach(t => {
+const d = document.createElement('div');
+d.className = 'pick-card' + (upgTar && upgTar.name === t.name ? ' sel' : '');
+d.innerHTML = '<b>' + t.name + '</b><div style="color:var(--gold);margin-top:4px;">' + t.price + ' $</div>';
+d.onclick = () => { if (!upgSpinning) { upgTar = t; renderUpgrade(); } };
+tarBox.appendChild(d);
+});
+document.getElementById('upg-my-sel').textContent = (upgMyIdx >= 0 && myList[upgMyIdx]) ? (myList[upgMyIdx].name + ' (' + myList[upgMyIdx].price + ' $)') : 'Выбери скин ниже';
+document.getElementById('upg-tar-sel').textContent = upgTar ? (upgTar.name + ' (' + upgTar.price + ' $)') : 'Выбери цель ниже';
+const ch = calcUpgChance();
+document.getElementById('upg-chance').textContent = ch + '%';
+const deg = ch * 3.6;
+document.getElementById('upg-wheel').style.background = 'conic-gradient(var(--green) ' + deg + 'deg, var(--panel-2) ' + deg + 'deg)';
+};
+window.runUpgrade = function() {
+const myList = window.inv || [];
+if (upgSpinning || upgMyIdx < 0 || !myList[upgMyIdx] || !upgTar) {
+alert('Выбери свой скин и желаемую цель!');
+return;
+}
+const ch = calcUpgChance();
+upgSpinning = true;
+document.getElementById('upg-go').disabled = true;
+const roll = Math.random() * 100;
+const win = roll < ch;
+const targetAngle = win ? (Math.random() * (ch * 3.6 - 4) + 2) : (ch * 3.6 + 5 + Math.random() * (350 - ch * 3.6));
+const totalRot = 1440 + (360 - targetAngle);
+const wheel = document.getElementById('upg-wheel');
+wheel.style.transition = 'none';
+wheel.style.transform = 'rotate(0deg)';
+requestAnimationFrame(() => requestAnimationFrame(() => {
+wheel.style.transition = 'transform 3.2s cubic-bezier(0.15, 0.85, 0.25, 1)';
+wheel.style.transform = 'rotate(' + totalRot + 'deg)';
+}));
+setTimeout(() => {
+upgSpinning = false;
+document.getElementById('upg-go').disabled = false;
+myList.splice(upgMyIdx, 1);
+upgMyIdx = -1;
+if (win) {
+myList.unshift({ name: upgTar.name, price: upgTar.price, r: upgTar.r, uid: Date.now() });
+playTick(880, 0.3);
+pushLiveDrop((window.prof && prof.name) || 'Ты', upgTar.name, upgTar.price, '#10b981');
+alert('УСПЕХ! Ты прокачал скин до ' + upgTar.name + '!');
+} else {
+playTick(180, 0.3);
+alert('Не повезло! Скин сгорел в апгрейде.');
+}
+if (typeof save === 'function') save();
+renderUpgrade();
+}, 3350);
+};
+// Логика Контрактов (10 скинов -> 1 дороже)
+let conSel = [];
+window.renderContract = function() {
+const myList = window.inv || [];
+const slots = document.getElementById('contract-slots');
+const box = document.getElementById('contract-inv');
+slots.innerHTML = ''; box.innerHTML = '';
+for (let i = 0; i < 10; i++) {
+const s = document.createElement('div');
+const idx = conSel[i];
+if (idx !== undefined && myList[idx]) {
+s.className = 'c-slot filled';
+s.innerHTML = '<b>' + myList[idx].name + '</b><span style="color:var(--green)">' + myList[idx].price + '$</span>';
+s.onclick = () => { conSel.splice(i, 1); renderContract(); };
+} else {
+s.className = 'c-slot';
+s.textContent = 'Слот ' + (i + 1);
+}
+slots.appendChild(s);
+}
+document.getElementById('contract-btn').textContent = 'ОБМЕНЯТЬ (' + conSel.length + '/10)';
+myList.forEach((it, idx) => {
+if (conSel.includes(idx)) return;
+const d = document.createElement('div');
+d.className = 'pick-card';
+d.innerHTML = '<b>' + it.name + '</b><div style="color:var(--green);margin-top:4px;">' + it.price + ' $</div>';
+d.onclick = () => { if (conSel.length < 10) { conSel.push(idx); renderContract(); } };
+box.appendChild(d);
+});
+};
+window.runContract = function() {
+const myList = window.inv || [];
+if (conSel.length < 10) { alert('Выбери ровно 10 скинов для контракта!'); return; }
+let sum = 0;
+conSel.forEach(idx => { if (myList[idx]) sum += myList[idx].price; });
+const mult = 0.85 + Math.random() * 0.75; // от x0.85 до x1.60 стоимости
+const resPrice = Math.round(sum * mult);
+const pool = ['AK-47 | Bloodsport', 'M4A4 | Neo-Noir', 'AWP | Wildfire', 'USP-S | Kill Confirmed', '★ Huntsman Knife | Tiger Tooth'];
+const resName = pool[Math.floor(Math.random() * pool.length)];
+conSel.sort((a, b) => b - a).forEach(idx => myList.splice(idx, 1));
+conSel = [];
+myList.unshift({ name: resName, price: resPrice, r: 'legendary', uid: Date.now() });
+playTick(840, 0.3);
+pushLiveDrop((window.prof && prof.name) || 'Ты', resName, resPrice, '#f59e0b');
+if (typeof save === 'function') save();
+renderContract();
+alert('Контракт выполнен! Получен: ' + resName + ' (' + resPrice + ' $)');
+};
+})();
+</script>
